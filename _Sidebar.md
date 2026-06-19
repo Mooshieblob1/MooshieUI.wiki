@@ -1,0 +1,25 @@
+**Getting started**
+- [[Home]]
+- [[Installation]]
+- [[Generation Basics]]
+
+**Prompting**
+- [[Prompting Guide]]
+- [[Prompt Assistant]]
+
+**Generation features**
+- [[Upscaling and Face Fix]]
+- [[ControlNet and Style Transfer]]
+- [[Inpainting and the Canvas Editor]]
+- [[Compare Grid]]
+
+**Models and output**
+- [[Models and the Model Hub]]
+- [[Gallery and Metadata]]
+
+**Deployment**
+- [[Server, LAN and Multi-User]]
+- [[Settings and Accessibility]]
+
+**Help**
+- [[FAQ]]
