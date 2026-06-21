@@ -4,6 +4,8 @@
 
 MooshieUI upscales with MultiDiffusion tiled diffusion, the same approach used by SwarmUI. There is no slow tile-by-tile processing; all tiles are denoised together each step for seamless results.
 
+The tiled diffusion node is also published as a standalone ComfyUI custom node for use outside MooshieUI: [ComfyUI-MooshieTiledDiffusion](https://github.com/Mooshieblob1/ComfyUI-MooshieTiledDiffusion). It is the same node MooshieUI uses, so it supports Anima (COSMOS) and 5D latents, MultiDiffusion and SpotDiffusion, and txt2img, img2img, and inpainting, and it works above 2.4 MP where a single pass shows artifacts. Install it with ComfyUI-Manager (search Mooshie Tiled Diffusion), the Comfy Registry (`comfyui-mooshietileddiffusion`), or by cloning into `custom_nodes`. It is a one-off export with no promise of ongoing maintenance; the canonical source stays in MooshieUI.
+
 ### Methods
 
 - **Model-based** - uses a dedicated upscale model (for example Omni-SR). Scale is fixed by the model (2x, 4x, etc.).

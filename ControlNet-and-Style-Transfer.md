@@ -13,7 +13,12 @@ Capabilities:
 - Preprocessor preview so you can see the control map before generating.
 - Strength slider plus start% / end% timing sliders.
 - Auto-setup: missing ControlNet models are downloaded automatically, the `comfyui_controlnet_aux` preprocessor pack is cloned from GitHub, ComfyUI is restarted, and the install is verified. ControlNet setup failures do not block core generation.
-- A separate install flow exists for Anima LLLite control.
+
+### Anima (COSMOS) models
+
+Anima-based checkpoints are Wan2.1 DiT models, not classic UNets, so standard ControlNet cannot be applied to them. When an Anima model is active, ControlNet automatically routes through the Anima LLLite path (the `ComfyUI-Anima-LLLite` node), which has its own one-click install flow if the extension is missing.
+
+This routing depends on the model being detected as the Anima family. Detection works even for Anima fine-tunes that were renamed without an `anima` or `yume` token in the filename (for example PerfectDeliberate): MooshieUI inspects the safetensors tensor structure, recognizes the Wan2.1 transformer blocks, and treats the checkpoint as Anima. If a model is still misdetected, you can set its family manually with the family override in the model picker.
 
 ## Style Transfer (reference image)
 
