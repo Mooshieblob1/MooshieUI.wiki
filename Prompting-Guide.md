@@ -86,9 +86,15 @@ As you type, MooshieUI suggests tags from the Danbooru and Anima tag databases (
 
 Autocomplete is aware of scheduling brackets and will not trigger inside `<...>` tokens.
 
+**Tag spell check:** with this enabled in Settings, tags that aren't known Danbooru tags are underlined, and right-clicking one offers "did you mean" corrections from the Danbooru tag set. The browser's native spell check is disabled inside the prompt so it doesn't fight the tag checker.
+
 ## Prompt history
 
 The **Prompts** tab in the bottom panel keeps your past generation prompts with timestamps. Mark entries as favourites (they float to the top), search the full text, and re-apply any entry with one click. Mobile has a dedicated prompt history page.
+
+## Notes
+
+The **Notes** tab in the bottom panel is a freeform scratchpad for prompt ideas, parameter tweaks, and things to try. Notes save automatically as you type and persist between sessions; in browser/LAN mode they sync to your user profile so they follow you across devices.
 
 ## See also
 

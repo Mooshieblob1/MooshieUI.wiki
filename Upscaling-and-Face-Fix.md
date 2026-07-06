@@ -11,6 +11,10 @@ The tiled diffusion node is also published as a standalone ComfyUI custom node f
 - **Model-based** - uses a dedicated upscale model (for example Omni-SR). Scale is fixed by the model (2x, 4x, etc.).
 - **Algorithmic (Lanczos)** - fast pixel-space upscaling with an adjustable 1 to 4x scale.
 
+### Cap target scale
+
+By default a model-based pass upscales to the upscale model's full native factor, so a 4x model like RealESRGAN_x4plus always runs a full 4x pass even when you only want a smaller bump. Turn on **Cap target scale** in the Refiner settings and set a **Target Scale** (for example 1.5x or 2x) to refine only up to that lower multiplier instead. It is off by default, so existing behavior is unchanged unless you enable it. Capping the scale means less work per pass, which cuts the time and system load a lot on lower-end PCs.
+
 ### Recommended upscale models (auto-download)
 
 When you pick a recommended model that is not installed, MooshieUI downloads it to ComfyUI's `models/upscale_models/`:

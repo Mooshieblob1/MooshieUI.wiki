@@ -13,6 +13,10 @@ MooshieUI ships a local LLM (a llama.cpp GGUF server) that helps you write promp
 - It is hardware-aware: it offloads layers to the GPU when there is room and falls back to CPU if ComfyUI is already using your VRAM.
 - An idle watchdog stops the server automatically when it has not been used for a while, freeing memory.
 
+## External LLM endpoint
+
+If you'd rather not use the bundled local model, you can point the assistant at an **External LLM endpoint** in Settings: any OpenAI-compatible API (LM Studio, OpenAI, OpenRouter, and similar). Set the **API base URL**, **Model**, and an optional **API key**. A bare base URL that omits the `/v1` path works too (for example a local server on `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
+
 ## Hosted / Docker notes
 
 - In GPU Docker builds you can point the assistant at a specific llama.cpp binary directory with the `MOOSHIEUI_LLAMA_BIN_DIR` environment variable.
