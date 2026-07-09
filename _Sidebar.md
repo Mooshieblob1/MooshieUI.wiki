@@ -23,3 +23,7 @@
 
 **Help**
 - [[FAQ]]
+
+**Contributing**
+- [[Contributing]]
+- [[Project Scope]]
