@@ -6,6 +6,11 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 
 | Syntax | What it does |
 |--------|--------------|
+| `(tag:1.2)` | Weight a tag (A1111 native, passed straight to ComfyUI) |
+| `1.2::tag::` | Weight prefix, translated to `(tag:1.2)` at send |
+| `{tag}` / `[tag]` | Emphasis / de-emphasis (x1.05 / x0.95 per layer, nests) |
+| `(tag)1.2` | InvokeAI trailing weight, translated to `(tag:1.2)` at send |
+| `(tag)++` / `(tag)--` | InvokeAI emphasis (x1.1 / x0.9 per mark); `word++` works too |
 | `@preset:<slug>` | Splice a saved Prompt Preset in at that exact spot (wildcards roll here) |
 | `@artist_name` | Insert an artist tag (normalized, parentheses escaped) |
 | `<fromto[N]:before||after>` | Prompt scheduling: swap text at step/fraction N |
@@ -15,6 +20,33 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `<segment:target>prompt</segment>` | Re-detail a region matching `target` (eyes, face, hair, hands, etc.) |
 
 Everything below explains where to set these up.
+
+## Weighting and emphasis
+
+You can weight tags in whichever syntax you already know, and MooshieUI translates them all to ComfyUI's native `(tag:weight)` form at send time. Your prompt box always keeps exactly what you typed; only the outgoing payload is converted.
+
+Supported forms:
+
+- **A1111 native** `(tag:1.2)` - passed straight through.
+- **Weight prefix** `1.2::tag::` -> `(tag:1.2)`.
+- **Brace emphasis** `{tag}` -> `(tag:1.05)` and `[tag]` -> `(tag:0.95)`. These nest, so `{{tag}}` compounds to roughly `(tag:1.10)`.
+- **InvokeAI trailing weight** `(tag)1.2` -> `(tag:1.2)`, with the number outside the parentheses.
+- **InvokeAI emphasis** `(tag)++` and `(tag)--` raise or lower by x1.1 / x0.9 per mark, so `(tag)++` is about `1.21` and `(tag)--` about `0.81`. A bare word works too: `word++`, `word--`.
+
+Blend and swap operators are intentionally not translated.
+
+**Weight buttons:** with the clickable overlay on (see Autocomplete below), the +/- buttons nudge a tag's weight by 0.05 in place, keeping whatever syntax you used. An A1111 tag stays A1111, a `1.2::tag::` stays that form, an InvokeAI `(tag)1.2` stays InvokeAI, and a plain tag gets wrapped in A1111 syntax. Landing exactly on 1.0 collapses back to the bare tag. Emphasis-mark forms (`(tag)++`, `{tag}`) are recognized but not numerically nudged, so the buttons grey out for them.
+
+## Additive prompt blocks
+
+Below the positive and the negative prompt box is an **Add Prompt Block** button. It adds an extra prompt box that behaves like its own mini prompt (autocomplete, weights, token gauge, spell check all work inside it). At send time every block joins together in order into one clean prompt, the same result you would get by chaining ComfyUI concatenate nodes. A combined token count above the positive box shows the estimate across every block.
+
+This exists mainly for split-encoder models (Anima and other Qwen-based checkpoints) where the text encoder reads your formatting literally. To keep those prompts clean:
+
+- **`BREAK`, `<break>`, and stray line breaks are stripped from the sent prompt** for every model. Your box keeps them for readability; the model never sees them. (`BREAK` as a whole word is removed; `BREAKFAST` is left alone.)
+- Blank blocks contribute nothing, and duplicate commas from joining are collapsed automatically.
+
+Each block has an optional name field and a **Save as preset** button that drops its content straight into your Prompt Presets, so a reusable block (a quality tail, a negative baseline) can be recalled later or referenced with `@preset:<slug>`. Importing a prompt from an image, or restoring one from history, clears the extra blocks since that restored prompt is already complete.
 
 ## Prompt Presets and wildcards
 
@@ -82,7 +114,7 @@ As you type, MooshieUI suggests tags from the Danbooru and Anima tag databases (
 
 - add a custom tag source by URL or file upload (JSON or CSV)
 - set the maximum number of suggestions (1 to 50)
-- enable the **clickable overlay**, which makes every tag in the prompt individually clickable so you can adjust its weight inline
+- enable the **clickable overlay**, which makes every tag in the prompt individually clickable so you can adjust its weight inline with +/- buttons (see [Weighting and emphasis](#weighting-and-emphasis) for how it preserves each syntax)
 
 Autocomplete is aware of scheduling brackets and will not trigger inside `<...>` tokens.
 
