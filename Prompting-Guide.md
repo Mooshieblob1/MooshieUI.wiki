@@ -37,6 +37,12 @@ Blend and swap operators are intentionally not translated.
 
 **Weight buttons:** with the clickable overlay on (see Autocomplete below), the +/- buttons nudge a tag's weight by 0.05 in place, keeping whatever syntax you used. An A1111 tag stays A1111, a `1.2::tag::` stays that form, an InvokeAI `(tag)1.2` stays InvokeAI, and a plain tag gets wrapped in A1111 syntax. Landing exactly on 1.0 collapses back to the bare tag. Emphasis-mark forms (`(tag)++`, `{tag}`) are recognized but not numerically nudged, so the buttons grey out for them.
 
+## Combined prompt view
+
+By default the positive and negative prompts sit in two separate boxes. A small split-pane toggle in the top-right of the prompt header switches to a **combined view**: a single box with a **Positive / Negative** tab switcher above it, in the style of NovelAI. The toggle's tooltip reads "Switch to combined prompt view" and flips to "Switch to split prompt view" to go back. Your choice is remembered between sessions.
+
+Both views drive the same two prompts underneath, so token counts, autocomplete, weighting, spell check, presets, and additive blocks all behave identically, and generation output is unchanged. In combined view the quality, style, preset, and artist badges stay visible on both tabs, and the Negative tab shows a small marker when the current model ignores the negative prompt.
+
 ## Additive prompt blocks
 
 Below the positive and the negative prompt box is an **Add Prompt Block** button. It adds an extra prompt box that behaves like its own mini prompt (autocomplete, weights, token gauge, spell check all work inside it). At send time every block joins together in order into one clean prompt, the same result you would get by chaining ComfyUI concatenate nodes. A combined token count above the positive box shows the estimate across every block.
@@ -106,7 +112,9 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 
 ## Image interrogation (reverse a prompt from an image)
 
-Drop, paste, or upload an image to interrogate it with the built-in EVA02 ONNX tagger (WD-tagger style). Results are grouped into character/artist/general/copyright categories with confidence percentages and a content rating badge. Select the tags you want and apply them to your prompt as **replace** or **append**. Anima `@artist` tags are converted automatically.
+Open the interrogator from the sidebar button near the bottom of the left rail (tooltip: "Interrogate Image"). It opens a compact window with two choices, **Paste from Clipboard** and **Browse for Image**. You can also drag an image onto that sidebar button and hold for about a second to pop the window open, then drop the image on it to start. Either way the image runs through the built-in EVA02 ONNX tagger (WD-tagger style).
+
+Results are grouped into character/artist/general/copyright categories with confidence percentages and a content rating badge. Select the tags you want and apply them to your prompt as **replace** or **append**. Anima `@artist` tags are converted automatically. To interrogate an image already in your gallery, right-click it and choose **Get Image Tags** (see [[Gallery and Metadata]]).
 
 ## Autocomplete
 

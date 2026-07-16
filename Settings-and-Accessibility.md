@@ -32,6 +32,19 @@ Both settings persist and sync to the server.
 - Switch between local and remote ComfyUI in Settings -> Connection. See [[Installation]] for remote setup.
 - A GPU status panel shows VRAM used/total and the ComfyUI process state, polled live.
 
+## Performance
+
+Settings -> Performance controls how ComfyUI uses your GPU.
+
+- **VRAM Mode** - High / Normal / Low / None. Auto-detected during setup; lower it if you run out of VRAM, raise it if generation is slow and you have headroom.
+- **Keep ComfyUI running after app closes** - leaves the ComfyUI process alive in the background. Off by default, since it keeps using VRAM while the app is closed.
+- **Attention Backend** - swaps ComfyUI's attention implementation for a faster one: **Default (PyTorch SDPA)**, **SageAttention v1/v2**, or **FlashAttention v1/v2**. These are NVIDIA-only accelerators, so each option is greyed out when your hardware cannot use it, with the reason shown inline:
+  - "Requires an NVIDIA GPU" when no supported GPU is detected.
+  - "Requires compute capability N+ (detected M)" when the GPU is too old for that backend.
+  - "Requires the CUDA toolkit (nvcc) to build from source" for the backends that compile on install (SageAttention v2, FlashAttention v1/v2) when the toolkit is missing.
+
+  Picking a supported backend installs the needed packages (on Windows the SageAttention options also pull in `triton-windows`), verifies they import, and asks you to restart ComfyUI for the change to take effect. If an install fails it is rolled back and your previous backend is kept, so a bad install never leaves ComfyUI unable to start. A status panel below the selector shows what is currently installed in the active venv and your detected compute capability.
+
 ## Diagnostics
 
 - **Terminal log** (desktop) - a collapsible, resizable panel streaming live ComfyUI and app output, with separate "comfyui" and "app" tabs.
