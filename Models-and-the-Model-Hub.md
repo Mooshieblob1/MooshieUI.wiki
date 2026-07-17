@@ -12,6 +12,17 @@ Behavior worth knowing:
 - **Hash-based identification** - models are recognized by SHA256 hash (CivitAI AutoV2), so renamed files still resolve.
 - **Structural identification** - when filename, sidecar, and hash signals are inconclusive, MooshieUI inspects the safetensors tensor keys. This recognizes Wan2.1/Anima (COSMOS) DiT checkpoints by their transformer block structure, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) is still classified as the Anima family. This matters for ControlNet, which must route through the Anima LLLite path for these models. See [[ControlNet and Style Transfer]].
 
+## GGUF quantized models
+
+`.gguf` diffusion models and text encoders generate like any other model, so you can run large architectures (Krea 2 and similar) on cards that cannot hold the full-precision weights.
+
+- Turn on **Use Split Model Components**, then pick the `.gguf` file under **Diffusion Model**. Quantized encoders work the same way under **Text Encoder**, which lists files from both the `text_encoders/` and `clip/` folders.
+- Routing is automatic. ComfyUI's core loaders cannot read `.gguf`, so MooshieUI sends those files to the ComfyUI-GGUF loaders instead. There is nothing to configure.
+- The ComfyUI-GGUF nodes install during ComfyUI setup and are re-checked on every start. If the install fails, ComfyUI still starts normally and only GGUF models are unavailable until it succeeds.
+- Detection works on GGUF files too. Family, accelerated variant, and the recommended encoder resolve from the filename, sidecar metadata, and hash, so a file like `Krea-2-Turbo-Q5_K_S.gguf` gets the correct preset instead of falling back to unknown.
+
+Put `.gguf` diffusion models in your diffusion models folder and quantized encoders in `text_encoders/`. The model manager (below) handles both categories.
+
 ## Recommended models (auto-download)
 
 A few curated checkpoints can auto-download on selection with a live progress bar and file size, including a NoobAI/Illustrious checkpoint and Anima Base v1.0 (~13 GB). The exact recommended list evolves between releases, so treat the in-app list as the source of truth.
@@ -23,6 +34,8 @@ Browse and download models from inside the app:
 - Filter by type (Checkpoint, LoRA, ControlNet, Upscaler, VAE, Textual Inversion), sort (Highest Rated, Most Downloaded, Newest), time period, architecture, and file format (SafeTensor, PickleTensor, GGUF, Diffusers, CoreML, ONNX, Other).
 - Add a CivitAI API key for gated content.
 - One-click download routes the file to the correct folder with a real-time progress bar.
+
+Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, and the Qwen3-VL 4B FP8 encoder that Krea 2 uses.
 
 ## CivitAI-enriched galleries
 
