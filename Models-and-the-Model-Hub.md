@@ -10,7 +10,7 @@ Behavior worth knowing:
 - **Rectified flow** models inject the correct ModelSampling node with architecture-specific shift values.
 - **FluxGuidance** is injected for Flux Dev; Flux Schnell is detected and skipped.
 - **Hash-based identification** - models are recognized by SHA256 hash (CivitAI AutoV2), so renamed files still resolve.
-- **Structural identification** - when filename, sidecar, and hash signals are inconclusive, MooshieUI inspects the safetensors tensor keys. This recognizes Wan2.1/Anima (COSMOS) DiT checkpoints by their transformer block structure, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) is still classified as the Anima family. This matters for ControlNet, which must route through the Anima LLLite path for these models. See [[ControlNet and Style Transfer]].
+- **Structural identification** - when filename, sidecar, and hash signals are inconclusive, MooshieUI inspects the safetensors tensor keys and identifies the architecture from the weights themselves. Anima (COSMOS), Cosmos Predict2, Wan 2.1, Flux, Qwen-Image, SD3, SDXL, and SD 1.5 are all recognized this way, whatever the file is named, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) or a quantized FP8 build is still classified as the Anima family. This matters twice over: it selects the matching text encoder for split models, and it routes ControlNet through the Anima LLLite path where that is required. See [[ControlNet and Style Transfer]].
 
 ## GGUF quantized models
 

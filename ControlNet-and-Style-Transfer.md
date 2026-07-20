@@ -16,9 +16,9 @@ Capabilities:
 
 ### Anima (COSMOS) models
 
-Anima-based checkpoints are Wan2.1 DiT models, not classic UNets, so standard ControlNet cannot be applied to them. When an Anima model is active, ControlNet automatically routes through the Anima LLLite path (the `ComfyUI-Anima-LLLite` node), which has its own one-click install flow if the extension is missing.
+Anima-based checkpoints are DiT models (a Cosmos-Predict2 backbone paired with a Qwen3 text-encoder adapter), not classic UNets, so standard ControlNet cannot be applied to them. When an Anima model is active, ControlNet automatically routes through the Anima LLLite path (the `ComfyUI-Anima-LLLite` node), which has its own one-click install flow if the extension is missing.
 
-This routing depends on the model being detected as the Anima family. Detection works even for Anima fine-tunes that were renamed without an `anima` or `yume` token in the filename (for example PerfectDeliberate): MooshieUI inspects the safetensors tensor structure, recognizes the Wan2.1 transformer blocks, and treats the checkpoint as Anima. If a model is still misdetected, you can set its family manually with the family override in the model picker.
+This routing depends on the model being detected as the Anima family. Detection works even for Anima fine-tunes that were renamed without an `anima` or `yume` token in the filename (for example PerfectDeliberate): MooshieUI inspects the safetensors tensor structure, recognizes the Cosmos-Predict2 blocks and the Qwen3 adapter, and treats the checkpoint as Anima. The same structural check picks the matching Qwen3-0.6B text encoder, so a renamed or quantized Anima build still loads the right one. If a model is still misdetected, you can set its family manually with the family override in the model picker.
 
 ## Style Transfer (reference image)
 
