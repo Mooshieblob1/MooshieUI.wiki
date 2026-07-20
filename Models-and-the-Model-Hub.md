@@ -10,7 +10,7 @@ Behavior worth knowing:
 - **Rectified flow** models inject the correct ModelSampling node with architecture-specific shift values.
 - **FluxGuidance** is injected for Flux Dev; Flux Schnell is detected and skipped.
 - **Hash-based identification** - models are recognized by SHA256 hash (CivitAI AutoV2), so renamed files still resolve.
-- **Structural identification** - when filename, sidecar, and hash signals are inconclusive, MooshieUI inspects the safetensors tensor keys and identifies the architecture from the weights themselves. Anima (COSMOS), Cosmos Predict2, Wan 2.1, Flux, Qwen-Image, SD3, SDXL, and SD 1.5 are all recognized this way, whatever the file is named, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) or a quantized FP8 build is still classified as the Anima family. This matters twice over: it selects the matching text encoder for split models, and it routes ControlNet through the Anima LLLite path where that is required. See [[ControlNet and Style Transfer]].
+- **Structural identification** - MooshieUI inspects the safetensors tensor keys and identifies the architecture from the weights themselves, and when those weights clearly disagree with the filename the weights win (so an SDXL model misnamed like a Flux one is still classified as SDXL). Anima (COSMOS), Cosmos Predict2, Wan 2.1, Flux, Qwen-Image, SD3, SDXL, and SD 1.5 are all recognized this way, whatever the file is named, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) or a quantized FP8 build is still classified as the Anima family. This matters twice over: it selects the matching text encoder for split models, and it routes ControlNet through the Anima LLLite path where that is required. See [[ControlNet and Style Transfer]].
 
 ## GGUF quantized models
 
@@ -19,7 +19,7 @@ Behavior worth knowing:
 - Turn on **Use Split Model Components**, then pick the `.gguf` file under **Diffusion Model**. Quantized encoders work the same way under **Text Encoder**, which lists files from both the `text_encoders/` and `clip/` folders.
 - Routing is automatic. ComfyUI's core loaders cannot read `.gguf`, so MooshieUI sends those files to the ComfyUI-GGUF loaders instead. There is nothing to configure.
 - The ComfyUI-GGUF nodes install during ComfyUI setup and are re-checked on every start. If the install fails, ComfyUI still starts normally and only GGUF models are unavailable until it succeeds.
-- Detection works on GGUF files too. Family, accelerated variant, and the recommended encoder resolve from the filename, sidecar metadata, and hash, so a file like `Krea-2-Turbo-Q5_K_S.gguf` gets the correct preset instead of falling back to unknown.
+- Detection works on GGUF files too. The family now resolves from the GGUF header itself (its architecture field and tensor names) as well as the filename, sidecar metadata, and hash, so a renamed GGUF still lands on the right family; the accelerated variant and recommended encoder round out the preset. A file like `Krea-2-Turbo-Q5_K_S.gguf` gets the correct settings instead of falling back to unknown.
 
 Put `.gguf` diffusion models in your diffusion models folder and quantized encoders in `text_encoders/`. The model manager (below) handles both categories.
 
@@ -35,7 +35,7 @@ Browse and download models from inside the app:
 - Add a CivitAI API key for gated content.
 - One-click download routes the file to the correct folder with a real-time progress bar.
 
-Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, and the Qwen3-VL 4B FP8 encoder that Krea 2 uses.
+Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, and the Qwen3-VL 4B FP8 encoder that Krea 2 uses.
 
 ## CivitAI-enriched galleries
 
@@ -43,7 +43,7 @@ The bottom-panel LoRA and Checkpoint galleries auto-fetch CivitAI metadata (name
 
 ## Model manager
 
-In Settings you can manage local model files across categories (checkpoints, loras, vae, upscale, controlnet, embeddings, ultralytics, text encoders, diffusion models): search by filename, delete files, move files between configured directories, and see total disk usage per category.
+In Settings you can manage local model files across categories (checkpoints, loras, vae, upscale, controlnet, embeddings, ultralytics, text encoders, diffusion models): search by filename, delete files, move files between configured directories or to a different category (for example a checkpoint into your diffusion models folder), and see total disk usage per category.
 
 Switch between **List** and **Tree** view: List is a flat, sorted list, while Tree groups files by the folders they're stored in so large collections mirror your actual on-disk folder structure. You can create folders (**New Folder**) and move models into them.
 
