@@ -39,7 +39,7 @@ Blend and swap operators are intentionally not translated.
 
 ## Combined prompt view
 
-By default the positive and negative prompts sit in two separate boxes. A small split-pane toggle in the top-right of the prompt header switches to a **combined view**: a single box with a **Positive / Negative** tab switcher above it, in the style of NovelAI. The toggle's tooltip reads "Switch to combined prompt view" and flips to "Switch to split prompt view" to go back. Your choice is remembered between sessions.
+By default the positive and negative prompts sit in two separate boxes. A small split-pane toggle at the right end of the prompt action row, next to the **Regional prompt** button, switches to a **combined view**: a single box with a **Positive / Negative** tab switcher above it, in the style of NovelAI. (On the combined view's Negative tab that row is hidden, so the toggle sits in the prompt header instead.) The toggle's tooltip reads "Switch to combined prompt view" and flips to "Switch to split prompt view" to go back. Your choice is remembered between sessions.
 
 Both views drive the same two prompts underneath, so token counts, autocomplete, weighting, spell check, presets, and additive blocks all behave identically, and generation output is unchanged. In combined view the quality, style, preset, and artist badges stay visible on both tabs, and the Negative tab shows a small marker when the current model ignores the negative prompt.
 

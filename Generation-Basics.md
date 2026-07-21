@@ -4,15 +4,15 @@
 
 | Mode | Description |
 |------|-------------|
-| **Text to Image** | Generate from positive and negative prompts |
-| **Image to Image** | Transform an existing image with adjustable denoise strength |
+| **Txt2Img** | Generate from positive and negative prompts |
+| **Img2Img** | Transform an existing image with adjustable denoise strength |
 | **Inpainting** | Selectively edit parts of an image with a built-in canvas mask editor |
 
 Switch modes with a single click. Settings carry over between modes. For the inpaint canvas see [[Inpainting and the Canvas Editor]].
 
 ## Core controls
 
-- **Positive and negative prompts** - multi-line, manually resizable, with a live CLIP token count (`count/limit`) in the top-right corner of each box that turns amber once a prompt spills past the 75-token chunk boundary. An **Add Prompt Block** button below each box adds extra named prompt blocks that join in order at send time. A toggle in the prompt header can fold the two boxes into a single **combined view** with a Positive/Negative tab switcher. See [[Prompting Guide]] for the combined view, weighting, additive blocks, wildcards, presets, scheduling, and more.
+- **Positive and negative prompts** - multi-line, manually resizable, with a live CLIP token count (`count/limit`) in the top-right corner of each box that turns amber once a prompt spills past the 75-token chunk boundary. An **Add Prompt Block** button below each box adds extra named prompt blocks that join in order at send time. A toggle beside the **Regional prompt** button can fold the two boxes into a single **combined view** with a Positive/Negative tab switcher. See [[Prompting Guide]] for the combined view, weighting, additive blocks, wildcards, presets, scheduling, and more.
 - **Checkpoint selector** - searchable, auto-populated from ComfyUI, with recommended models that auto-download on selection (progress bar + file size).
 - **VAE selector** - optional override; defaults to the checkpoint's built-in VAE.
 - **LoRA support** - add unlimited LoRAs with independent model/CLIP strength sliders (0 to 2), per-LoRA enable/disable, searchable dropdown, and an active-count badge. See also LoRA presets in the [[Prompting Guide]].
