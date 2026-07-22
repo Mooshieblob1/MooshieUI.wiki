@@ -13,7 +13,7 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `(tag)++` / `(tag)--` | InvokeAI emphasis (x1.1 / x0.9 per mark); `word++` works too |
 | `@preset:<slug>` | Splice a saved Prompt Preset in at that exact spot (wildcards roll here) |
 | `@artist_name` | Insert an artist tag (normalized, parentheses escaped) |
-| `<fromto[N]:before||after>` | Prompt scheduling: swap text at step/fraction N |
+| `<fromto[N]:before\|\|after>` | Prompt scheduling: swap text at step/fraction N |
 | `<from:N>text</from>` | Scheduling: add text starting at N |
 | `<to:N>text</to>` | Scheduling: add text until N |
 | `<range:N:M>text</range>` | Scheduling: add text only between N and M |
