@@ -43,7 +43,7 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 - **Attention Backend** - swaps ComfyUI's attention implementation for a faster one: **Default (PyTorch SDPA)**, **SageAttention v1/v2**, or **FlashAttention v1/v2**. These are NVIDIA-only accelerators, so each option is greyed out when your hardware cannot use it, with the reason shown inline:
   - "Requires an NVIDIA GPU" when no supported GPU is detected.
   - "Requires compute capability N+ (detected M)" when the GPU is too old for that backend.
-  - "Requires the CUDA toolkit (nvcc) to build from source" for the backends that compile on install (SageAttention v2, FlashAttention v1/v2) when the toolkit is missing.
+  - "Requires the CUDA toolkit (nvcc) to build from source" for the backends that compile on install when the toolkit is missing: FlashAttention v1/v2 on every platform, plus SageAttention v2 on Linux. On Windows, SageAttention v2 installs a prebuilt wheel matched to the venv's PyTorch, CUDA, and Python versions, so it does not need the toolkit.
 
   Picking a supported backend installs the needed packages (on Windows the SageAttention options also pull in `triton-windows`), verifies they import, and asks you to restart ComfyUI for the change to take effect. If an install fails it is rolled back and your previous backend is kept, so a bad install never leaves ComfyUI unable to start. A status panel below the selector shows what is currently installed in the active venv and your detected compute capability.
 
