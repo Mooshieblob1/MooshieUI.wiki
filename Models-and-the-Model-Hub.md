@@ -4,6 +4,8 @@
 
 MooshieUI recognizes a broad set of model architectures and auto-applies an optimal sampler, scheduler, steps, CFG, and resolution for each. Families include (among others): SD 1.5, SD 2.x, SDXL, Illustrious/NoobAI, Pony Diffusion, SD3/SD3.5, the Flux family (Flux.1 Dev/Schnell/Krea and Flux 2 Klein variants), Chroma, Z-Image, Wan, Qwen, Krea 2, Ideogram 4 (Flux2 VAE path), AuraFlow, PixArt, HunyuanDiT, Stable Cascade, Kolors, Anima (COSMOS), Mugen (SDXL + Flux2 VAE), and Nanosaur (1.2B DiT).
 
+The instruction-editing families (Qwen Image Edit, Qwen Image Edit Plus, and Flux.1 Kontext) are detected too, and unlock [[Image Edit Mode]] when loaded.
+
 Behavior worth knowing:
 
 - **Accelerated models** (turbo, lightning, lcm, hyper in the name) get reduced steps and lower CFG automatically.

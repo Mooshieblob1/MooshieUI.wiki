@@ -108,6 +108,7 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 ## Artists and characters
 
 - **Artists tab** (bottom panel): browse a server-hosted artist gallery, mark favourites, and insert artist tags. Inserting handles conflicts with any existing `@artist` tag (replace or add). The `@artist_name` syntax is normalized (underscores become spaces, parentheses are escaped).
+- **Artist categories**: right-click any artist card to assign it to a category, or to create a new one. Cards with no category show a dashed "+" chip where the category dot would be, and the filter bar above the grid has a **New category** button. Once categories exist you can filter the grid by them, and searching stays inside whichever filter (including Favourites) is active.
 - **Animadex character browser**: search a character index filtered by copyright, hair color, hair length, eye color, and gender; sort by count or random; toggle "LoRAs only." Selecting a character walks through a guided insertion flow that writes the character tags into your active prompt.
 
 ## Image interrogation (reverse a prompt from an image)

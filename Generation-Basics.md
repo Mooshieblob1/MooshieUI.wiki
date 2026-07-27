@@ -1,14 +1,15 @@
 # Generation Basics
 
-## Three generation modes
+## Four generation modes
 
 | Mode | Description |
 |------|-------------|
 | **Txt2Img** | Generate from positive and negative prompts |
 | **Img2Img** | Transform an existing image with adjustable denoise strength |
 | **Inpainting** | Selectively edit parts of an image with a built-in canvas mask editor |
+| **Image Edit** | Edit a reference image by describing the change in the prompt |
 
-Switch modes with a single click. Settings carry over between modes. For the inpaint canvas see [[Inpainting and the Canvas Editor]].
+Switch modes with a single click. Settings carry over between modes. For the inpaint canvas see [[Inpainting and the Canvas Editor]]. For instruction-driven editing see [[Image Edit Mode]].
 
 ## Core controls
 

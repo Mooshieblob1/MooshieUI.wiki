@@ -11,6 +11,7 @@
 - [[Upscaling and Face Fix]]
 - [[ControlNet and Style Transfer]]
 - [[Inpainting and the Canvas Editor]]
+- [[Image Edit Mode]]
 - [[Compare Grid]]
 
 **Models and output**
