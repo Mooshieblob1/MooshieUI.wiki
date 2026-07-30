@@ -29,6 +29,10 @@ Yes, as a thin client against a remote ComfyUI. See the remote/cloud section of 
 
 Models are identified by SHA256 hash, not filename, so renames are fine. If an architecture is misdetected, check that it is one of the supported families in [[Models and the Model Hub]]. Architecture support grows between releases, so the in-app behavior is the source of truth.
 
+## Generation fails with a quantization format error. What now?
+
+A quantized model is saved in a particular format, and ComfyUI can only load the formats its own version knows about. If generation stops with a message naming a format such as `int8_tensorwise` or `convrot_w4a4`, the installed ComfyUI predates that format. Click **Update ComfyUI** under **Settings > Performance** to move to the version MooshieUI currently pins, or use a non-quantized version of the model.
+
 ## How do I report a bug?
 
 Click the bug icon in the left sidebar (just below the connection indicator) to open **Report a problem** any time. Add a note and submit, and your app version, OS, and recent logs are bundled and filed as a GitHub issue for you, no GitHub account required. Nothing is sent unless you submit. If a problem is upscale or generation related, running the affected action first so it's captured in the logs helps a lot. See the diagnostics notes in [[Settings and Accessibility]].
