@@ -18,6 +18,7 @@ MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comf
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
 - [[Inpainting and the Canvas Editor]] - multi-layer canvas, mask painting, staging strip
 - [[Compare Grid]] - XYZ-style parameter sweeps with stitched output
+- [[Image Comparison]] - A/B viewer with slider, fade, difference and side-by-side modes
 - [[Models and the Model Hub]] - smart model detection, CivitAI/HuggingFace browser, model manager
 - [[Gallery and Metadata]] - persistent gallery, PNG/JXL metadata, drag-drop remix
 - [[Server, LAN and Multi-User]] - hosting MooshieUI for phones and other machines, roles and auth

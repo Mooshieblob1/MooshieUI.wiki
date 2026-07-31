@@ -14,6 +14,16 @@ Behavior worth knowing:
 - **Hash-based identification** - models are recognized by SHA256 hash (CivitAI AutoV2), so renamed files still resolve.
 - **Structural identification** - MooshieUI inspects the safetensors tensor keys and identifies the architecture from the weights themselves, and when those weights clearly disagree with the filename the weights win (so an SDXL model misnamed like a Flux one is still classified as SDXL). Anima (COSMOS), Cosmos Predict2, Wan 2.1, Flux, Qwen-Image, SD3, SDXL, and SD 1.5 are all recognized this way, whatever the file is named, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) or a quantized FP8 build is still classified as the Anima family. This matters twice over: it selects the matching text encoder for split models, and it routes ControlNet through the Anima LLLite path where that is required. See [[ControlNet and Style Transfer]].
 
+## Misfiled models still load
+
+ComfyUI's own loaders only accept files from their own folder, so a diffusion model (unet or DiT only) dropped into the checkpoints folder, or a full checkpoint sitting in diffusion models, used to fail at generation time. MooshieUI now reads the weights to tell which kind a file really is, switches to the matching loader without asking, and loads the file by its full path. Misfiled models simply work, with nothing to move and no error to decipher.
+
+Quantized GGUF files are the exception, since their loader comes from a third-party node that takes no path. Keep those in the folder their category expects.
+
+## Model information
+
+Selecting a model shows what the file itself declares: the preview thumbnail stored inside it, plus **Date**, **Implementation**, **SHA256**, **Merged from**, **Preprocessor**, **Encoder layer** and **ModelSpec version** where the author filled them in. An architecture worked out from the weights rather than declared in the file is marked **inferred**. Anything else the file declares is listed under **Other ModelSpec fields**, so nothing a model author wrote is hidden.
+
 ## GGUF quantized models
 
 `.gguf` diffusion models and text encoders generate like any other model, so you can run large architectures (Krea 2 and similar) on cards that cannot hold the full-precision weights.

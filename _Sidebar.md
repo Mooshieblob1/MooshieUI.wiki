@@ -13,6 +13,7 @@
 - [[Inpainting and the Canvas Editor]]
 - [[Image Edit Mode]]
 - [[Compare Grid]]
+- [[Image Comparison]]
 
 **Models and output**
 - [[Models and the Model Hub]]
