@@ -15,7 +15,27 @@ MooshieUI ships a local LLM (a llama.cpp GGUF server) that helps you write promp
 
 ## External LLM endpoint
 
-If you'd rather not use the bundled local model, you can point the assistant at an **External LLM endpoint** in Settings: any OpenAI-compatible API (LM Studio, OpenAI, OpenRouter, and similar). Set the **API base URL**, **Model**, and an optional **API key**. A bare base URL that omits the `/v1` path works too (for example a local server on `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
+If you'd rather not use the bundled local model, turn on **External LLM endpoint** in Settings and pick a **Provider**:
+
+- **Anthropic (Claude)**
+- **OpenAI**
+- **xAI (Grok)**
+- **OpenRouter**
+- **Self-hosted (OpenAI-compatible)** for LM Studio, Ollama, vLLM, and anything else that speaks the OpenAI chat API.
+
+The hosted providers come with their base URL and a default model already set, so all you add is a key. Only the self-hosted option shows an **API base URL** field. A bare base URL that omits the `/v1` path works (for example `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
+
+### Keys and sign-in
+
+Paste a key into **API key** and it is saved on the machine running MooshieUI, never in the browser. Once saved the field shows **Key saved** and stays empty; pasting a new key replaces it, and **Clear** removes it. Keyless local servers need no key at all.
+
+OpenRouter also offers **Sign in with OpenRouter**, which opens your browser, completes the sign-in, and stores the resulting key for you. Sign-in is desktop-only: in browser mode the button is replaced by a note asking for an API key instead.
+
+### Model
+
+**Model** is a free-text field with suggestions. **Load models** asks the endpoint for its model list and fills the suggestions; endpoints that do not publish a list still work if you type the model id yourself.
+
+Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another.
 
 ## Hosted / Docker notes
 
