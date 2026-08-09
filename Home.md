@@ -8,12 +8,13 @@ MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comf
 ## Start here
 
 - [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS source build
-- [[Generation Basics]] - the three modes and all the core controls
+- [[Generation Basics]] - the image modes and all the core controls
 - [[Prompting Guide]] - wildcards, prompt presets, scheduling, regional prompts, artists/characters, autocomplete
 - [[Prompt Assistant]] - the built-in local LLM that enhances or composes prompts
 
 ## Features by area
 
+- [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
 - [[Inpainting and the Canvas Editor]] - multi-layer canvas, mask painting, staging strip

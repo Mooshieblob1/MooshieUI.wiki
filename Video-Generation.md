@@ -1,0 +1,123 @@
+# Video Generation
+
+Video is a generation mode of its own, sitting next to Image at the top of the settings panel. It runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post.
+
+Image generation is untouched by any of this. Switching modes swaps the settings panel; nothing about your checkpoints or image workflows changes.
+
+## Models
+
+Video mode does not use your image checkpoints. It runs its own stack of four files: a diffusion model, a text encoder, and two VAEs. Pick a quality tier under **Models** and MooshieUI selects the matching set and downloads whatever is missing.
+
+| Tier | Size | Notes |
+|------|------|-------|
+| **NVFP4** | 12.5 GB | Blackwell (RTX 50 series) only. On older cards the weights are widened at runtime, which costs both speed and memory. |
+| **int8** | 21 GB | Recommended. |
+| **fp8** | 21 GB | |
+| **bf16** | 40 GB | Full precision. |
+
+The panel tells you how many of the four files are present and how large the remaining download is. Nothing generates until all four are installed.
+
+## Workflows
+
+The **Workflow** selector picks the graph the clip runs through. Each workflow needs its own H3 diffusion model file.
+
+| Workflow | What it takes |
+|----------|---------------|
+| **First / Last Frame** | Both frame slots are optional. Leave them empty for plain text to video, set only the first frame for image to video, or set both to interpolate between them. |
+| **Reference Images** | Up to 9 images describing subjects, style, or setting. At least one is required. |
+
+Under First / Last Frame there is a **Use first frame as last frame** toggle, which sends the opening image to the closing slot so the clip ends where it started and loops cleanly. A last frame you uploaded separately is remembered and comes back when you turn the toggle off.
+
+## Length, shape and resolution
+
+**Duration** is in seconds, but H3 only accepts frame counts of the form 17n+5, so the value snaps to the nearest valid length. The panel shows what you actually get, for example `101 frames at 24 fps`.
+
+**Aspect Ratio** offers the usual presets plus **Match image shape**, which takes the shape of the uploaded frame instead. With no frame uploaded it falls back to 16:9 and says so.
+
+**Pixel Budget** sets the total pixels per frame in megapixels. Width and height are derived from the budget and the aspect ratio, snapped to multiples of 32, and the resulting resolution is printed under the slider.
+
+Pixel budget and duration are the two settings that drive VRAM. MooshieUI estimates what the current setup needs against what your GPU has free and warns you before you queue it, with a one-click suggestion for a lower budget that fits. A separate warning appears if VRAM Mode is set to high in Settings, which keeps the whole model resident and usually makes video much slower.
+
+## Writing the prompt
+
+H3 was not trained on free prose. It expects prompts written as labelled sections, and prompts that ignore the format tend to produce weak motion.
+
+The **H3 prompt format** guide next to the prompt box explains the whole thing, in four tabs:
+
+- **Structure** lists each section in order and what belongs in it, with your current setup (task, frame count, fps, seconds) shown at the top.
+- **Rules** covers the parts that matter most: Shot 1 carries no timestamp and every later shot opens with one in increasing order, the visual style is stated once right after `[Shot 1]`, camera moves need a type, an amplitude and a speed, speaker tags sit outside the quotation marks, and on-screen text is copied exactly inside double quotes and never translated.
+- **Full example** is a complete prompt for the setup you have right now. Replace the content, keep the shape.
+- **Template** is the same thing as a skeleton with angle-bracket placeholders, with a copy button.
+
+There are two formats. The standard format has 3 fields and covers ordinary text to video. The reference format has 6 sections and is what you want when you are feeding labelled inputs such as `<Subject 1>` or `<Picture 1>`, since it carries the summary, the per-input descriptions, and the retention strengths that say how closely each one should be followed.
+
+## Timeline
+
+For anything longer than a single shot, turn on **Use timeline** to storyboard the shot list rather than describing it all in one block of prose.
+
+The timeline has three tracks. **Shots** is the sequence itself: each segment carries its own prompt, a start and a length in frames, and optionally a still or a clip as its source. **Motion refs** and **Audio refs** are optional and replace the generated motion or sound where they sit.
+
+Alongside it are:
+
+- **Cast**, up to three recurring characters with a description and a photo, referenced from shot prompts as `@character1`, `@character2` and `@character3`.
+- **Sound**, split into an overall soundscape (ambient sound inside the scene) and non-diegetic music (score sitting over it).
+
+The header shows how much of the render window the shot list currently fills, and warns you when the timeline runs past it. Turning the timeline off hands control back to the settings panel.
+
+## Going faster
+
+**Turbo LoRA** is a distilled adapter that samples in 4 to 8 steps instead of 20, around five times faster. Motion stays close to the full model and the finest detail softens a little. **Turbo Steps** sets the count: 4 is fastest, 6 to 8 recovers most of the detail, and above 8 nothing improves. Turning it on installs the Turbo sampler nodes and the LoRA, then restarts ComfyUI.
+
+**Frame Interpolation** generates in-between frames after sampling, so playback looks smoother without changing the clip's length. **Interpolation** sets how many frames are created per original frame, and the panel tells you the resulting playback fps. Advanced exposes flow scale, fast mode, and ensemble. Turning it on installs the interpolation nodes and a 20 MB checkpoint, then restarts ComfyUI.
+
+You can also smooth a clip after the fact: the **Smooth** action on a gallery video runs interpolation on it without regenerating. Length and audio stay the same.
+
+## Watching the result
+
+Video in the gallery gets a real player rather than a bare HTML5 element. Play and pause, mute and set volume, toggle loop, step to the previous or next frame, change playback speed, and go fullscreen. The scrubber and the timeline are sized for a mouse rather than pixel-hunted.
+
+**Seam check** loops just the last and first second on their own so you can judge how cleanly the clip wraps, with a percentage showing how far apart the two ends are. Use it before exporting, since a bad seam is what makes a loop visibly stutter.
+
+## Exporting
+
+**Export** opens a popover that estimates the file size before you commit to it.
+
+| Format | Notes |
+|--------|-------|
+| **AVIF** | Smallest file by a wide margin. Plays in current browsers, but Discord and most chat apps will not animate it inline. |
+| **WebP** | Animates inline on Discord and in every current browser. The safe pick for sharing. |
+| **GIF** | Plays anywhere, including old clients. Much larger files. |
+| **MP4** | Plays everywhere and is the only format that keeps the audio. It is a video rather than an animated image, so it will not autoplay inline the way a GIF does. |
+
+MP4 needs an H.264 encoder and is unavailable if the ComfyUI environment does not have one.
+
+Presets cover **Smooth**, **Balanced** and **Max quality**, with a **Discord-safe** preset for GIF. **Advanced** exposes frame rate, width, quality, colors, and repeat count.
+
+**Loop fix** decides how the ends are joined:
+
+| Mode | What it does |
+|------|--------------|
+| **Auto** | Measures the seam and trims the duplicate frame when the ends already match. |
+| **None** | Encodes the frames exactly as generated. |
+| **Trim last frame** | Drops the final frame so a matching first and last frame do not play twice. |
+| **Crossfade** | Blends the tail into the head to hide a near-match seam. |
+| **Ping-pong** | Plays forward then backward. Always seamless, roughly double the size. |
+
+Set a **Size limit** of Discord (free) 10 MB or Discord Nitro 500 MB and the popover flags an export that will not fit before you try to upload it. Finished exports can be saved, copied to the clipboard, or downloaded in browser mode.
+
+## Using it
+
+1. Switch the mode tab to **Video**.
+2. Pick a quality tier under **Models** and download the four files if they are missing.
+3. Choose a workflow, and fill the frame slots or reference slots it asks for.
+4. Set the duration, aspect ratio, and pixel budget. Check the VRAM note.
+5. Write the prompt in the H3 format. Open the guide and copy the template if you have not used it before.
+6. Generate.
+7. Review the clip in the player, run a seam check if it is meant to loop, then export.
+
+## See also
+
+- [[Generation Basics]] for the settings shared with image generation
+- [[Prompting Guide]] for prompt writing in general
+- [[Gallery and Metadata]] for how clips are stored and filtered
+- [[Models and the Model Hub]] for image checkpoints, which are separate from the H3 stack
