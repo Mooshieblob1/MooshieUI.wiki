@@ -6,7 +6,7 @@ Image generation is untouched by any of this. Switching modes swaps the settings
 
 ## Models
 
-Video mode does not use your image checkpoints. It runs its own stack of four files: a diffusion model, a text encoder, and two VAEs. Pick a quality tier under **Models** and MooshieUI selects the matching set and downloads whatever is missing.
+Video mode does not use your image checkpoints. Each quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **Reference Images**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
 
 | Tier | Size | Notes |
 |------|------|-------|
@@ -15,7 +15,7 @@ Video mode does not use your image checkpoints. It runs its own stack of four fi
 | **fp8** | 21 GB | |
 | **bf16** | 40 GB | Full precision. |
 
-The panel tells you how many of the four files are present and how large the remaining download is. Nothing generates until all four are installed.
+Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
 
 ## Workflows
 
@@ -27,6 +27,10 @@ The **Workflow** selector picks the graph the clip runs through. Each workflow n
 | **Reference Images** | Up to 9 images describing subjects, style, or setting. At least one is required. |
 
 Under First / Last Frame there is a **Use first frame as last frame** toggle, which sends the opening image to the closing slot so the clip ends where it started and loops cleanly. A last frame you uploaded separately is remembered and comes back when you turn the toggle off.
+
+Every frame and reference slot has a **Choose from gallery** button next to the upload control, for pulling in an image you already generated instead of uploading a fresh file. It opens a picker over the gallery; frame slots take one image, reference slots let you pick as many as you have room for.
+
+The gallery works the other way too: hover any still image and use **Make video** to send it straight into a new video generation as the first frame, or **Add as video reference** to add it to the reference slots. Both actions switch you to Video mode with the slot already filled.
 
 ## Length, shape and resolution
 
@@ -108,7 +112,7 @@ Set a **Size limit** of Discord (free) 10 MB or Discord Nitro 500 MB and the pop
 ## Using it
 
 1. Switch the mode tab to **Video**.
-2. Pick a quality tier under **Models** and download the four files if they are missing.
+2. Pick a quality tier under **Models** and download whatever is missing.
 3. Choose a workflow, and fill the frame slots or reference slots it asks for.
 4. Set the duration, aspect ratio, and pixel budget. Check the VRAM note.
 5. Write the prompt in the H3 format. Open the guide and copy the template if you have not used it before.

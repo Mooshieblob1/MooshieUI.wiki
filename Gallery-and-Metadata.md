@@ -6,6 +6,7 @@
 - **Thumbnail grid** - responsive, sortable by date.
 - **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close.
 - **Image management** - rename, delete, copy to clipboard, and upscale from the gallery.
+- **Video actions** - hover a still image for **Make video** (send it to a new video generation as the first frame) or **Add as video reference** (add it to the reference slots). See [[Video Generation]].
 - **Compare** - hold any two images against each other in a slider, fade, difference or side-by-side view. See [[Image Comparison]].
 - **Mode labels** - each image shows whether it came from txt2img, img2img, or inpainting.
 
