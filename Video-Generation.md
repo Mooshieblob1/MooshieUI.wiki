@@ -72,6 +72,8 @@ The header shows how much of the render window the shot list currently fills, an
 
 **Turbo LoRA** is a distilled adapter that samples in 4 to 8 steps instead of 20, around five times faster. Motion stays close to the full model and the finest detail softens a little. **Turbo Steps** sets the count: 4 is fastest, 6 to 8 recovers most of the detail, and above 8 nothing improves. Turning it on installs the Turbo sampler nodes and the LoRA, then restarts ComfyUI.
 
+**TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
+
 **Frame Interpolation** generates in-between frames after sampling, so playback looks smoother without changing the clip's length. **Interpolation** sets how many frames are created per original frame, and the panel tells you the resulting playback fps. Advanced exposes flow scale, fast mode, and ensemble. Turning it on installs the interpolation nodes and a 20 MB checkpoint, then restarts ComfyUI.
 
 You can also smooth a clip after the fact: the **Smooth** action on a gallery video runs interpolation on it without regenerating. Length and audio stay the same.

@@ -20,6 +20,7 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 - **VAE selector** - optional override; defaults to the checkpoint's built-in VAE.
 - **LoRA support** - add unlimited LoRAs with independent model/CLIP strength sliders (0 to 2), per-LoRA enable/disable, searchable dropdown, and an active-count badge. See also LoRA presets in the [[Prompting Guide]].
 - **Sampler and scheduler** - all ComfyUI samplers and schedulers.
+- **TeaCache (Anima)** - when an Anima checkpoint is selected, the sampler panel adds a TeaCache toggle. It reuses the previous step's output on steps where little changed, skipping the forward pass. Off by default; small risk of softer detail when enabled.
 - **Steps** - 1 to 150.
 - **CFG scale** - 0 to 30, 0.1 precision.
 - **Seed** - fixed, or -1 for a new random seed each generation.
