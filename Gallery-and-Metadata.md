@@ -4,11 +4,12 @@
 
 - **Persistent** - every generated image is saved to disk and available across sessions. Metadata is stored in SQLite, not by scanning directories.
 - **Thumbnail grid** - responsive, sortable by date.
-- **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close.
+- **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close. The metadata panel includes how long the image or video took to generate.
 - **Image management** - rename, delete, copy to clipboard, and upscale from the gallery.
 - **Video actions** - hover a still image for **Make video** (send it to a new video generation as the first frame) or **Add as video reference** (add it to the reference slots). See [[Video Generation]].
 - **Compare** - hold any two images against each other in a slider, fade, difference or side-by-side view. See [[Image Comparison]].
 - **Mode labels** - each image shows whether it came from txt2img, img2img, or inpainting.
+- **Show Generation Time** - a checkbox in the gallery toolbar that displays each item's generation time directly on the grid and details view, instead of only on hover.
 
 In hosted/multi-user mode each user has an isolated gallery.
 
