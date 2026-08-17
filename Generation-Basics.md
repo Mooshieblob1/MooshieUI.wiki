@@ -18,7 +18,7 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 - **Positive and negative prompts** - multi-line, manually resizable, with a live CLIP token count (`count/limit`) in the top-right corner of each box that turns amber once a prompt spills past the 75-token chunk boundary. An **Add Prompt Block** button below each box adds extra named prompt blocks that join in order at send time. A toggle beside the **Regional prompt** button can fold the two boxes into a single **combined view** with a Positive/Negative tab switcher. See [[Prompting Guide]] for the combined view, weighting, additive blocks, wildcards, presets, scheduling, and more.
 - **Checkpoint selector** - searchable, auto-populated from ComfyUI, with recommended models that auto-download on selection (progress bar + file size).
 - **VAE selector** - optional override; defaults to the checkpoint's built-in VAE.
-- **LoRA support** - add unlimited LoRAs with independent model/CLIP strength sliders (0 to 2), per-LoRA enable/disable, searchable dropdown, and an active-count badge. See also LoRA presets in the [[Prompting Guide]].
+- **LoRA support** - add unlimited LoRAs with independent model/CLIP strength sliders (0 to 2), per-LoRA enable/disable, searchable dropdown, and an active-count badge. The LoRA list can be collapsed to save space; the state is remembered between sessions. Clicking a trigger word chip on a LoRA card inserts that word into the positive prompt, highlights it there, and automatically removes it again if you disable or delete that LoRA. See also LoRA presets in the [[Prompting Guide]].
 - **Sampler and scheduler** - all ComfyUI samplers and schedulers.
 - **TeaCache (Anima)** - when an Anima checkpoint is selected, the sampler panel adds a TeaCache toggle. It reuses the previous step's output on steps where little changed, skipping the forward pass. Off by default; small risk of softer detail when enabled.
 - **Steps** - 1 to 150.
@@ -33,6 +33,7 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 - **Custom aspect ratio** - enter any width/height; the ratio is maintained when you adjust resolution.
 - **Swap dimensions** - one-click width/height swap.
 - **Resolution slider** - 64px to 2048px, dimensions computed from your aspect ratio.
+- **Lock resolution** - toggle next to the resolution controls. Switching checkpoints normally resets width/height to that model's default resolution; enabling the lock keeps your current dimensions fixed through model swaps.
 
 ## Smart model detection
 
