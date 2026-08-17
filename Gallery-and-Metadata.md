@@ -11,7 +11,7 @@
 - **Mode labels** - each image shows whether it came from txt2img, img2img, or inpainting.
 - **Show Generation Time** - a checkbox in the gallery toolbar that displays each item's generation time directly on the grid and details view, instead of only on hover.
 
-In hosted/multi-user mode each user has an isolated gallery.
+In hosted/multi-user mode each user has an isolated gallery. Images auto-delete after 7 days as a safety net against unbounded disk growth on shared servers; if you are the only person using this server (for example, connecting to your own home PC over Tailscale), enable **Never auto-delete gallery images** in Settings > Gallery to keep images indefinitely.
 
 ## Save format
 

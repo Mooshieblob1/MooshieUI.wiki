@@ -23,6 +23,7 @@ Other multi-user behavior:
 
 - Per-user gallery isolation.
 - Per-user storage limit (default 1 GB).
+- Gallery images auto-delete after 7 days by default; an admin can disable this (**Never auto-delete gallery images** in Settings > Gallery) for single-owner setups reached remotely, e.g. over Tailscale.
 - Non-admin users can submit model-download requests for admin/moderator approval (see [[Models and the Model Hub]]).
 
 ## Authentication
