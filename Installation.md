@@ -19,6 +19,10 @@ The installer streams real-time output as a matrix-style backdrop with per-step 
 
 > Disk space: roughly 5 to 10 GB (Python + PyTorch + ComfyUI). Install takes 5 to 15 minutes depending on your connection.
 
+### AMD ROCm on Windows (preview)
+
+On Windows, setup detects a specific allowlist of AMD GPUs (RX 9070 / 9070 XT, RX 9060 XT, Radeon AI PRO R9700, RX 7900 XTX, Radeon PRO W7900, RX 7700 — note RX 7700 XT is not supported) and installs AMD's ROCm 7.2.1 preview build of PyTorch instead of the CPU fallback. This path uses an isolated Python 3.12 environment (the preview wheels are cp312-only) instead of the usual 3.11. Unsupported AMD GPUs on Windows still fall back to CPU mode.
+
 ## Self-host / server mode (Docker)
 
 MooshieUI can run headless and serve the same web UI over your network.
