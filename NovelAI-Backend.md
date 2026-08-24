@@ -1,0 +1,99 @@
+# NovelAI Backend
+
+MooshieUI can generate through NovelAI's image API as a second backend alongside ComfyUI. Paste an API key in Settings and four NovelAI models appear in the normal model dropdown. Selecting one switches the whole generation page over: the controls NovelAI does not have are hidden, and NovelAI's own controls take their place.
+
+Generations run on NovelAI's servers and spend your Anlas. Everything else in the app (gallery, metadata, comparison, upscaling) works the same.
+
+## Setup
+
+1. In NovelAI, open **User Settings, Account** and create a persistent API token.
+2. In MooshieUI, open **Settings, NovelAI** and paste it into **API Key**, then **Save**.
+3. The key is stored on the backend and never shown again. **Clear** removes it.
+
+The same section shows your **Anlas** balance, whether an **Opus subscription** is active, and your remaining **Opus Generation Allowance** with the daily refill rate. **Refresh** re-checks with NovelAI. Turn on **Show Anlas above the generate button** to pin a compact version of that readout to the generation page.
+
+## Models
+
+Four entries join the model dropdown:
+
+- **NovelAI V5 Full**
+- **NovelAI V5 Curated**
+- **NovelAI V4.5 Full**
+- **NovelAI V4 Full**
+
+Per-character prompts, Vibe Transfer and Precise Reference are per-model capabilities. Where a model does not support one, the panel says so instead of letting you build a request that would be rejected.
+
+Picking a NovelAI model applies NovelAI's recommended sampling defaults: 23 steps, guidance 7.0, Euler Ancestral, Karras, guidance rescale 0.
+
+## Characters
+
+NovelAI keeps characters apart rather than blending them into one description. The **Characters** panel gives each one its own positive and negative box, so "one in a red coat, one in a blue coat" stays that way.
+
+**Place characters on a grid** turns on explicit positions (column and row per character). With it off, NovelAI decides the placement. There is a cap on how many characters you can add, and the panel states it when you reach it.
+
+## Image references
+
+Two reference types, and they cannot be combined. Adding to one clears the other.
+
+- **Vibe Transfer** carries the mood, palette and style of a reference image into the result. Each new image costs Anlas to encode, and the panel shows the amount before you commit. **Normalize strengths** scales multiple vibes so they add up to 1, matching the option in NovelAI's own client.
+- **Precise Reference** copies a character or a style with more control than Vibe Transfer. Each image has a strength and an **Information extracted** setting: Character, Style, or both.
+
+## NovelAI options
+
+The **NovelAI options** panel carries the settings that only exist on this backend:
+
+- **Quality tags** appends NovelAI's own quality tags to the prompt.
+- **Undesired content preset**: Heavy, Light, Human focus, or None.
+- **Variety+** adds variation to the first steps for livelier compositions.
+- **Dynamic thresholding** reins in oversaturated color at high guidance.
+- **Guidance rescale** and **Undesired content strength**. Setting the latter to anything other than 1.00 costs 30 percent more Anlas, and the panel says so.
+- **Legacy undesired content** for matching older images.
+
+A token counter sits under each prompt box, showing the estimate against NovelAI's limit.
+
+## Cost
+
+The generate button shows the Anlas cost of the pending request before you send it, so option changes that raise the price are visible while you are making them.
+
+## Local post-processing
+
+Upscaling and face fixing run on your own machine after NovelAI returns the image, so they cost no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].
+
+## Director Tools
+
+Director Tools run one of NovelAI's image passes over a picture you already have. **They are free: NovelAI charges no Anlas for them.**
+
+| Tool | What it does |
+|------|--------------|
+| **Background Removal** | Cuts the subject out onto transparency |
+| **Line Art** | Reduces the image to clean line work |
+| **Sketch** | Redraws it as a rough sketch |
+| **Colorize** | Adds color to line art or a sketch |
+| **Change Emotion** | Changes the expression on a face |
+| **Declutter** | Removes text, panels and other clutter |
+
+Open the modal from any image you already have: right-click a session output, right-click the live preview once a generation has finished, or use the **Director Tools** button in the gallery (a labelled button in details view, a **DT** button on hover in grid view). The entry only appears while a NovelAI model is selected and a key is saved.
+
+Colorize and Change Emotion take two extra fields. **Guidance (optional)** is free-text direction, for example "blonde hair, blue eyes". **Defry** (0 to 5) sets how far the tool may stray from the source, with 0 staying closest. Change Emotion also requires an **Emotion**, one word in English, and will not run without it. The other four tools ignore all three fields and hide them.
+
+Results arrive in the session grid and the gallery like any other generation. Ctrl+Enter submits from a text field, Escape closes.
+
+## Enhance for V5
+
+With a V5 model selected, the prompt box offers **Enhance for V5** alongside the normal enhance. V5 wants a natural language scene body and structured character boxes, which is the opposite of what the danbooru-style enhance produces, so this is a separate path. V4.5 and V4 keep the existing one.
+
+It runs on the local LLM from the [[Prompt Assistant]], so no Anlas is spent, and it takes its own instruction box rather than reading the prompt: describe the scene you want, paste a prompt to rewrite, or give an instruction like "make my prompt more cinematic". **Copy existing prompt** fills it from what you already have. **Rewrite language** picks the language the scene description is written in, and Auto detects it from your prompt.
+
+Nothing is applied until you choose. The review screen lists the base prompt, undesired content, and each character side by side as **Now** and **Proposed**, with a checkbox on each and a running token count against the budget. **Apply selected** takes only what you ticked, and **Undo V5 rewrite** reverses it afterwards.
+
+## Importing NovelAI images
+
+Drop a NovelAI image onto the app and it asks what you want to do with it: **Image2Image**, **Vibe Transfer**, or **Precise Reference**. If the file carries NovelAI metadata, it offers to import that instead.
+
+The import screen lets you choose which parts to take: prompt, undesired content, characters, settings, seed. Characters can **Append** to the ones already in the panel or replace them, and **Remove Existing Characters** clears the panel first so an image with no characters of its own does not leave the old ones behind. **Clean Imports** strips the quality tags this app adds on its own along with inline syntax no backend here supports.
+
+An image made with img2img has no source image in its metadata, so importing its settings starts a fresh image2image rather than reproducing the original. The dialog says so at the time.
+
+## Inpainting and img2img
+
+While a NovelAI model is selected, NovelAI's own inpainting and img2img replace the ComfyUI ones. The canvas and mask painting work as they do elsewhere, see [[Inpainting and the Canvas Editor]]. **Strength** and **Noise** are in the **Image settings** panel, along with **Keep the area outside the mask**, which pastes the untouched original back over everything outside the mask.

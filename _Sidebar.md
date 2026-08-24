@@ -8,6 +8,7 @@
 - [[Prompt Assistant]]
 
 **Generation features**
+- [[NovelAI Backend]]
 - [[Video Generation]]
 - [[Upscaling and Face Fix]]
 - [[ControlNet and Style Transfer]]
