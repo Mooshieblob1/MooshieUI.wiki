@@ -61,7 +61,7 @@ Upscaling and face fixing run on your own machine after NovelAI returns the imag
 
 ## Director Tools
 
-Director Tools run one of NovelAI's image passes over a picture you already have. **They are free: NovelAI charges no Anlas for them.**
+Director Tools run one of NovelAI's image passes over a picture you already have. Cost follows the size of the source image, not the tool you pick. Opus covers one image of 1MP or under; a larger or upscaled source costs Anlas on every plan (around 30 at 2MP, 60 at 3MP). **Background Removal is never covered and costs about three times as much.**
 
 | Tool | What it does |
 |------|--------------|
@@ -72,11 +72,25 @@ Director Tools run one of NovelAI's image passes over a picture you already have
 | **Change Emotion** | Changes the expression on a face |
 | **Declutter** | Removes text, panels and other clutter |
 
-Open the modal from any image you already have: right-click a session output, right-click the live preview once a generation has finished, or use the **Director Tools** button in the gallery (a labelled button in details view, a **DT** button on hover in grid view). The entry only appears while a NovelAI model is selected and a key is saved.
+Open the modal from any image you already have: right-click a session output, right-click the live preview once a generation has finished, right-click a gallery image, or use the **Director Tools** button in the gallery (a labelled button in details view, a **DT** button on hover in grid view). Opening a gallery image full size gives you a **Director Tools** button in the lightbox toolbar as well. Every entry only appears while a NovelAI model is selected and a key is saved, and never on a video.
 
 Colorize and Change Emotion take two extra fields. **Guidance (optional)** is free-text direction, for example "blonde hair, blue eyes". **Defry** (0 to 5) sets how far the tool may stray from the source, with 0 staying closest. Change Emotion also requires an **Emotion**, one word in English, and will not run without it. The other four tools ignore all three fields and hide them.
 
 Results arrive in the session grid and the gallery like any other generation. Ctrl+Enter submits from a text field, Escape closes.
+
+## Enhance an image
+
+Enhance redraws an image you already have at a larger size. It is NovelAI's own upscale-and-redraw pass, so it is not the same thing as the local upscaler and not the same thing as the prompt **Enhance for V5** below.
+
+Open it from the **Enhance** button in the lightbox toolbar, or by right-clicking a gallery image. Like Director Tools, it only appears while a NovelAI model is selected and a key is saved, and never on a video.
+
+**Upscale Amount** is either **1x**, which redraws at the original size, or **Max**, which is the largest whole multiple that still fits NovelAI's 3MP ceiling for this particular image. Max hides itself when the source is already close enough to the ceiling that there is nothing to gain. Both buttons show the size they will produce and an estimated Anlas cost, and say **Free on Opus** when the Opus allowance covers it.
+
+**Magnitude** is how much the redraw may change the image, from 1 to 5, with 3 as the default. The slider moves in whole steps, but you can type a value with two decimals (1.25 and so on) into the box next to it. **Show Advanced** replaces it with the raw **Strength** and **Noise** the magnitude was standing in for, seeded from wherever the slider was.
+
+There is no prompt box in the modal. Enhance uses the prompt, undesired content and characters that are in the generation panel right now, so change them there to change what the enhance draws. Leaving them as they are keeps the image close to what it was.
+
+Results arrive in the session grid and the gallery like any other generation. Escape closes the modal.
 
 ## Enhance for V5
 

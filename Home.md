@@ -14,7 +14,7 @@ MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comf
 
 ## Features by area
 
-- [[NovelAI Backend]] - generating through NovelAI, Director Tools, Anlas and Opus status
+- [[NovelAI Backend]] - generating through NovelAI, Director Tools, Enhance, Anlas and Opus status
 - [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
