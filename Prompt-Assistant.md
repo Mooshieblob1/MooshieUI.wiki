@@ -20,7 +20,9 @@ If you'd rather not use the bundled local model, turn on **External LLM endpoint
 - **Anthropic (Claude)**
 - **OpenAI**
 - **xAI (Grok)**
+- **xAI (Grok, SuperGrok sign-in)**
 - **OpenRouter**
+- **Nous Research**
 - **Self-hosted (OpenAI-compatible)** for LM Studio, Ollama, vLLM, and anything else that speaks the OpenAI chat API.
 
 The hosted providers come with their base URL and a default model already set, so all you add is a key. Only the self-hosted option shows an **API base URL** field. A bare base URL that omits the `/v1` path works (for example `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
@@ -29,13 +31,21 @@ The hosted providers come with their base URL and a default model already set, s
 
 Paste a key into **API key** and it is saved on the machine running MooshieUI, never in the browser. Once saved the field shows **Key saved** and stays empty; pasting a new key replaces it, and **Clear** removes it. Keyless local servers need no key at all.
 
-OpenRouter also offers **Sign in with OpenRouter**, which opens your browser, completes the sign-in, and stores the resulting key for you. Sign-in is desktop-only: in browser mode the button is replaced by a note asking for an API key instead.
+Three providers offer a sign-in instead of a pasted key. Sign-in is desktop-only: in browser mode the button is replaced by a note asking for an API key instead.
+
+- **OpenRouter** opens your browser, completes the sign-in, and stores the key it issues. That key does not expire.
+- **Nous Research** registers this install as its own OAuth client and signs you in the same way. It issues a short-lived token rather than a key, so the app refreshes it in the background and you stay signed in.
+- **xAI (Grok, SuperGrok sign-in)** is a device code flow: the app shows a code to enter on the xAI sign-in page. This is what lets a SuperGrok subscription pay for inference instead of prepaid API credits. xAI hands out OAuth client ids by arrangement and has issued none to this project, so sign-in uses the public client id of xAI's own CLI, the same one other third-party Grok clients use, which means the consent screen names xAI's app rather than MooshieUI. **xAI OAuth client ID (optional)** overrides it if you have been issued one, and **Scope (optional)** goes with it. Neither is a secret. Whether an account may mint a token at all is decided per account, so some accounts are refused whichever client id is used.
+
+**xAI (Grok)** without the sign-in is still there as the plain API-key provider.
 
 ### Model
 
 **Model** is a free-text field with suggestions. **Load models** asks the endpoint for its model list and fills the suggestions; endpoints that do not publish a list still work if you type the model id yourself.
 
-Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another.
+Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another. Signing out clears the stored token along with it.
+
+Reference images in NovelAI's **Enhance for V5** need a model that can see images. The bundled local model cannot, so pick a vision-capable model on an external provider before attaching any; see [[NovelAI Backend]].
 
 ## Hosted / Docker notes
 

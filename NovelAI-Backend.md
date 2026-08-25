@@ -59,6 +59,8 @@ The generate button shows the Anlas cost of the pending request before you send 
 
 Upscaling and face fixing run on your own machine after NovelAI returns the image, so they cost no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].
 
+The **Refine** button on the live preview follows the same split. With a NovelAI model selected and a key saved it opens NovelAI's **Enhance** instead of the local chain, because a paid img2img pass at a larger canvas is a different operation with its own controls. With no key it falls back to the local chain, and if no local checkpoint is picked here it says so rather than failing on a missing model.
+
 ## Director Tools
 
 Director Tools run one of NovelAI's image passes over a picture you already have. Cost follows the size of the source image, not the tool you pick. Opus covers one image of 1MP or under; a larger or upscaled source costs Anlas on every plan (around 30 at 2MP, 60 at 3MP). **Background Removal is never covered and costs about three times as much.**
@@ -78,25 +80,47 @@ Colorize and Change Emotion take two extra fields. **Guidance (optional)** is fr
 
 Results arrive in the session grid and the gallery like any other generation. Ctrl+Enter submits from a text field, Escape closes.
 
-## Enhance an image
+## Enhance, Upscale and Variations
 
-Enhance redraws an image you already have at a larger size. It is NovelAI's own upscale-and-redraw pass, so it is not the same thing as the local upscaler and not the same thing as the prompt **Enhance for V5** below.
+Three NovelAI passes over an image you already have, sharing one modal with a tab each: **Enhance**, **Upscale 4x** and **Variations**. None of them is the local upscaler, and none is the prompt **Enhance for V5** below.
 
-Open it from the **Enhance** button in the lightbox toolbar, or by right-clicking a gallery image. Like Director Tools, it only appears while a NovelAI model is selected and a key is saved, and never on a video.
+Open the modal from the lightbox toolbar, from the hover buttons on a gallery tile, or by right-clicking a gallery image. All three get their own button, in the same order everywhere, because they cost very different amounts and the cheap one should not sit behind the expensive one. They only appear while a NovelAI model is selected and a key is saved, and never on a video.
 
-**Upscale Amount** is either **1x**, which redraws at the original size, or **Max**, which is the largest whole multiple that still fits NovelAI's 3MP ceiling for this particular image. Max hides itself when the source is already close enough to the ceiling that there is nothing to gain. Both buttons show the size they will produce and an estimated Anlas cost, and say **Free on Opus** when the Opus allowance covers it.
+Results arrive in the session grid and the gallery like any other generation. Started from the lightbox, the result takes over the lightbox rather than landing silently behind it. Escape closes the modal, and Ctrl+Enter submits from whichever modal is on top.
+
+### Enhance
+
+Redraws the image at a larger size. This is NovelAI's own upscale-and-redraw pass.
+
+**Upscale Amount** is **1x**, which redraws at the original size, **1.5x**, or **Max**, the largest whole multiple that still fits NovelAI's 3MP ceiling for this particular image. A button hides itself when the source is already close enough to the ceiling that there is nothing to gain. Each one shows the size it will produce and an estimated Anlas cost, and says **Free on Opus** when the Opus allowance covers it.
 
 **Magnitude** is how much the redraw may change the image, from 1 to 5, with 3 as the default. The slider moves in whole steps, but you can type a value with two decimals (1.25 and so on) into the box next to it. **Show Advanced** replaces it with the raw **Strength** and **Noise** the magnitude was standing in for, seeded from wherever the slider was.
 
-There is no prompt box in the modal. Enhance uses the prompt, undesired content and characters that are in the generation panel right now, so change them there to change what the enhance draws. Leaving them as they are keeps the image close to what it was.
+There is no prompt box. Enhance uses the prompt, undesired content and characters that are in the generation panel right now, so change them there to change what the enhance draws. Leaving them as they are keeps the image close to what it was.
 
-Results arrive in the session grid and the gallery like any other generation. Escape closes the modal.
+### Upscale 4x
+
+Enlarges the image 4x with NovelAI's own upscaler. Nothing is redrawn and no prompt is sent, so the prompt and characters in the generation panel are ignored. It is a fixed 4x model, so there is no amount to choose, only a **Result** size to read.
+
+The price follows the size of the image going in, not the size coming out, which makes it far cheaper than a redraw. The upscaler takes images up to 3MP; past that the tab says so and points you at Enhance instead.
+
+### Variations
+
+Redraws the image several times at the same size, using the prompt in the generation panel.
+
+**Variations** is how many to make, 1 to 8, with 4 as the default. Every one is charged in full. **Variety** is how far each may stray from the source, from 0.10 to 0.90, with 0.40 as the default.
+
+A finished set opens in the lightbox as a grid rather than as one image. The toolbar toggles between **Show all variations** and **Show one image**, and any tile can be opened on its own or fed straight back into one of the three passes. The grouping is session state and is never written to disk, so a batch reopened after a restart is a plain set of gallery images again.
 
 ## Enhance for V5
 
 With a V5 model selected, the prompt box offers **Enhance for V5** alongside the normal enhance. V5 wants a natural language scene body and structured character boxes, which is the opposite of what the danbooru-style enhance produces, so this is a separate path. V4.5 and V4 keep the existing one.
 
 It runs on the local LLM from the [[Prompt Assistant]], so no Anlas is spent, and it takes its own instruction box rather than reading the prompt: describe the scene you want, paste a prompt to rewrite, or give an instruction like "make my prompt more cinematic". **Copy existing prompt** fills it from what you already have. **Rewrite language** picks the language the scene description is written in, and Auto detects it from your prompt.
+
+**Edit current prompt** sends your current prompt, undesired content and character boxes along with your instruction, so the rewrite edits what you already have instead of starting over.
+
+**Reference images** attaches up to four pictures you can point at in the instruction, for example "put the outfit from image 1 on her". Add them with **Upload**, **Paste** or **Gallery**, and give each an optional **Label** if you would rather name one than number it. The assistant describes what it sees in words before it rewrites, so this needs a model that can see images. The bundled local model cannot, so attach references only with a vision-capable model on an external provider; see [[Prompt Assistant]].
 
 Nothing is applied until you choose. The review screen lists the base prompt, undesired content, and each character side by side as **Now** and **Proposed**, with a checkbox on each and a running token count against the budget. **Apply selected** takes only what you ticked, and **Undo V5 rewrite** reverses it afterwards.
 
