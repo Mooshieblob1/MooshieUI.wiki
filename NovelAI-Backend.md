@@ -10,7 +10,7 @@ Generations run on NovelAI's servers and spend your Anlas. Everything else in th
 2. In MooshieUI, open **Settings, NovelAI** and paste it into **API Key**, then **Save**.
 3. The key is stored on the backend and never shown again. **Clear** removes it.
 
-The same section shows your **Anlas** balance, whether an **Opus subscription** is active, and your remaining **Opus Generation Allowance** with the daily refill rate. **Refresh** re-checks with NovelAI. Turn on **Show Anlas above the generate button** to pin a compact version of that readout to the generation page.
+The same section shows your **Anlas** balance, whether an **Opus subscription** is active, and your remaining **Opus Generation Allowance** with the daily refill rate. V5 is not covered by Opus unlimited: its free generations come out of that allowance, so once it is empty a V5 generation costs real Anlas until it refills, and the cost badges say so. V4.5 and V4 keep the unconditional Opus discount inside the 1MP, 28-step window. **Refresh** re-checks with NovelAI. Turn on **Show Anlas above the generate button** to pin a compact version of that readout to the generation page.
 
 ## Models
 
@@ -25,11 +25,19 @@ Per-character prompts, Vibe Transfer and Precise Reference are per-model capabil
 
 Picking a NovelAI model applies NovelAI's recommended sampling defaults: 23 steps, guidance 7.0, Euler Ancestral, Karras, guidance rescale 0.
 
+**Text in the image (V5).** On a V5 model, anything you put in quotes in the prompt is automatically formatted the way NovelAI's own site formats text to render, so `a sign saying "open"` works without extra syntax. Straight quotes, curly quotes and Japanese corner brackets are all recognised. If you write your own `Text:` line in the prompt, the automatic formatting stays out of the way.
+
+**V5 Curated inpainting** currently runs on V4.5 Curated's inpainting model, because V5 Curated's own is still training upstream. NovelAI's own client does the same.
+
 ## Characters
 
 NovelAI keeps characters apart rather than blending them into one description. The **Characters** panel gives each one its own positive and negative box, so "one in a red coat, one in a blue coat" stays that way.
 
-**Place characters on a grid** turns on explicit positions (column and row per character). With it off, NovelAI decides the placement. There is a cap on how many characters you can add, and the panel states it when you reach it.
+**Position** decides who stands where. **Let NAI decide** leaves the placement to NovelAI. **Custom** turns on explicit positions and adds an **Edit positions** button, which opens a canvas drawn at the aspect ratio you have selected, with one numbered circle per enabled character. Drag a circle anywhere on it, or tab to one and nudge it with the arrow keys. Characters dropped on top of each other are flagged, because overlapping placements tend to come back as low quality results. The panel itself can be dragged wider, and a double-click resets its width.
+
+V5 seats up to 22 characters; V4.5 and V4 stop at 6. The **Add** button disables at the cap and the panel states the number when you reach it.
+
+Positioning is only honoured with two or more characters. With a single character, V5 centres the subject regardless of where the circle sits, and NovelAI's own site behaves the same way.
 
 ## Image references
 
