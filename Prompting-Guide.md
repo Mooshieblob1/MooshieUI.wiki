@@ -11,7 +11,7 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `{tag}` / `[tag]` | Emphasis / de-emphasis (x1.05 / x0.95 per layer, nests) |
 | `(tag)1.2` | InvokeAI trailing weight, translated to `(tag:1.2)` at send |
 | `(tag)++` / `(tag)--` | InvokeAI emphasis (x1.1 / x0.9 per mark); `word++` works too |
-| `@preset:<slug>` | Splice a saved Prompt Preset in at that exact spot (wildcards roll here) |
+| `@[Chunk Name]` / `@preset:<slug>` | Splice a saved Prompt Preset in at that exact spot (wildcards roll here) |
 | `@artist_name` | Insert an artist tag (normalized, parentheses escaped) |
 | `<fromto[N]:before\|\|after>` | Prompt scheduling: swap text at step/fraction N |
 | `<from:N>text</from>` | Scheduling: add text starting at N |
@@ -78,7 +78,7 @@ green hair, twintails
 
    Activated content is spliced in at generation time and does **not** appear in your prompt textbox.
 
-2. **Inline token** `@preset:<slug>` - drop it anywhere in your prompt to splice the preset in at that exact spot. The slug is the preset name lowercased with non-alphanumeric runs collapsed to `_` (so "Cool hair colors" becomes `@preset:cool_hair_colors`). The editor shows the exact token to copy. A multi-line preset rolls one random line per occurrence, and each occurrence rolls independently, so `@preset:hair, @preset:hair` rolls twice. A single-line preset is inserted verbatim. Unknown slugs are left untouched so typos are visible.
+2. **Inline token** `@[Chunk Name]` or `@preset:<slug>` - drop it anywhere in your prompt to splice the preset in at that exact spot. The bracket form takes the preset name as written (`@[Cool hair colors]`); the slug form is the name lowercased with non-alphanumeric runs collapsed to `_` (`@preset:cool_hair_colors`). The editor shows the exact token to copy. A multi-line preset rolls one random line per occurrence, and each occurrence rolls independently, so `@preset:hair, @preset:hair` rolls twice. A single-line preset is inserted verbatim. Unknown slugs are left untouched so typos are visible.
 
 Presets can be imported/exported as `.txt` files and sync across browser sessions.
 

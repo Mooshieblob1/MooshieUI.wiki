@@ -5,7 +5,7 @@
 MooshieUI does not use the classic `__filename__` text-file wildcards or `{red|blue|green}` inline syntax. Wildcards are a mode of **Prompt Presets**.
 
 1. Open the bottom panel, go to the **Artist Styles** manager, then the **Presets** tab. Create a preset and put each choice on its own line (commas within a line stay grouped).
-2. Either activate the preset with a **Wildcard (random)** or **Wildcard (in order)** mode, or drop the inline token `@preset:<slug>` anywhere in your prompt.
+2. Either activate the preset with a **Wildcard (random)** or **Wildcard (in order)** mode, or drop the inline token `@[Chunk Name]` (or `@preset:<slug>`) anywhere in your prompt to roll it at that exact spot.
 
 Full details: [[Prompting Guide]].
 
