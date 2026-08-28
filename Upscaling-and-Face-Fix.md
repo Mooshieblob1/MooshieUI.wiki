@@ -10,6 +10,7 @@ The tiled diffusion node is also published as a standalone ComfyUI custom node f
 
 - **Model-based** - uses a dedicated upscale model (for example Omni-SR). Scale is fixed by the model (2x, 4x, etc.).
 - **Algorithmic (Lanczos)** - fast pixel-space upscaling with an adjustable 1 to 4x scale.
+- **SeedVR2 (restoration)** - one-step diffusion restoration that rebuilds real detail while upscaling instead of just resizing. It runs after sampling with its own model, so there is no denoise or step count to tune. The model and VAE (around 3.7 GB) download from within the app the first time you use it.
 
 ### Cap target scale
 

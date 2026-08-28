@@ -76,7 +76,9 @@ The header shows how much of the render window the shot list currently fills, an
 
 **Frame Interpolation** generates in-between frames after sampling, so playback looks smoother without changing the clip's length. **Interpolation** sets how many frames are created per original frame, and the panel tells you the resulting playback fps. Advanced exposes flow scale, fast mode, and ensemble. Turning it on installs the interpolation nodes and a 20 MB checkpoint, then restarts ComfyUI.
 
-You can also smooth a clip after the fact: the **Smooth** action on a gallery video runs interpolation on it without regenerating. Length and audio stay the same.
+**Engine** picks which interpolator runs. RIFE is fast and light. GMFSS is slower but built for anime, with cleaner line art and flat shading and less warping. Both ship in the same node pack, so switching needs no extra install, but GMFSS downloads its own checkpoints on first use and that first job pauses for a while with no progress shown.
+
+You can also smooth a clip after the fact: the **Smooth** action on a gallery video runs interpolation on it without regenerating, with the same RIFE or GMFSS choice. Length and audio stay the same.
 
 ## Watching the result
 

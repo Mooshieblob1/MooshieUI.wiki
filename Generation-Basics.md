@@ -27,6 +27,18 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 - **Batch size** - 1 to 8 images per prompt.
 - **Denoise strength** - 0 to 1 for img2img and inpainting.
 
+## Guidance options
+
+Three optional guidance methods sit under the sampler controls, alongside the existing **Smart Guidance** toggle. They change how the model is steered each step rather than what it draws, so they stack with everything else.
+
+- **RescaleCFG** - rescales the guidance vector each step so v-prediction checkpoints stop blowing out contrast and saturation at normal CFG. Recommended on for v-pred models. **Rescale strength** sets how hard the rescale bites; 0.7 is the standard value and lower keeps more of the raw CFG look.
+- **NAG (attention guidance)** - Normalized Attention Guidance applies the negative prompt inside attention, so it keeps working at low CFG and low step counts where ordinary CFG stops doing anything. **NAG scale** controls how strongly the negative is pushed away; 5 is the default and higher can distort.
+- **APG (projected guidance)** - Adaptive Projected Guidance splits the guidance update into direction and magnitude, so a high CFG improves prompt adherence without oversaturating colors. **Eta** sets how much of the saturating parallel component is kept (1 behaves like normal CFG, 0 removes it), **Norm threshold** caps how large the push can get, and **Momentum** smooths guidance across steps. APG does nothing at CFG 1 or below, and the panel says so rather than staying silent.
+
+## DMD2 4-step preset (SDXL)
+
+**Use DMD2 (4 steps, CFG 1)** is a single toggle that downloads the DMD2 distillation LoRA and switches the sampler to 4 steps, CFG 1, LCM sampler, SGM uniform scheduler. Turning it back off removes the LoRA but leaves the sampler settings alone so you can restore your own. Because it runs at CFG 1, ordinary negative prompts stop applying; NAG is the guidance method that still works there, so pair the two if you need a negative.
+
 ## Dimension controls
 
 - **Aspect ratio presets** - 1:1, 4:3, 3:2, 16:9, 21:9, 3:4, 2:3, 9:16.

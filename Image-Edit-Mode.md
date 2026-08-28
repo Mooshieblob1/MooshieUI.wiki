@@ -6,19 +6,22 @@ This is different from [[Inpainting and the Canvas Editor]], where you paint a m
 
 ## Supported models
 
-Image Edit needs a model trained for instruction editing. Three families are supported, all built on stock ComfyUI nodes with nothing extra to install:
+Image Edit needs a model trained for instruction editing. Four families are supported:
 
-| Family | Reference images |
-|--------|------------------|
-| **Qwen Image Edit** | 1 |
-| **Qwen Image Edit Plus** | up to 3 |
-| **Flux.1 Kontext** | 1 |
+| Family | Reference images | Notes |
+|--------|------------------|-------|
+| **Qwen Image Edit** | 1 | Stock ComfyUI nodes |
+| **Qwen Image Edit Plus** | up to 3 | Stock ComfyUI nodes |
+| **Flux.1 Kontext** | 1 | Stock ComfyUI nodes |
+| **Anima ReStyler** | 1 | Needs the Anima Edit LoRA |
 
 The family is detected from the loaded model, and the matching workflow is selected automatically. A badge in the Image Edit panel shows which one is active.
 
 Qwen Image Edit Plus taking three references is what makes it useful for combining pictures, for example putting a subject from one image into the setting of another.
 
-If you switch to Image Edit while a model that cannot edit images is loaded, the panel warns you and asks for a Qwen Image Edit, Qwen Image Edit Plus, or Flux.1 Kontext model. Load one from [[Models and the Model Hub]].
+**Anima ReStyler** works differently from the instruction families: instead of applying a described change, it redraws the character from your reference image in the Anima style, and the output matches the reference image's own size. It runs on an Anima checkpoint plus the Anima Edit LoRA, which downloads from within the app with the **Download Anima Edit LoRA (350 MB)** button. The LoRA comes from Civitai, so an API key or a VPN may be needed.
+
+If you switch to Image Edit while a model that cannot edit images is loaded, the panel warns you and asks for an edit-capable model. Load one from [[Models and the Model Hub]].
 
 ## Using it
 
@@ -37,5 +40,10 @@ Uploads work the same in the desktop app and in browser mode.
 ## Settings
 
 Steps, CFG, sampler, scheduler, and seed behave as they do elsewhere, and the usual per-family defaults apply when you load a model. Denoise is not used: an edit pass is not a partial-denoise pass the way img2img is.
+
+Anima ReStyler adds two of its own:
+
+- **Reference strength** - how closely the output follows the reference image. 1.0 keeps the composition and details intact; lower it (try 0.5 to 0.8) to let the prompt and style change the image more.
+- **Drastic restyle** - runs the original ReStyler split-screen recipe, generating the reference and a blank canvas side by side and cropping the new half as the output. Much stronger style changes, at roughly twice the generation time.
 
 Results land in the gallery tagged with the Image Edit mode, so you can filter for them later. See [[Gallery and Metadata]].
