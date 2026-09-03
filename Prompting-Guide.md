@@ -11,6 +11,10 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `{tag}` / `[tag]` | Emphasis / de-emphasis (x1.05 / x0.95 per layer, nests) |
 | `(tag)1.2` | InvokeAI trailing weight, translated to `(tag:1.2)` at send |
 | `(tag)++` / `(tag)--` | InvokeAI emphasis (x1.1 / x0.9 per mark); `word++` works too |
+| `{a\|b\|c}` | Random alternation: pick one option per generation |
+| `{2$$a\|b\|c}` | Pick exactly 2 distinct options, joined with ", " |
+| `{1-3$$a\|b\|c}` | Pick a random count in a range |
+| `{3::a\|1::b}` | Weighted alternation: `a` is three times as likely as `b` |
 | `@[Chunk Name]` / `@preset:<slug>` | Splice a saved Prompt Preset in at that exact spot (wildcards roll here) |
 | `@artist_name` | Insert an artist tag (normalized, parentheses escaped) |
 | `<fromto[N]:before\|\|after>` | Prompt scheduling: swap text at step/fraction N |
@@ -20,6 +24,52 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `<segment:target>prompt</segment>` | Re-detail a region matching `target` (eyes, face, hair, hands, etc.) |
 
 Everything below explains where to set these up.
+
+## Random prompt syntax
+
+MooshieUI supports Dynamic-Prompts-compatible alternation syntax in both the positive and negative prompt boxes. Each time you generate, every `{...}` alternation block is resolved before the prompt reaches the workflow. The gallery stores the resolved prompt, so regenerating from metadata always reproduces the exact image.
+
+**Basic alternation** - pick one option at random:
+
+```
+{red|green|blue} car
+```
+
+**Picking multiple options** - pick exactly N distinct options, joined with ", ":
+
+```
+{2$$fluffy|sleek|shiny|matte} texture
+```
+
+Pick a random count in a range:
+
+```
+{1-3$$bokeh|depth of field|lens flare}
+```
+
+Use a custom separator (between the two `$$` markers):
+
+```
+{2$$ and $$watercolor|oil paint|pencil sketch}
+```
+
+**Weights** - make one option more likely with an `N::` prefix (default weight is 1):
+
+```
+{3::masterpiece|1::rough sketch}
+```
+
+**Nesting** - inner blocks are resolved first:
+
+```
+{a sunny {morning|afternoon}|a rainy evening}
+```
+
+**NovelAI brace emphasis is preserved.** Any `{...}` block that contains no top-level `|` is left completely untouched, so `{tag}` for emphasis and `{tag:1.5}` for weighted emphasis continue to work exactly as before, and prompt scheduling tags are unaffected.
+
+**Seed determinism** - alternation is seeded from your seed value, so the same seed always picks the same options. When seed is -1 (random), a fresh integer is chosen for each submission. The negative prompt rolls from a separate stream (seed + 1) so positive and negative options do not correlate.
+
+**UI indicator** - when the prompt box contains alternation syntax, a small **random** badge appears next to the prompt header. Hover to see an example roll with the current seed. Click to preview a different roll without generating. The prompt box always shows your template; only the submitted prompt changes.
 
 ## Weighting and emphasis
 

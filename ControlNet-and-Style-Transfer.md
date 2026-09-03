@@ -20,10 +20,42 @@ Anima-based checkpoints are DiT models (a Cosmos-Predict2 backbone paired with a
 
 This routing depends on the model being detected as the Anima family. Detection works even for Anima fine-tunes that were renamed without an `anima` or `yume` token in the filename (for example PerfectDeliberate): MooshieUI inspects the safetensors tensor structure, recognizes the Cosmos-Predict2 blocks and the Qwen3 adapter, and treats the checkpoint as Anima. The same structural check picks the matching Qwen3-0.6B text encoder, so a renamed or quantized Anima build still loads the right one. If a model is still misdetected, you can set its family manually with the family override in the model picker.
 
-## Style Transfer (reference image)
+## Style Transfer (Anima ReStyler)
 
-Style Transfer is a separate feature from ControlNet. It uses RFInversion (via the ComfyUI-Untwisting-RoPE node) together with an advanced image-scaling node to transfer the look of a reference image.
+Style Transfer is a separate feature from ControlNet. It uses RFInversion (via the ComfyUI-Untwisting-RoPE node) together with an advanced image-scaling node to transfer the look of a reference image. This is the Anima ReStyler feature and is distinct from the Style Reference panel described below.
 
 - Reference image via upload, paste, or drag-and-drop.
 - MooshieUI checks that the required nodes are available.
 - It warns you if you have selected an ancestral sampler, which is not compatible with this technique.
+
+## Style Reference (IP-Adapter / Flux Redux)
+
+**Style Reference** is a separate section in the generation sidebar (visible in txt2img, img2img, and inpainting). It uploads a reference image and guides the generation toward its colors, textures, and composition without replacing your text prompt. The technique is chosen automatically from the active model family.
+
+| Model family | Technique | Required |
+|---|---|---|
+| Flux.1 dev / schnell / krea | Flux Redux | `flux1-redux-dev.safetensors` in `models/style_models/` + `sigclip_vision_patch14_384.safetensors` in `models/clip_vision/` |
+| SD1.5 | IP-Adapter Plus | `ip-adapter-plus_sd15.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` in `models/clip_vision/` |
+| SDXL / Illustrious / Pony | IP-Adapter Plus | `ip-adapter-plus_sdxl_vit-h.safetensors` in `models/ipadapter/` + `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` |
+| All other families | Not supported | -- |
+
+### Using the panel
+
+1. Enable the **Style Reference** toggle in the sidebar.
+2. Drop or browse to a style image.
+3. Adjust **Strength** (0.0 to 1.0; 0.6 is a good starting point).
+4. Choose a **Weight type**:
+   - Flux Redux options: multiply (default), attn_bias, average
+   - IP-Adapter options: linear (balanced), style transfer (emphasizes style over composition), composition, strong style transfer
+5. For IP-Adapter only: adjust **Start** and **End** to control which fraction of steps the style reference applies for.
+6. Generate as normal.
+
+### Installing IP-Adapter Plus
+
+The ComfyUI_IPAdapter_plus custom node pack is required for SD1.5 and SDXL but is not installed by default. If it is missing, the panel shows an **Install IP-Adapter Plus** button. Clicking it clones the pack and installs its dependencies, then restarts ComfyUI. Flux.1 uses core ComfyUI nodes and needs no extra install.
+
+If a required model file is missing, the panel shows its expected path and a download link.
+
+### Note on Anima ReStyler
+
+The Anima ReStyler "Style Transfer" section (described above) uses a different technique (RFInversion) and is only available for Anima models. Style Reference works across Flux.1 and the IP-Adapter-compatible families and is controlled from its own toggle separate from ReStyler.

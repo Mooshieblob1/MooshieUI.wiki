@@ -42,7 +42,7 @@ INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwe
 - Turn on **Use Split Model Components**, pick the INT8 file under **Diffusion Model**, then turn on the **INT8-Fast loader** toggle. **Enable ConvRot** underneath is on by default and should stay on for ConvRot files.
 - The node pack is not installed by default. The toggle shows **Install ComfyUI-INT8-Fast** the first time; installing restarts ComfyUI.
 - If a filename looks like an INT8 or ConvRot build while the toggle is off, MooshieUI points this out under the model picker. A generation that fails with `unknown quantization format for layer` is the same problem.
-- The toggle cannot be combined with a `.gguf` file; those keep using the GGUF loaders.
+- The toggle is disabled (greyed out) when the selected diffusion model is a `.gguf` file. The tooltip reads "Not available for .gguf models (already optimized)" to explain why. Use the GGUF loaders for those files instead.
 
 ## Recommended models (auto-download)
 
@@ -61,6 +61,14 @@ Switch the source from **CivitAI** to **Direct URL** to install from any legal d
 ## CivitAI-enriched galleries
 
 The bottom-panel LoRA and Checkpoint galleries auto-fetch CivitAI metadata (name, preview images, model ID) for your local files and cache it for 24 hours. The LoRA gallery lets you set a thumbnail from a CivitAI image URL. Both support search and sort by name, date, or family, plus right-click actions. The sort dropdown also has **Folder** and **Tree** modes that group your LoRAs by their on-disk folders (Tree mirrors the Model Manager's collapsible folder view), handy when your LoRAs are organised into subfolders.
+
+## Bulk CivitAI scan
+
+Above the search bar in the LoRA gallery, a **Scan all models on CivitAI** button hashes every LoRA, checkpoint, diffusion model, and embedding in your library, queries CivitAI by hash, and writes a `.civitai.info` sidecar file next to each match. This populates the gallery thumbnails, names, and model IDs in one pass rather than waiting for them to be fetched on demand.
+
+While the scan runs, a progress bar shows the current file being hashed ("Hashing filename...") and a "{current} / {total}" counter. A **Cancel** button stops the scan at any point (it drains to "Cancelling..." before halting). When complete, a summary line reports how many files were found on CivitAI, how many were not found, and how many were skipped.
+
+Files that already have a cached `.civitai.info` sidecar are skipped by default. Once a scan has finished, the button label changes to **Re-scan all models**, which forces a fresh hash and lookup even for already-cached files. Use **Re-scan all models** if a model's CivitAI page was updated after your original scan. A **Dismiss** button closes the progress panel after the scan completes.
 
 ## Model manager
 

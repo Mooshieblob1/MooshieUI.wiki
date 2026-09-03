@@ -19,7 +19,7 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 - **Checkpoint selector** - searchable, auto-populated from ComfyUI, with recommended models that auto-download on selection (progress bar + file size).
 - **VAE selector** - optional override; defaults to the checkpoint's built-in VAE.
 - **LoRA support** - add unlimited LoRAs with independent model/CLIP strength sliders (0 to 2), per-LoRA enable/disable, searchable dropdown, and an active-count badge. The LoRA list can be collapsed to save space; the state is remembered between sessions. Clicking a trigger word chip on a LoRA card inserts that word into the positive prompt, highlights it there, and automatically removes it again if you disable or delete that LoRA. See also LoRA presets in the [[Prompting Guide]].
-- **Sampler and scheduler** - all ComfyUI samplers and schedulers.
+- **Sampler and scheduler** - all ComfyUI samplers and schedulers. The scheduler dropdown is locked for Flux 2 models, which use a fixed internal scheduler; the panel notes "Flux2 uses a fixed internal scheduler" when this applies.
 - **TeaCache (Anima)** - when an Anima checkpoint is selected, the sampler panel adds a TeaCache toggle. It reuses the previous step's output on steps where little changed, skipping the forward pass. Off by default; small risk of softer detail when enabled.
 - **Steps** - 1 to 150.
 - **CFG scale** - 0 to 30, 0.1 precision.
@@ -57,6 +57,21 @@ MooshieUI recognizes a wide range of model architectures and auto-applies optima
 - Models are identified by SHA256 hash (CivitAI AutoV2 format), so renamed files are still recognized.
 
 See [[Models and the Model Hub]] for the full list and the model browser.
+
+## Queue panel
+
+When you queue multiple generations, a list icon with a count badge appears on the Generate button. Clicking it opens the **Your Queue** panel.
+
+The panel shows the currently running item labeled **Running** with an elapsed-time counter, followed by each pending item in order with its queue position. Per-item actions:
+
+| Action | What it does |
+|--------|--------------|
+| **Move to front** | Jumps the item to the top of the pending list |
+| **Move up** | Moves the item one slot earlier |
+| **Move down** | Moves the item one slot later |
+| **Cancel** | Removes the item from the queue |
+
+Two panel-level actions sit at the bottom: **Interrupt running** stops the active generation immediately (equivalent to the Cancel button in the progress bar), and **Clear pending** removes every queued item that has not started yet. The panel closes itself when the queue empties.
 
 ## Real-time progress
 
