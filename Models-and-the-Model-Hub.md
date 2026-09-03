@@ -35,6 +35,15 @@ Selecting a model shows what the file itself declares: the preview thumbnail sto
 
 Put `.gguf` diffusion models in your diffusion models folder and quantized encoders in `text_encoders/`. The model manager (below) handles both categories.
 
+## INT8-Fast quantized models
+
+INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwen-Image, Anima and Ideogram 4) need the ComfyUI-INT8-Fast loader rather than ComfyUI's core loader. It is NVIDIA-only.
+
+- Turn on **Use Split Model Components**, pick the INT8 file under **Diffusion Model**, then turn on the **INT8-Fast loader** toggle. **Enable ConvRot** underneath is on by default and should stay on for ConvRot files.
+- The node pack is not installed by default. The toggle shows **Install ComfyUI-INT8-Fast** the first time; installing restarts ComfyUI.
+- If a filename looks like an INT8 or ConvRot build while the toggle is off, MooshieUI points this out under the model picker. A generation that fails with `unknown quantization format for layer` is the same problem.
+- The toggle cannot be combined with a `.gguf` file; those keep using the GGUF loaders.
+
 ## Recommended models (auto-download)
 
 A few curated checkpoints can auto-download on selection with a live progress bar and file size, including a NoobAI/Illustrious checkpoint and Anima Base v1.0 (~13 GB). The exact recommended list evolves between releases, so treat the in-app list as the source of truth.

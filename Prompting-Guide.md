@@ -113,7 +113,9 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 
 ## Image interrogation (reverse a prompt from an image)
 
-Open the interrogator from the sidebar button near the bottom of the left rail (tooltip: "Interrogate Image"). It opens a compact window with two choices, **Paste from Clipboard** and **Browse for Image**. You can also drag an image onto that sidebar button and hold for about a second to pop the window open, then drop the image on it to start. Either way the image runs through the built-in EVA02 ONNX tagger (WD-tagger style).
+Open the interrogator from the sidebar button near the bottom of the left rail (tooltip: "Interrogate Image"). It opens a compact window with two choices, **Paste from Clipboard** and **Browse for Image**. You can also drag an image onto that sidebar button and hold for about a second to pop the window open, then drop the image on it to start. Either way the image runs through a WD v3-family ONNX tagger (EVA02 by default).
+
+The **Interrogator** section in Settings picks which tagger runs. The dropdown lists the built-in WD v3 models, which download on first use, and **Add custom tagger folder** registers any local folder that holds a `model.onnx` and `selected_tags.csv` pair from a compatible tagger. Custom entries are marked `(custom)`, can be removed from the same section without touching the files, and are validated when loaded, so a model whose input shape or tag list does not match is reported instead of producing garbage tags.
 
 Results are grouped into character/artist/general/copyright categories with confidence percentages and a content rating badge. Select the tags you want and apply them to your prompt as **replace** or **append**. Anima `@artist` tags are converted automatically. To interrogate an image already in your gallery, right-click it and choose **Get Image Tags** (see [[Gallery and Metadata]]).
 

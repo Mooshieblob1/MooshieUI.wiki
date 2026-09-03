@@ -1,6 +1,6 @@
 # Video Generation
 
-Video is a generation mode of its own, sitting next to Image at the top of the settings panel. It runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post.
+Video is a generation mode of its own, sitting next to Image at the top of the settings panel. It runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead, and a **Save to Gallery** button writes the one you want to keep.
 
 Image generation is untouched by any of this. Switching modes swaps the settings panel; nothing about your checkpoints or image workflows changes.
 
@@ -14,6 +14,9 @@ Video mode does not use your image checkpoints. Each quality tier is a stack of 
 | **int8** | 21 GB | Recommended. |
 | **fp8** | 21 GB | |
 | **bf16** | 40 GB | Full precision. |
+| **Custom** | varies | Bring your own files. |
+
+The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about.
 
 Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
 
