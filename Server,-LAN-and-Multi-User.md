@@ -14,14 +14,15 @@ Four roles control what each user can do:
 
 | Role | Capabilities |
 |------|--------------|
-| **Admin** | Full control (localhost). |
+| **Admin** | Full control. Localhost is always admin; a LAN account can also be promoted. Admins use the shared root gallery. |
 | **Moderator** | Full settings except generation mode, LAN toggle, and paths. |
 | **User** | Generate and use their own gallery. |
 | **Anonymous** | Limited access depending on configuration. |
 
 Other multi-user behavior:
 
-- Per-user gallery isolation.
+- Per-user gallery isolation. Each user and moderator account gets its own gallery folder; only admins see the shared root gallery.
+- To reach the desktop gallery from a phone, promote that login: open the account's gear menu in Settings > LAN and press **Make Admin** (**Revoke Admin** undoes it). The user refreshes the page afterwards. Images already generated under the account stay in its own folder. An admin cannot change its own role.
 - Per-user storage limit (default 1 GB).
 - Gallery images auto-delete after 7 days by default; an admin can disable this (**Never auto-delete gallery images** in Settings > Gallery) for single-owner setups reached remotely, e.g. over Tailscale.
 - Non-admin users can submit model-download requests for admin/moderator approval (see [[Models and the Model Hub]]).
