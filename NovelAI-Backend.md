@@ -25,7 +25,7 @@ Per-character prompts, Vibe Transfer and Precise Reference are per-model capabil
 
 Picking a NovelAI model applies NovelAI's recommended sampling defaults: 23 steps, guidance 7.0, Euler Ancestral, Karras, guidance rescale 0.
 
-**Text in the image (V5).** On a V5 model, anything you put in quotes in the prompt is automatically formatted the way NovelAI's own site formats text to render, so `a sign saying "open"` works without extra syntax. Straight quotes, curly quotes and Japanese corner brackets are all recognised. If you write your own `Text:` line in the prompt, the automatic formatting stays out of the way.
+**Text in the image (V5).** On a V5 model, anything you put in quotes in the prompt is automatically formatted the way NovelAI's own site formats text to render, so `a sign saying "open"` works without extra syntax. Straight quotes, curly quotes and Japanese corner brackets are all recognised. If you write your own `Text:` line in the prompt, the automatic formatting stays out of the way. Prompts sent to NovelAI keep their line breaks, so a `Text:` line followed by the words to render on the next line reaches NovelAI as you typed it, and a blank line separates one rendered string from the next.
 
 **V5 Curated inpainting** currently runs on V4.5 Curated's inpainting model, because V5 Curated's own is still training upstream. NovelAI's own client does the same.
 
@@ -140,7 +140,7 @@ With a NovelAI model selected the aspect ratio row only offers the five shapes n
 
 Drop a NovelAI image onto the app and it asks what you want to do with it: **Image2Image**, **Vibe Transfer**, or **Precise Reference**. If the file carries NovelAI metadata, it offers to import that instead.
 
-The import screen lets you choose which parts to take: prompt, undesired content, characters, settings, seed. Characters can **Append** to the ones already in the panel or replace them, and **Remove Existing Characters** clears the panel first so an image with no characters of its own does not leave the old ones behind. **Clean Imports** strips the quality tags this app adds on its own along with inline syntax no backend here supports.
+The import screen lets you choose which parts to take: prompt, undesired content, characters, settings, seed. Characters can **Append** to the ones already in the panel or replace them, and **Remove Existing Characters** clears the panel first so an image with no characters of its own does not leave the old ones behind. **Clean Imports** strips the quality tags this app adds on its own along with inline syntax no backend here supports. On a NovelAI image it also strips NovelAI's own quality tags, since **Quality tags** puts them back at send time. Importing the settings restores the **Quality tags** and **Undesired content preset** the image was generated with. With **Clean Imports** off, the prompt and undesired content keep the tags and preset text exactly as the image carries them, so the import turns **Quality tags** off and sets the preset to **None** so nothing is sent twice.
 
 An image made with img2img has no source image in its metadata, so importing its settings starts a fresh image2image rather than reproducing the original. The dialog says so at the time.
 
@@ -148,6 +148,6 @@ Importing the settings applies the model and sampler but leaves width and height
 
 ## Inpainting and img2img
 
-While a NovelAI model is selected, NovelAI's own inpainting and img2img replace the ComfyUI ones. The canvas and mask painting work as they do elsewhere, see [[Inpainting and the Canvas Editor]]. **Strength** and **Noise** are in the **Image settings** panel, along with **Keep the area outside the mask**, which pastes the untouched original back over everything outside the mask.
+While a NovelAI model is selected, NovelAI's own inpainting and img2img replace the ComfyUI ones. The canvas and mask painting work as they do elsewhere, see [[Inpainting and the Canvas Editor]]. **Strength** and **Noise** sit directly under the image upload as **Image settings**, in the place the **Denoise** slider takes with a local model. In inpainting the same block adds **Keep the area outside the mask**, which pastes the untouched original back over everything outside the mask.
 
 Loading a source image does not change your width and height. The image (and the mask, in inpainting) is fitted to the current dimensions right before it is sent, so a 1024x1024 setting produces a 1024x1024 result whatever size the source was. Pick the matching aspect preset first if the source has a different shape and you do not want it stretched.
