@@ -9,7 +9,7 @@ The canvas editor is a full multi-layer editor:
 - **Tools** - Brush (B), Eraser (E), Rectangle (U), Lasso (Q), Eyedropper (I), Move (V), and Pan (H), selected from the canvas toolbar. Hold Alt to quick-pick a color with the eyedropper; releasing Alt returns to your previous tool.
 - **Draw mode** - in inpainting mode the toolbar has an Inpaint Mask / Regular Inpaint toggle that decides whether your strokes paint the mask or paint regular pixels.
 - **Layer panel** - layers are grouped into Inpaint Masks and Layers, each collapsible with a count badge and its own add button. Every row shows a live thumbnail, an enable toggle, and a lock, and you can reorder, duplicate, delete, or double-click to rename. The selected layer gets an opacity slider.
-- **Dimensions** - the canvas auto-syncs its size with your generation settings.
+- **Dimensions** - the canvas auto-syncs its size with your generation settings. Loading an image into inpainting (**Send to inpaint** from the gallery, or a drop) sets the canvas and the generation size to the image instead, so the mask matches it pixel for pixel. Very large images are scaled down to a 4 megapixel cap first.
 - **Live preview** - the in-progress generation is shown as an overlay on the canvas.
 - On generate, the editor exports a flattened raster composite plus the mask.
 

@@ -6,6 +6,14 @@ Settings are saved to disk automatically and restored on next launch: generation
 
 While the app starts, an "Initializing..." overlay covers the content area until your saved settings have loaded and ComfyUI is reachable. This keeps a half-loaded session from saving over your settings. The overlay clears as soon as ComfyUI connects, and right away if auto-start is off or startup fails, so the status banner and its start button stay usable.
 
+## Finding a setting
+
+Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer.
+
+- **Search settings** - the search box above the sidebar narrows it to the categories whose name or contents match. If nothing matches, the page says "No settings match your search."
+- The category you were on is remembered, so reopening Settings returns you to it.
+- On narrow screens the sidebar becomes a row of chips across the top.
+
 ## Appearance and i18n
 
 - **Languages** - 12 languages (English, German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese, Russian, Chinese Simplified, Chinese Traditional). Switch instantly in Settings -> Appearance with no restart. All keys exist in every locale; missing keys fall back to English.

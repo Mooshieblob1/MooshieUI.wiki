@@ -132,6 +132,10 @@ It runs on the local LLM from the [[Prompt Assistant]], so no Anlas is spent, an
 
 Nothing is applied until you choose. The review screen lists the base prompt, undesired content, and each character side by side as **Now** and **Proposed**, with a checkbox on each and a running token count against the budget. **Apply selected** takes only what you ticked, and **Undo V5 rewrite** reverses it afterwards.
 
+## Aspect ratios and resolution
+
+With a NovelAI model selected the aspect ratio row only offers the five shapes novelai.net has: 1:1, 3:2, 16:9, 2:3 and 9:16. A typed ratio, an imported image, or a 4:3 or 21:9 carried over from a local model snaps to the nearest of them. Width and height snap to multiples of 64 and are otherwise left alone; switching backends never recalculates them.
+
 ## Importing NovelAI images
 
 Drop a NovelAI image onto the app and it asks what you want to do with it: **Image2Image**, **Vibe Transfer**, or **Precise Reference**. If the file carries NovelAI metadata, it offers to import that instead.
@@ -140,6 +144,10 @@ The import screen lets you choose which parts to take: prompt, undesired content
 
 An image made with img2img has no source image in its metadata, so importing its settings starts a fresh image2image rather than reproducing the original. The dialog says so at the time.
 
+Importing the settings applies the model and sampler but leaves width and height as they are.
+
 ## Inpainting and img2img
 
 While a NovelAI model is selected, NovelAI's own inpainting and img2img replace the ComfyUI ones. The canvas and mask painting work as they do elsewhere, see [[Inpainting and the Canvas Editor]]. **Strength** and **Noise** are in the **Image settings** panel, along with **Keep the area outside the mask**, which pastes the untouched original back over everything outside the mask.
+
+Loading a source image does not change your width and height. The image (and the mask, in inpainting) is fitted to the current dimensions right before it is sent, so a 1024x1024 setting produces a 1024x1024 result whatever size the source was. Pick the matching aspect preset first if the source has a different shape and you do not want it stretched.
