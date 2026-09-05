@@ -41,9 +41,9 @@ Three optional guidance methods sit under the sampler controls, alongside the ex
 
 ## Dimension controls
 
-- **Aspect ratio presets** - 1:1, 4:3, 3:2, 16:9, 21:9, 3:4, 2:3, 9:16 with a local model. With a NovelAI model selected the row only offers the five shapes novelai.net itself has (1:1, 3:2, 16:9, 2:3, 9:16), and a typed or imported ratio snaps to the nearest of them.
+- **Aspect ratio presets** - 1:1, 4:3, 3:2, 16:9, 21:9, 3:4, 2:3, 9:16 on every backend. Any ratio can be typed; with a NovelAI model selected only the pixel grid differs (multiples of 64 instead of 8).
 - **Custom aspect ratio** - enter any width/height; the ratio is maintained when you adjust resolution.
-- **Loaded images never change the resolution** - browsing, dropping or pasting an image into img2img, and dropping an image for a metadata import, only update the aspect ratio readout. The ratio is reduced and, on local models, snapped to the nearest preset, so a 1216x832 image reads 3 : 2. Width and height stay where you set them and the source is fitted to that size when you generate. Two exceptions: dropping an image directly onto the Dimensions section applies its size, and inpainting sizes the canvas to the image so the mask matches it.
+- **Loaded images set the aspect ratio, not the pixel size** - browsing, dropping or pasting an image into img2img, and dropping an image for a metadata import, adopt the image's shape as the aspect ratio at your current side length, exactly as clicking that preset would. The ratio is reduced and snapped to the nearest preset within a small tolerance, so a 1216x832 image reads 3 : 2, and a 1024x1536 image at a 1024 side becomes 832x1216 rather than 1024x1536. The source is fitted to that size when you generate. Two exceptions: dropping an image directly onto the Dimensions section applies its size, and inpainting sizes the canvas to the image so the mask matches it. A locked resolution ignores the image entirely.
 - **Swap dimensions** - one-click width/height swap.
 - **Resolution slider** - 64px to 2048px, dimensions computed from your aspect ratio.
 - **Lock resolution** - toggle next to the resolution controls. Switching checkpoints normally resets width/height to that model's default resolution; enabling the lock keeps your current dimensions fixed through model swaps.

@@ -134,7 +134,7 @@ Nothing is applied until you choose. The review screen lists the base prompt, un
 
 ## Aspect ratios and resolution
 
-With a NovelAI model selected the aspect ratio row only offers the five shapes novelai.net has: 1:1, 3:2, 16:9, 2:3 and 9:16. A typed ratio, an imported image, or a 4:3 or 21:9 carried over from a local model snaps to the nearest of them. Width and height snap to multiples of 64 and are otherwise left alone; switching backends never recalculates them.
+NovelAI mode accepts any aspect ratio: the same eight presets as a local model, plus anything you type. Width and height always land on multiples of 64, rounded down so the area never exceeds what the side length allows (2:3 at a 1024 side is 832x1216, 16:9 is 1344x768). Switching backends only snaps the current width and height to that grid; it never recalculates them from the ratio.
 
 ## Importing NovelAI images
 
@@ -150,4 +150,4 @@ Importing the settings applies the model and sampler but leaves width and height
 
 While a NovelAI model is selected, NovelAI's own inpainting and img2img replace the ComfyUI ones. The canvas and mask painting work as they do elsewhere, see [[Inpainting and the Canvas Editor]]. **Strength** and **Noise** sit directly under the image upload as **Image settings**, in the place the **Denoise** slider takes with a local model. In inpainting the same block adds **Keep the area outside the mask**, which pastes the untouched original back over everything outside the mask.
 
-Loading a source image does not change your width and height. The image (and the mask, in inpainting) is fitted to the current dimensions right before it is sent, so a 1024x1024 setting produces a 1024x1024 result whatever size the source was. Pick the matching aspect preset first if the source has a different shape and you do not want it stretched.
+Loading a source image adopts its shape as the aspect ratio at your current side length, so a 1024x1536 source at a 1024 side becomes 832x1216. It never copies the raw pixel size, and a locked resolution ignores it. The image (and the mask, in inpainting) is fitted to those dimensions right before it is sent. Inpainting is the exception: the canvas takes the image's exact size so the mask lines up.
