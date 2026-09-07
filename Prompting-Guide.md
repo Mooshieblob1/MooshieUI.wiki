@@ -165,15 +165,18 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 
 **Where:** open the bottom panel and pick the **Style Creator** tab. It is available on the normal backend and on the NovelAI backend.
 
-Style Creator is for finding artist tag combinations you would never have thought to try. Each round it draws random artists from the Artists index, generates a candidate image per combination on one shared seed, and shows them side by side. You pick the one you like and it becomes a saved Artist Style with that image as its thumbnail.
+Style Creator is for finding artist tag combinations you would never have thought to try. Each round it draws random artists from the Artists index, generates a candidate image per combination on one shared seed, and shows them full screen in a lightbox. You pick the one you like and it becomes a saved Artist Style with that image as its thumbnail.
 
 **A round:**
 
-1. Press **Start**. Two cards are drawn and both generate on the same seed, so the only difference between them is the artist tags.
-2. Press **Pick** under the card you prefer to save it, **Pick and edit** to open it in the style editor first, or **Skip** to reject both and draw again.
-3. Rounds keep coming until you press **Stop**.
+1. Press **Start**. Two cards are drawn and both generate on the same seed, so the only difference between them is the artist tags. The lightbox opens straight away and shows a spinner until each image lands.
+2. Only one card is on screen at a time, so it gets the whole frame. Move the mouse over the image to bring up the control bar at the bottom, and move away again to hide it. **Switch** flips to the other card, and the left and right arrow keys do the same. The counter next to the button shows which card you are on.
+3. Press **Pick** to save the card you are looking at, **Pick and edit** to open it in the style editor first, or **Skip** to reject both and draw again.
+4. Rounds keep coming until you press **Stop** in the Style Creator tab.
 
-**Settings above the cards:**
+**Escape** closes the lightbox without ending the round. The Style Creator tab then shows a **Show round** button that puts it back on screen.
+
+**Settings in the Style Creator tab:**
 
 - **Anchor artists** - pin one or more artist tags that every card must include. Type a tag and press **Add**, or use **Load from style** to pull the artists out of a style you already saved. **Clear anchor** empties it. A tag that is not in the Artists index is kept as typed and marked in amber.
 - **Artists per combination** - how many artists each card gets. With an anchor set this becomes **Extra artists**, the number drawn on top of the anchor. Whenever an anchor is set, one card in the round is the anchor on its own, labelled **Anchor only**, so you are comparing the anchor against the anchor plus the extras.
@@ -187,8 +190,9 @@ Style Creator is for finding artist tag combinations you would never have though
 
 - The artist pool skips anything already in your anchor or already in your positive prompt, and skips very low post count entries.
 - The seed is whatever you have pinned in the generation settings. If the seed is random, one seed is rolled per round and shared by both cards.
-- The style name is pre-filled from the artists in the card (and from the source style, if the anchor came from one). Edit it in the box before you pick.
+- The style name is pre-filled from the artists in the card (and from the source style, if the anchor came from one). Edit it in the box on the control bar before you pick. Typing in that box does not steal the arrow keys, so you can move the caret normally.
 - On the NovelAI backend the artist tags are written without the leading `@`, matching how NovelAI expects them.
+- On the NovelAI backend the two images are generated one after the other rather than at the same time, because NovelAI rate limits parallel generations. The lightbox says so while the second one is waiting.
 - Style Creator needs the Artists index, so an Artist Gallery manifest URL has to be configured. On the NovelAI backend it also needs a NovelAI API key in **Settings > NovelAI**.
 
 ## Image interrogation (reverse a prompt from an image)
