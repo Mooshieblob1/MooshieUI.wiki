@@ -171,7 +171,7 @@ Style Creator is for finding artist tag combinations you would never have though
 
 1. Press **Start**. Two cards are drawn and both generate on the same seed, so the only difference between them is the artist tags. The lightbox opens straight away and shows a spinner until each image lands.
 2. Move the mouse over the image to bring up the control bar at the bottom, and move away again to hide it. The bar has a view toggle: **Side by side** splits the frame between both cards, **One at a time** gives one card the whole frame. The choice is remembered for the next round. In one at a time mode, **Switch** flips to the other card and the left and right arrow keys do the same, with a counter next to the button showing which card you are on. A round that only drew one card always uses the whole frame.
-3. Press **Pick** to save a card, **Pick and edit** to open it in the style editor first, or **Skip** to reject both and draw again. Each card has its own name box and Pick buttons, so side by side shows both sets on the bar.
+3. Press **Pick** to save a card, **Pick and edit** to open it in the style editor first, **Save both** to keep both cards at once, or **Skip** to reject both and draw again. Each card has its own name box and Pick buttons, so side by side shows both sets on the bar, while Save both sits with Skip on the shared row.
 4. Rounds keep coming until you press **Stop**, which is on the lightbox control bar as well as in the Style Creator tab. Stopping while a pair is on screen leaves that pair up, so you can still pick or skip it before the run ends.
 
 **Escape** closes the lightbox without ending the round. The Style Creator tab then shows a **Show round** button that puts it back on screen.
