@@ -161,6 +161,36 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 - **Artist categories**: right-click any artist card to assign it to a category, or to create a new one. Cards with no category show a dashed "+" chip where the category dot would be, and the filter bar above the grid has a **New category** button. Once categories exist you can filter the grid by them, and searching stays inside whichever filter (including Favourites) is active.
 - **Animadex character browser**: search a character index filtered by copyright, hair color, hair length, eye color, and gender; sort by count or random; toggle "LoRAs only." Selecting a character walks through a guided insertion flow that writes the character tags into your active prompt.
 
+## Style Creator
+
+**Where:** open the bottom panel and pick the **Style Creator** tab. It is available on the normal backend and on the NovelAI backend.
+
+Style Creator is for finding artist tag combinations you would never have thought to try. Each round it draws random artists from the Artists index, generates a candidate image per combination on one shared seed, and shows them side by side. You pick the one you like and it becomes a saved Artist Style with that image as its thumbnail.
+
+**A round:**
+
+1. Press **Start**. Two cards are drawn and both generate on the same seed, so the only difference between them is the artist tags.
+2. Press **Pick** under the card you prefer to save it, **Pick and edit** to open it in the style editor first, or **Skip** to reject both and draw again.
+3. Rounds keep coming until you press **Stop**.
+
+**Settings above the cards:**
+
+- **Anchor artists** - pin one or more artist tags that every card must include. Type a tag and press **Add**, or use **Load from style** to pull the artists out of a style you already saved. **Clear anchor** empties it. A tag that is not in the Artists index is kept as typed and marked in amber.
+- **Artists per combination** - how many artists each card gets. With an anchor set this becomes **Extra artists**, the number drawn on top of the anchor. Whenever an anchor is set, one card in the round is the anchor on its own, labelled **Anchor only**, so you are comparing the anchor against the anchor plus the extras.
+- **Favourites only** - draw only from artists you have favourited in the Artists tab.
+- **Vary weights** - give the drawn tags randomised weights instead of a flat 1.0, so the same set of artists can be tried at different strengths.
+- **Two per round** (NovelAI only) - on when you want both cards generated. Turn it off to generate one card per round and halve the Anlas spend. The badge next to it shows the estimated Anlas cost per round at your current settings.
+
+**What it will not repeat.** Every combination you pick or skip is remembered, and so is every Artist Style you have already saved. A combination counts as the same one regardless of tag order, so the same artists in a different order or reversed will not come back. Individual artists are free to reappear in new combinations. **Clear history** wipes the picked and skipped record, but saved styles stay blocked because you already have them. When nothing new can be drawn you get "Every combination has been tried", which means it is time to clear the history or change the settings.
+
+**Other behaviour:**
+
+- The artist pool skips anything already in your anchor or already in your positive prompt, and skips very low post count entries.
+- The seed is whatever you have pinned in the generation settings. If the seed is random, one seed is rolled per round and shared by both cards.
+- The style name is pre-filled from the artists in the card (and from the source style, if the anchor came from one). Edit it in the box before you pick.
+- On the NovelAI backend the artist tags are written without the leading `@`, matching how NovelAI expects them.
+- Style Creator needs the Artists index, so an Artist Gallery manifest URL has to be configured. On the NovelAI backend it also needs a NovelAI API key in **Settings > NovelAI**.
+
 ## Image interrogation (reverse a prompt from an image)
 
 Open the interrogator from the sidebar button near the bottom of the left rail (tooltip: "Interrogate Image"). It opens a compact window with two choices, **Paste from Clipboard** and **Browse for Image**. You can also drag an image onto that sidebar button and hold for about a second to pop the window open, then drop the image on it to start. Either way the image runs through a WD v3-family ONNX tagger (EVA02 by default).
