@@ -46,7 +46,7 @@ Positioning is only honoured with two or more characters. With a single characte
 Two reference types, and they cannot be combined. Adding to one clears the other.
 
 - **Vibe Transfer** carries the mood, palette and style of a reference image into the result. Each new image costs Anlas to encode, and the panel shows the amount before you commit. **Normalize strengths** scales multiple vibes so they add up to 1, matching the option in NovelAI's own client.
-- **Precise Reference** copies a character or a style with more control than Vibe Transfer. Each image has a strength and an **Information extracted** setting: Character, Style, or both.
+- **Precise Reference** copies a character or a style with more control than Vibe Transfer. Each image picks what to take from it (Character, Style, or Character and style) and carries a **Strength** slider and a **Fidelity** slider, where Fidelity is how closely the result follows the reference image. Reference images are reshaped to one of the three canvas sizes NovelAI's encoder accepts before they are sent, so you can use any aspect ratio and the image you are generating is unaffected.
 
 ## NovelAI options
 
