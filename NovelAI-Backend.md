@@ -27,6 +27,8 @@ Picking a NovelAI model applies NovelAI's recommended sampling defaults: 23 step
 
 **Text in the image (V5).** On a V5 model, anything you put in quotes in the prompt is automatically formatted the way NovelAI's own site formats text to render, so `a sign saying "open"` works without extra syntax. Straight quotes, curly quotes and Japanese corner brackets are all recognised. If you write your own `Text:` line in the prompt, the automatic formatting stays out of the way. Prompts sent to NovelAI keep their line breaks, so a `Text:` line followed by the words to render on the next line reaches NovelAI as you typed it, and a blank line separates one rendered string from the next. Tags the app adds on its own, from a style preset, an active Artist Style, a Prompt Chunk or **Transparent BG**, are spliced in ahead of the `Text:` block, so nothing lands in the lettering.
 
+**The `artist:` prefix is dropped on the way out.** Danbooru tags its posts with the bare artist name, so `artist:` is a search box filter the model was never trained on and it only spends tokens. MooshieUI strips it from the base prompt, the undesired content, and every character prompt and undesired content box before the request goes to NovelAI. It is only removed at the start of a tag, so `artist name`, `artist_name` and `subartist:` are left alone, and anything inside a `Text:` block is handed over byte for byte. Your prompt boxes and the metadata saved with the image keep exactly what you typed.
+
 **V5 Curated inpainting** currently runs on V4.5 Curated's inpainting model, because V5 Curated's own is still training upstream. NovelAI's own client does the same.
 
 ## Characters
@@ -133,6 +135,8 @@ It runs on the local LLM from the [[Prompt Assistant]], so no Anlas is spent, an
 The rewrite follows NovelAI's V5 Full and V5 Curated prompting rules. The base prompt is a tag line that locks identity plus a few natural language sentences for camera, layout and mood, with `high complexity` by default. Emphasis is used to lock or kill a motif, not sprinkled on every tag. Undesired content holds only the motifs you want gone, and can be empty when the **Undesired content preset** is on; quality filler such as `masterpiece` or `best quality` is never added, since **Quality tags** covers that. Artist names ending in digits are put first inside a `1.2::...::` span, and a character box is made to start with `girl`, `boy` or `other` rather than a count or a `Character 1` label.
 
 Nothing is applied until you choose. The review screen lists the base prompt, undesired content, and each character side by side as **Now** and **Proposed**, with a checkbox on each and a running token count against the budget. **Apply selected** takes only what you ticked, and **Undo V5 rewrite** reverses it afterwards.
+
+A rewrite that drops a character removes the box rather than leaving it behind. Asking for a one character scene with two boxes open used to rewrite the first and leave the second standing, so the extra character still went into the image. Each box the rewrite no longer wants now appears in the review as a ticked row reading `(empty)` under **Proposed** with a **removed** chip, and untick it if you would rather keep that box. A box the rewrite adds is marked **new** the same way.
 
 ## Aspect ratios and resolution
 

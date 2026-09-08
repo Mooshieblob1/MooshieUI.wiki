@@ -161,6 +161,16 @@ Open the **Regional Prompt** modal to paint regions on a canvas and give each on
 - **Artist categories**: right-click any artist card to assign it to a category, or to create a new one. Cards with no category show a dashed "+" chip where the category dot would be, and the filter bar above the grid has a **New category** button. Once categories exist you can filter the grid by them, and searching stays inside whichever filter (including Favourites) is active.
 - **Animadex character browser**: search a character index filtered by copyright, hair color, hair length, eye color, and gender; sort by count or random; toggle "LoRAs only." Selecting a character walks through a guided insertion flow that writes the character tags into your active prompt.
 
+## Artist Styles
+
+**Where:** open the bottom panel and pick the **Artist Styles** tab.
+
+An Artist Style is a named set of artist tags with a weight, saved so you can switch a whole look on and off in one click. Style Creator writes them for you, and you can also build one by hand in the style editor.
+
+**Thumbnails.** A style saved from Style Creator keeps the image it was picked from as its tile. Clicking the tile opens the picture full size in an overlay that covers the whole app, not just the bottom panel, and it loads the original gallery image rather than blowing up the small tile. If the gallery entry has been deleted the tile itself is shown instead.
+
+A style with no picture shows a **no thumb** tile that doubles as a **Generate thumbnail** button. It renders one image from whatever you currently have in the prompt boxes plus that style's artist tags, ignoring any other styles you have active, and saves the result as the tile. The style editor has the same action as **Generate**, next to **Use last gen** and **Upload**. Both are unavailable while a generation is already running, and on a style that has no artists in it.
+
 ## Style Creator
 
 **Where:** open the bottom panel and pick the **Style Creator** tab. It is available on the normal backend and on the NovelAI backend.
@@ -173,6 +183,7 @@ Style Creator is for finding artist tag combinations you would never have though
 2. Move the mouse over the image to bring up the control bar at the bottom, and move away again to hide it. The bar has a view toggle: **Side by side** splits the frame between both cards, **One at a time** gives one card the whole frame. The choice is remembered for the next round. In one at a time mode, **Switch** flips to the other card and the left and right arrow keys do the same, with a counter next to the button showing which card you are on. A round that only drew one card always uses the whole frame.
 3. Press **Pick** to save a card, **Pick and edit** to open it in the style editor first, **Save both** to keep both cards at once, or **Skip** to reject both and draw again. Each card has its own name box and Pick buttons, so side by side shows both sets on the bar, while Save both sits with Skip on the shared row.
 4. Rounds keep coming until you press **Stop**, which is on the lightbox control bar as well as in the Style Creator tab. Stopping while a pair is on screen leaves that pair up, so you can still pick or skip it before the run ends.
+5. **Start** after a stopped round begins a fresh one, whether you closed the lightbox or left the last pair on screen.
 
 **Escape** closes the lightbox without ending the round. The Style Creator tab then shows a **Show round** button that puts it back on screen.
 
