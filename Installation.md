@@ -55,21 +55,20 @@ Use this when MooshieUI runs on your desktop but ComfyUI runs on a cloud GPU.
 
 If validation reports missing custom nodes, redeploy or update the server build and fully restart ComfyUI before retrying.
 
-## macOS (source build)
+## macOS (Apple Silicon)
 
-Prebuilt macOS artifacts are currently disabled, so build from source.
+Native Apple Silicon installers are being qualified for 2.3.1. Until physical-Mac testing passes, these are experimental candidates, and stable Mac downloads remain pending.
 
-Prerequisites: Node.js 18+, Rust (latest stable), Xcode Command Line Tools (`xcode-select --install`), and the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/).
+Use **macOS 14 or later**. Open a successful [macOS Native Validation run](https://github.com/Mooshieblob1/MooshieUI/actions/workflows/macos-native.yml) and download its `macos-candidate` artifact (GitHub sign-in required). It contains an `_aarch64.dmg`, checksums and diagnostic reports. Once qualified, the DMG will appear with the normal release assets.
 
-```bash
-git clone https://github.com/Mooshieblob1/MooshieUI.git
-cd MooshieUI
-npm install
-npm run tauri dev      # development
-npm run tauri build    # production
-```
+1. Compare the DMG's SHA-256 with the accompanying `SHA256SUMS` using `shasum -a 256 <filename>.dmg`.
+2. Open the DMG and copy MooshieUI into Applications.
+3. Open it from Finder. The app is ad-hoc signed and **not notarized by Apple**. If macOS blocks it, try opening once, then use **System Settings > Privacy & Security > Open Anyway**. See [Apple's instructions](https://support.apple.com/en-us/102445).
+4. Complete setup with **Apple Silicon (Metal)**, or explicitly choose **CPU only**. Setup installs native ARM Python and constrained PyTorch packages and checks a real Metal tensor operation before accepting MPS.
 
-The setup wizard still installs ComfyUI/Python/PyTorch on first launch.
+Keep default attention and precision. Apple memory is shared with macOS; model size and optional node support still need testing on the target machine. Xcode Command Line Tools may be needed for Git-based custom nodes or dependencies without prebuilt wheels. Intel Macs can use the browser connected to a remote MooshieUI server.
+
+See [Mac installation and candidate acceptance](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MACOS.md) for the exact validation scope and hardware checklist. Hosted build checks alone do not validate Finder launch, real model generation, or in-app updates.
 
 ## Development setup (all platforms)
 

@@ -2,12 +2,12 @@
 
 MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comfyanonymous/ComfyUI). It hides ComfyUI's node-graph complexity behind a clean, guided UI so you can generate without hand-editing graphs. It runs two ways:
 
-- **Desktop app** via Tauri (Windows/Linux, macOS source build)
+- **Desktop app** via Tauri (Windows/Linux releases, Apple Silicon macOS candidates)
 - **Browser/server mode** via a built-in web server (LAN/Docker friendly, mobile UI included)
 
 ## Start here
 
-- [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS source build
+- [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS candidates
 - [[Generation Basics]] - the image modes and all the core controls
 - [[Prompting Guide]] - wildcards, prompt presets, scheduling, regional prompts, artists/characters, autocomplete
 - [[Prompt Assistant]] - the built-in local LLM that enhances or composes prompts
