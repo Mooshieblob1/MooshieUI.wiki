@@ -67,9 +67,24 @@ The generate button shows the Anlas cost of the pending request before you send 
 
 ## Local post-processing
 
-Upscaling and face fixing run on your own machine after NovelAI returns the image, so they cost no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].
+Upscaling runs on your own machine after NovelAI returns the image, so it costs no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Faces have their own panel now, see Face detailer below. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].
 
 The **Refine** button on the live preview follows the same split. With a NovelAI model selected and a key saved it opens NovelAI's **Enhance** instead of the local chain, because a paid img2img pass at a larger canvas is a different operation with its own controls. With no key it falls back to the local chain, and if no local checkpoint is picked here it says so rather than failing on a missing model.
+
+## Face detailer
+
+In NovelAI mode the Face Fix panel is replaced by **NovelAI Face Detailer**, its own panel with its own settings. Faces are found locally with a YOLO detector, which needs ComfyUI running with `ultralytics` installed; only the repaint goes out to NovelAI.
+
+**Detailer Engine** picks who repaints each face:
+
+- **NovelAI (matches style)** sends each face crop back to the same NovelAI model that drew the image, as img2img at low strength, then blends it back with a soft edge. The face keeps the style of the picture.
+- **Local checkpoint** uses the checkpoint from the Local post-processing panel. Always free, but it paints faces in its own style.
+
+On the NovelAI engine each face is a separate request. Crops are held under 1 MP and 28 steps, so on Opus they stay free, and the panel says so. Large or upscaled images can produce crops over that limit, and **Anlas Policy** decides what happens: **Fit free window** scales the crop down so it never costs Anlas, **Allow paid crops** sends it at full size for more detail and spends Anlas per face. On a plan with no free window, or a V5 allowance that has run out, every face pass is billed and the panel warns you.
+
+**Face Prompt** controls what each crop is conditioned on. **Auto** merges identity tags from your prompt with tags read off the crop by the tagger (the interrogator's model; without it auto falls back to prompt identity only). **Generic** uses quality tags only, and **Custom** uses your own text. The full prompt is never sent with a crop, so scene and pose tags cannot bleed into a face. On the local engine auto uses prompt identity only, since the tagger does not run there.
+
+The pass is skipped on batches of more than one image and on V5 transparent backgrounds. Detailed images are re-encoded, so they lose NovelAI's own metadata chunks and are stamped as post-processed instead.
 
 ## Director Tools
 

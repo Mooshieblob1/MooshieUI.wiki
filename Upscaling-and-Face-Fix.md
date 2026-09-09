@@ -54,6 +54,8 @@ Hover any generated image and click **Upscale** to upscale the last output witho
 
 Enable a post-generation pass that detects faces and re-denoises them at higher resolution, then composites them back with smooth cosine-falloff blending. No Impact Pack dependency; it is a self-contained node.
 
+This panel is for ComfyUI mode. In NovelAI mode it is hidden and **NovelAI Face Detailer** takes its place, with its own settings and a choice between repainting faces on NovelAI or on a local checkpoint. See [[NovelAI Backend]].
+
 Controls in Face Fix Settings:
 
 - **Detector model** - choose from recommended detectors (for example an Anzhc face segmentation model or `face_yolov8n`). Missing models are auto-downloaded with SHA256 verification, and the `ultralytics` Python package is installed automatically.
