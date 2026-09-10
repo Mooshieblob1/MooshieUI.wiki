@@ -12,6 +12,16 @@ Generations run on NovelAI's servers and spend your Anlas. Everything else in th
 
 The same section shows your **Anlas** balance, whether an **Opus subscription** is active, and your remaining **Opus Generation Allowance** with the daily refill rate. V5 is not covered by Opus unlimited: its free generations come out of that allowance, so once it is empty a V5 generation costs real Anlas until it refills, and the cost badges say so. V4.5 and V4 keep the unconditional Opus discount inside the 1MP, 28-step window. **Refresh** re-checks with NovelAI. Turn on **Show Anlas above the generate button** to pin a compact version of that readout to the generation page.
 
+## Hosted accounts
+
+On a shared server, regular users and moderators each add their own key in **Settings, NovelAI**. **Save** changes only that account's key, and **Clear** removes only that account's key. Without one, the NovelAI models are hidden and NovelAI requests fail without using the host's subscription.
+
+Account keys are encrypted on the server and survive a restart. Deleting an account removes its key even when its gallery is kept. Moderators can manage shared settings but cannot read or replace the host's NovelAI key through those settings.
+
+The desktop app, localhost connections, and admin-role accounts use the instance owner's key in the existing app config. Promoting an account to admin switches it to that owner key; demoting it restores use of its own saved key.
+
+Server operators can supply `MOOSHIEUI_SECRET_KEY` as base64-encoded 32 bytes. Otherwise, MooshieUI creates `secrets.key` in its data directory. Keep that master key with a recoverable backup, or users must enter their NovelAI keys again. For hosted deployments, supply it through a secret store separate from the account-data volume.
+
 ## Models
 
 Four entries join the model dropdown:
