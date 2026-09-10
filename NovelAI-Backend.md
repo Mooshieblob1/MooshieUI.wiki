@@ -94,7 +94,11 @@ On the NovelAI engine each face is a separate request. Crops are held under 1 MP
 
 **Face Prompt** controls what each crop is conditioned on. **Auto** merges identity tags from your prompt with tags read off the crop by the tagger (the interrogator's model; without it auto falls back to prompt identity only). **Generic** uses quality tags only, and **Custom** uses your own text. The full prompt is never sent with a crop, so scene and pose tags cannot bleed into a face. On the local engine auto uses prompt identity only, since the tagger does not run there.
 
-The pass is skipped on batches of more than one image and on V5 transparent backgrounds. Detailed images are re-encoded, so they lose NovelAI's own metadata chunks and are stamped as post-processed instead.
+**Steps** in the face detailer follows the main Steps setting. Changing the detailer slider gives it a separate value until you next change the main Steps setting. The free-window policy still caps crop requests where needed. New settings start with **Confidence** at 0.4 and **Strength** at 0.5.
+
+Each face pass streams its own preview and step progress. A notification explains skipped, failed or partially completed passes, including no detected faces, batches with more than one image, and V5 transparent backgrounds. Successful crops remain in a partially completed result.
+
+Composited face-detail results retain the original NovelAI PNG text metadata as well as their post-processing information. Importing a V5 image ignores its placeholder zero for undesired content strength; older models can still restore a real zero.
 
 ## Director Tools
 

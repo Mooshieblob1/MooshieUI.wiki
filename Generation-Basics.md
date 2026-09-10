@@ -35,6 +35,18 @@ Three optional guidance methods sit under the sampler controls, alongside the ex
 - **NAG (attention guidance)** - Normalized Attention Guidance applies the negative prompt inside attention, so it keeps working at low CFG and low step counts where ordinary CFG stops doing anything. **NAG scale** controls how strongly the negative is pushed away; 5 is the default and higher can distort.
 - **APG (projected guidance)** - Adaptive Projected Guidance splits the guidance update into direction and magnitude, so a high CFG improves prompt adherence without oversaturating colors. **Eta** sets how much of the saturating parallel component is kept (1 behaves like normal CFG, 0 removes it), **Norm threshold** caps how large the push can get, and **Momentum** smooths guidance across steps. APG does nothing at CFG 1 or below, and the panel says so rather than staying silent.
 
+## Pause and continue a generation
+
+In **Text to Image** with a ComfyUI model, **Pause at step** stops sampling partway and saves a preview. Set it between 1 and the step before the end; 0 completes the image normally.
+
+After the preview appears, change the prompt, CFG, sampler or LoRAs and press **Continue from step …**. Size, batch size and model must match the paused run, and continuing keeps its original seed. A final continuation can change **Steps** and **Scheduler**; Steps is the total, so a run paused at 8 with Steps set to 30 samples 22 more steps. To pause again, choose a later step and keep the original step count, scheduler and sampler noise schedule. Switching between DPM2/UniPC and other samplers is available on a final continuation.
+
+**Paint a correction** opens the paused preview in the inpaint canvas. Paint the change, mask the area to replace, then press **Continue with edit from step …**. The correction is blended into the paused latent before the remaining steps run.
+
+The pause stays available after a completed continuation so you can try different endings. **Discard paused run** starts fresh next time. Pauses live in the current app session; reloading the page or restarting the app clears them. ComfyUI can reuse cached stages when available, or sample those stages again after a cache clear or worker change. Early previews can be noisy, and restarting a sampler does not preserve its internal multi-step history.
+
+Style transfer and Anima TeaCache are disabled for paused runs. Upscaling and face/segment refinement wait until the continuation finishes. Pause and continue do not apply to NovelAI generations.
+
 ## DMD2 4-step preset (SDXL)
 
 **Use DMD2 (4 steps, CFG 1)** is a single toggle that downloads the DMD2 distillation LoRA and switches the sampler to 4 steps, CFG 1, LCM sampler, SGM uniform scheduler. Turning it back off removes the LoRA but leaves the sampler settings alone so you can restore your own. Because it runs at CFG 1, ordinary negative prompts stop applying; NAG is the guidance method that still works there, so pair the two if you need a negative.
