@@ -8,7 +8,7 @@ While the app starts, an "Initializing..." overlay covers the content area until
 
 ## Finding a setting
 
-Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer.
+Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer. Available categories depend on your role and deployment.
 
 - **Search settings** - the search box above the sidebar narrows it to the categories whose name or contents match. If nothing matches, the page says "No settings match your search."
 - The category you were on is remembered, so reopening Settings returns you to it.
@@ -54,6 +54,13 @@ Settings -> Performance controls how ComfyUI uses your GPU.
   - "Requires the CUDA toolkit (nvcc) to build from source" for the backends that compile on install when the toolkit is missing: FlashAttention v1/v2 on every platform, plus SageAttention v2 on Linux. On Windows, SageAttention v2 installs a prebuilt wheel matched to the venv's PyTorch, CUDA, and Python versions, so it does not need the toolkit.
 
   Picking a supported backend installs the needed packages (on Windows the SageAttention options also pull in `triton-windows`), verifies they import, and asks you to restart ComfyUI for the change to take effect. If an install fails it is rolled back and your previous backend is kept, so a bad install never leaves ComfyUI unable to start. A status panel below the selector shows what is currently installed in the active venv and your detected compute capability.
+
+## Gallery and account settings
+
+- **Manual save mode** holds completed images and videos in the preview until you choose **Save to Gallery** or **Discard**.
+- **Never auto-delete gallery images** disables the default seven-day cleanup of user/moderator galleries, including videos. Admin/root-gallery files are exempt from that cleanup already.
+- **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`.
+- **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
 
 ## Notifications
 

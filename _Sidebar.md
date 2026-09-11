@@ -1,13 +1,16 @@
 **Getting started**
+
 - [[Home]]
 - [[Installation]]
 - [[Generation Basics]]
 
 **Prompting**
+
 - [[Prompting Guide]]
 - [[Prompt Assistant]]
 
 **Generation features**
+
 - [[NovelAI Backend]]
 - [[Video Generation]]
 - [[Upscaling and Face Fix]]
@@ -18,16 +21,20 @@
 - [[Image Comparison]]
 
 **Models and output**
+
 - [[Models and the Model Hub]]
 - [[Gallery and Metadata]]
 
 **Deployment**
+
 - [[Server, LAN and Multi-User]]
 - [[Settings and Accessibility]]
 
 **Help**
+
 - [[FAQ]]
 
 **Contributing**
+
 - [[Contributing]]
 - [[Project Scope]]

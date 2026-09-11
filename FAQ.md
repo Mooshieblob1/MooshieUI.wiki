@@ -2,9 +2,9 @@
 
 ## Where do I put wildcards and what is the prompt syntax?
 
-MooshieUI does not use the classic `__filename__` text-file wildcards or `{red|blue|green}` inline syntax. Wildcards are a mode of **Prompt Presets**.
+For inline choices, use `{red|blue|green}`. Multiple choices, weights and nested blocks are supported, and the generation seed determines the roll. For reusable lists, use **Prompt Chunks** (also called Prompt Presets). Classic `__filename__` text-file wildcards are not the app's wildcard mechanism.
 
-1. Open the bottom panel, go to the **Artist Styles** manager, then the **Presets** tab. Create a preset and put each choice on its own line (commas within a line stay grouped).
+1. Open **Chunks** from the prompt toolbar. Create a chunk and put each choice on its own line (commas within a line stay grouped).
 2. Either activate the preset with a **Wildcard (random)** or **Wildcard (in order)** mode, or drop the inline token `@[Chunk Name]` (or `@preset:<slug>`) anywhere in your prompt to roll it at that exact spot.
 
 Full details: [[Prompting Guide]].
@@ -27,11 +27,23 @@ Yes, as a thin client against a remote ComfyUI. See the remote/cloud section of 
 
 ## A model is not detected correctly. Why?
 
-Models are identified by SHA256 hash, not filename, so renames are fine. If an architecture is misdetected, check that it is one of the supported families in [[Models and the Model Hub]]. Architecture support grows between releases, so the in-app behavior is the source of truth.
+Detection combines hashes, sidecar/model metadata, safetensors or GGUF structure, and filename hints. Many renamed models still resolve correctly. Check the supported families, companion encoders/VAEs and the family override in the model picker. See [[Models and the Model Hub]].
 
 ## Generation fails with a quantization format error. What now?
 
-A quantized model is saved in a particular format, and ComfyUI can only load the formats its own version knows about. If generation stops with a message naming a format such as `int8_tensorwise` or `convrot_w4a4`, the installed ComfyUI predates that format. Click **Update ComfyUI** under **Settings > Performance** to move to the version MooshieUI currently pins, or use a non-quantized version of the model.
+Check both the ComfyUI version and the loader. Update ComfyUI to the app's pinned version. Supported W8A8/ConvRot models also need the optional **INT8-Fast loader** enabled and installed; updating core ComfyUI alone does not install it. GGUF models use their own loader and cannot use the INT8-Fast toggle. If the format or hardware is unsupported, use a supported quantization or full-precision model. See [[Models and the Model Hub]].
+
+## Can I use NovelAI on a shared server?
+
+Yes. Regular users and moderators add their own key in **Settings > NovelAI**. Their requests never fall back to the host's key. Admin accounts use the owner's key, so promotion changes both gallery access and which NovelAI account is billed. See [[NovelAI Backend]].
+
+## Can I pause a generation and change its ending?
+
+Yes, for ComfyUI **Text to Image**. Set **Pause at step**, inspect the preview, adjust supported controls or paint a masked correction, then continue. Pauses are session state and do not apply to NovelAI. See [[Generation Basics]].
+
+## Why did an image or video disappear from the gallery?
+
+Check **Manual save mode** and the gallery retention setting. Manual mode requires **Save to Gallery**; otherwise the result is only held for review. User/moderator gallery items expire after seven days by default unless **Never auto-delete gallery images** is enabled; admin/root-gallery files are exempt. See [[Gallery and Metadata]].
 
 ## How do I report a bug?
 

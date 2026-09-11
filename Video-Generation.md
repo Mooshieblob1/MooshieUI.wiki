@@ -8,17 +8,19 @@ Image generation is untouched by any of this. Switching modes swaps the settings
 
 Video mode does not use your image checkpoints. Each quality tier is a stack of five files: a diffusion model for **First / Last Frame**, a separate diffusion model for **Reference Images**, a shared text encoder, and two shared VAEs. Pick a tier under **Models** and MooshieUI lists all five, tags whichever diffusion model matches your current workflow as "in use", and downloads whatever is missing.
 
-| Tier | Size | Notes |
+| Tier | Size per diffusion file | Notes |
 |------|------|-------|
 | **NVFP4** | 12.5 GB | Blackwell (RTX 50 series) only. On older cards the weights are widened at runtime, which costs both speed and memory. |
 | **int8** | 21 GB | Recommended. |
 | **fp8** | 21 GB | |
-| **bf16** | 40 GB | Full precision. |
+| **bf16** | 40 GB | Unquantized bfloat16 weights. |
 | **Custom** | varies | Bring your own files. |
 
 The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about.
 
 Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
+
+The table lists diffusion weights only, not the full download or VRAM requirement. Preset stacks additionally share a roughly 15.7 GB text encoder, 5.2 GB video VAE and 0.6 GB audio VAE; downloading both diffusion variants increases disk use again. The app lists each file and what is already installed. Video runs through ComfyUI, not NovelAI.
 
 ## Workflows
 
@@ -37,7 +39,7 @@ The gallery works the other way too: hover any still image and use **Make video*
 
 ## Length, shape and resolution
 
-**Duration** is in seconds, but H3 only accepts frame counts of the form 17n+5, so the value snaps to the nearest valid length. The panel shows what you actually get, for example `101 frames at 24 fps`.
+**Duration** is requested in seconds (1–15). H3 accepts frame counts of the form 17n+5 at 24 fps, so the count snaps **up** to a valid length. For example, a 4-second request becomes 107 frames at 24 fps (about 4.46 seconds). Read the panel's resulting frame count and duration.
 
 **Aspect Ratio** offers the usual presets plus **Match image shape**, which takes the shape of the uploaded frame instead. With no frame uploaded it falls back to 16:9 and says so.
 

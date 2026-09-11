@@ -13,6 +13,8 @@ Switch modes with a single click. Settings carry over between modes. For the inp
 
 These four are the image modes. **Video** sits alongside Image as a mode of its own, with its own models and its own settings panel, and is documented in [[Video Generation]].
 
+With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** apply. The model picker switches the backend, and the panels adapt: VAE/LoRA and ComfyUI-only controls are hidden, while NovelAI's characters, references and sampling options appear. See [[NovelAI Backend]] for its model limits and costs.
+
 ## Core controls
 
 - **Positive and negative prompts** - multi-line, manually resizable, with a live CLIP token count (`count/limit`) in the top-right corner of each box that turns amber once a prompt spills past the 75-token chunk boundary. An **Add Prompt Block** button below each box adds extra named prompt blocks that join in order at send time. A toggle beside the **Regional prompt** button can fold the two boxes into a single **combined view** with a Positive/Negative tab switcher. See [[Prompting Guide]] for the combined view, weighting, additive blocks, wildcards, presets, scheduling, and more.
@@ -29,7 +31,7 @@ These four are the image modes. **Video** sits alongside Image as a mode of its 
 
 ## Guidance options
 
-Three optional guidance methods sit under the sampler controls, alongside the existing **Smart Guidance** toggle. They change how the model is steered each step rather than what it draws, so they stack with everything else.
+Optional guidance controls appear where the model supports them. **NAG** and **APG** are offered for SDXL-family ComfyUI models; they are disabled when the connected ComfyUI lacks the required node/input schema, with a hint to update. These are separate from NovelAI's own guidance controls.
 
 - **RescaleCFG** - rescales the guidance vector each step so v-prediction checkpoints stop blowing out contrast and saturation at normal CFG. Recommended on for v-pred models. **Rescale strength** sets how hard the rescale bites; 0.7 is the standard value and lower keeps more of the raw CFG look.
 - **NAG (attention guidance)** - Normalized Attention Guidance applies the negative prompt inside attention, so it keeps working at low CFG and low step counts where ordinary CFG stops doing anything. **NAG scale** controls how strongly the negative is pushed away; 5 is the default and higher can distort.

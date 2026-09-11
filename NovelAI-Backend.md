@@ -2,13 +2,13 @@
 
 MooshieUI can generate through NovelAI's image API as a second backend alongside ComfyUI. Paste an API key in Settings and four NovelAI models appear in the normal model dropdown. Selecting one switches the whole generation page over: the controls NovelAI does not have are hidden, and NovelAI's own controls take their place.
 
-Generations run on NovelAI's servers and spend your Anlas. Everything else in the app (gallery, metadata, comparison, upscaling) works the same.
+Generations run on NovelAI's servers and may spend Anlas depending on the request and your allowance. Gallery and comparison tools remain available; local upscaling and face detection need a running ComfyUI. Image Edit, video and sampling pause/continue are ComfyUI features.
 
 ## Setup
 
 1. In NovelAI, open **User Settings, Account** and create a persistent API token.
 2. In MooshieUI, open **Settings, NovelAI** and paste it into **API Key**, then **Save**.
-3. The key is stored on the backend and never shown again. **Clear** removes it.
+3. The saved-key field stays blank and shows its configured status. **Clear** removes it. Personal account keys are encrypted; desktop/admin keys remain in the owner's app config and are accessible to trusted admins.
 
 The same section shows your **Anlas** balance, whether an **Opus subscription** is active, and your remaining **Opus Generation Allowance** with the daily refill rate. V5 is not covered by Opus unlimited: its free generations come out of that allowance, so once it is empty a V5 generation costs real Anlas until it refills, and the cost badges say so. V4.5 and V4 keep the unconditional Opus discount inside the 1MP, 28-step window. **Refresh** re-checks with NovelAI. Turn on **Show Anlas above the generate button** to pin a compact version of that readout to the generation page.
 
@@ -30,6 +30,12 @@ Four entries join the model dropdown:
 - **NovelAI V5 Curated**
 - **NovelAI V4.5 Full**
 - **NovelAI V4 Full**
+
+| Model | Character slots | Vibe Transfer | Precise Reference | Transparent BG |
+|-------|-----------------|---------------|-------------------|----------------|
+| V5 Full / Curated | 22 | Disabled in this release | Disabled in this release | Yes |
+| V4.5 Full | 6 | Yes | Yes | No |
+| V4 Full | 6 | Yes | No | No |
 
 Per-character prompts, Vibe Transfer and Precise Reference are per-model capabilities. Where a model does not support one, the panel says so instead of letting you build a request that would be rejected.
 
@@ -68,12 +74,13 @@ The **NovelAI options** panel carries the settings that only exist on this backe
 - **Dynamic thresholding** reins in oversaturated color at high guidance.
 - **Guidance rescale** and **Undesired content strength**. Setting the latter to anything other than 1.00 costs 30 percent more Anlas, and the panel says so.
 - **Legacy undesired content** for matching older images.
+- **Transparent BG** on V5 asks for a real alpha channel. Local post-processing and face detailing are skipped when it is enabled to avoid flattening transparency.
 
 A token counter sits under each prompt box, showing the estimate against NovelAI's limit.
 
 ## Cost
 
-The generate button shows the Anlas cost of the pending request before you send it, so option changes that raise the price are visible while you are making them.
+The generate button shows an **estimated** Anlas cost before submission. Estimates are calculated by the app, not a billing quote from NovelAI. Check your refreshed balance/allowance for actual usage; face crops, vibe encoding and enhancement operations can add their own costs.
 
 ## Local post-processing
 
@@ -90,7 +97,7 @@ In NovelAI mode the Face Fix panel is replaced by **NovelAI Face Detailer**, its
 - **NovelAI (matches style)** sends each face crop back to the same NovelAI model that drew the image, as img2img at low strength, then blends it back with a soft edge. The face keeps the style of the picture.
 - **Local checkpoint** uses the checkpoint from the Local post-processing panel. Always free, but it paints faces in its own style.
 
-On the NovelAI engine each face is a separate request. Crops are held under 1 MP and 28 steps, so on Opus they stay free, and the panel says so. Large or upscaled images can produce crops over that limit, and **Anlas Policy** decides what happens: **Fit free window** scales the crop down so it never costs Anlas, **Allow paid crops** sends it at full size for more detail and spends Anlas per face. On a plan with no free window, or a V5 allowance that has run out, every face pass is billed and the panel warns you.
+On the NovelAI engine each face is a separate request. **Anlas Policy** controls its size and steps: **Fit free window** scales crops to at most 1 MP and caps steps at 28; **Allow paid crops** keeps the native crop size and requested face steps. Fitting the window is only covered when your account/model has an available free allowance. A plan without that allowance, or an exhausted V5 allowance, still incurs Anlas charges, and the panel warns you.
 
 **Face Prompt** controls what each crop is conditioned on. **Auto** merges identity tags from your prompt with tags read off the crop by the tagger (the interrogator's model; without it auto falls back to prompt identity only). **Generic** uses quality tags only, and **Custom** uses your own text. The full prompt is never sent with a crop, so scene and pose tags cannot bleed into a face. On the local engine auto uses prompt identity only, since the tagger does not run there.
 
@@ -155,7 +162,7 @@ A finished set opens in the lightbox as a grid rather than as one image. The too
 
 With a V5 model selected, the prompt box offers **Enhance for V5** alongside the normal enhance. V5 wants a natural language scene body and structured character boxes, which is the opposite of what the danbooru-style enhance produces, so this is a separate path. V4.5 and V4 keep the existing one.
 
-It runs on the local LLM from the [[Prompt Assistant]], so no Anlas is spent, and it takes its own instruction box rather than reading the prompt: describe the scene you want, paste a prompt to rewrite, or give an instruction like "make my prompt more cinematic". **Copy existing prompt** fills it from what you already have. **Rewrite language** picks the language the scene description is written in, and Auto detects it from your prompt.
+It uses the configured [[Prompt Assistant]] (local or external LLM). It spends no NovelAI Anlas, though an external LLM may have its own charges. Describe a scene in its instruction box, paste a prompt to rewrite, or give an instruction like "make my prompt more cinematic". **Copy existing prompt** fills it from what you already have. **Rewrite language** picks the language the scene description is written in, and Auto detects it from your prompt.
 
 **Edit current prompt** sends your current prompt, undesired content and character boxes along with your instruction, so the rewrite edits what you already have instead of starting over.
 

@@ -1,10 +1,11 @@
 # Contributing
 
-MooshieUI welcomes contributions. The repository's `CONTRIBUTING.md` is the
+MooshieUI welcomes contributions. The repository's [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) is the
 authoritative guide; this page summarizes it.
 
 ## Setup
 
+Install Node.js 22.12+ or 24+, stable Rust and your platform's Tauri v2 prerequisites.
 Run `npm install`, then `npm run tauri dev` for full desktop development or
 `npm run dev` for the frontend alone.
 
@@ -12,6 +13,11 @@ Run `npm install`, then `npm run tauri dev` for full desktop development or
 
 Run `npm run check`. It builds the frontend, checks i18n parity, and runs
 svelte-check. Do not add new type errors or a11y warnings in the files you change.
+
+Rust changes need both the default desktop build and the headless server check
+(`--no-default-features --features server`), plus relevant tests, formatting and
+linting. A Tauri reference in shared code must be gated for the desktop feature.
+Documentation-only changes need behavior and link checks, not a native build.
 
 ## The three core guidelines
 
@@ -23,4 +29,4 @@ svelte-check. Do not add new type errors or a11y warnings in the files you chang
 - Scope: changes stay within the project charter. See [[Project Scope]].
 
 Full detail, including the "what CI checks and how to fix each" table, is in
-`CONTRIBUTING.md` in the repository.
+[CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) in the repository.

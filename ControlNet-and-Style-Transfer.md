@@ -20,13 +20,16 @@ Anima-based checkpoints are DiT models (a Cosmos-Predict2 backbone paired with a
 
 This routing depends on the model being detected as the Anima family. Detection works even for Anima fine-tunes that were renamed without an `anima` or `yume` token in the filename (for example PerfectDeliberate): MooshieUI inspects the safetensors tensor structure, recognizes the Cosmos-Predict2 blocks and the Qwen3 adapter, and treats the checkpoint as Anima. The same structural check picks the matching Qwen3-0.6B text encoder, so a renamed or quantized Anima build still loads the right one. If a model is still misdetected, you can set its family manually with the family override in the model picker.
 
-## Style Transfer (Anima ReStyler)
+<a id="style-transfer-anima-restyler"></a>
 
-Style Transfer is a separate feature from ControlNet. It uses RFInversion (via the ComfyUI-Untwisting-RoPE node) together with an advanced image-scaling node to transfer the look of a reference image. This is the Anima ReStyler feature and is distinct from the Style Reference panel described below.
+## Style Transfer (Anima RFInversion)
+
+The **Style Transfer** panel uses RFInversion through ComfyUi-Untwisting-RoPE and an advanced image-scaling node. It is an experimental Anima txt2img workflow, separate from the Anima Edit LoRA workflow called **Anima ReStyler** in [[Image Edit Mode]] and from the Style Reference panel below.
 
 - Reference image via upload, paste, or drag-and-drop.
 - MooshieUI checks that the required nodes are available.
 - It warns you if you have selected an ancestral sampler, which is not compatible with this technique.
+- It is unavailable during pause/continue and cannot be combined with ControlNet or the upscale pass.
 
 ## Style Reference (IP-Adapter / Flux Redux)
 
@@ -56,6 +59,8 @@ The ComfyUI_IPAdapter_plus custom node pack is required for SD1.5 and SDXL but i
 
 If a required model file is missing, the panel shows its expected path and a download link.
 
+For manual setup, follow the [Style Reference model-file guide](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/STYLE_REFERENCE.md). The IP-Adapter image encoder is published as `models/image_encoder/model.safetensors` upstream; save it in `models/clip_vision/` with the expected `CLIP-ViT-H-14-laion2B-s32B-b79K.safetensors` filename.
+
 ### Note on Anima ReStyler
 
-The Anima ReStyler "Style Transfer" section (described above) uses a different technique (RFInversion) and is only available for Anima models. Style Reference works across Flux.1 and the IP-Adapter-compatible families and is controlled from its own toggle separate from ReStyler.
+**Anima ReStyler** in [[Image Edit Mode]] uses the Anima Edit LoRA, with Reference strength and Drastic restyle controls. The older **Style Transfer** panel above uses RFInversion. **Style Reference** uses Flux Redux or IP-Adapter on its supported families. These are distinct workflows with different model requirements; NovelAI Vibe Transfer and Precise Reference are documented in [[NovelAI Backend]].

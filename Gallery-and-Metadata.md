@@ -2,16 +2,16 @@
 
 ## Gallery
 
-- **Persistent** - every generated image is saved to disk and available across sessions. Metadata is stored in SQLite, not by scanning directories.
+- **Persistent** - saved images and videos are indexed in SQLite and available across sessions, subject to retention settings. With **Manual save mode** enabled, finished results wait in the preview until you choose **Save to Gallery**; **Discard** drops an unsaved result.
 - **Thumbnail grid** - responsive, sortable by date.
 - **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close. The metadata panel includes how long the image or video took to generate.
 - **Image management** - rename, delete, copy to clipboard, and upscale from the gallery.
 - **Video actions** - hover a still image for **Make video** (send it to a new video generation as the first frame) or **Add as video reference** (add it to the reference slots). See [[Video Generation]].
 - **Compare** - hold any two images against each other in a slider, fade, difference or side-by-side view. See [[Image Comparison]].
-- **Mode labels** - each image shows whether it came from txt2img, img2img, or inpainting.
+- **Mode labels** - output records its generation mode, including Image Edit and video.
 - **Show Generation Time** - a checkbox in the gallery toolbar that displays each item's generation time directly on the grid and details view, instead of only on hover.
 
-In hosted/multi-user mode each user has an isolated gallery. Images auto-delete after 7 days as a safety net against unbounded disk growth on shared servers; if you are the only person using this server (for example, connecting to your own home PC over Tailscale), enable **Never auto-delete gallery images** in Settings > Gallery to keep images indefinitely.
+In hosted/multi-user mode regular users and moderators have isolated galleries. Their saved images and videos expire after 7 days by default; an admin can disable this with **Never auto-delete gallery images** in Settings > Gallery. The shared root gallery used by desktop/localhost/admin accounts is not expired by this cleanup. Account storage quotas are separate from expiry.
 
 ## Save format
 
@@ -33,9 +33,16 @@ Generation parameters are embedded into your saved images so they can be read ba
 - **Stealth alpha** - parameters can also be hidden in the least-significant bits of the alpha channel, readable client-side without a server round-trip. It works with PNG and with lossless WebP.
 - **JPEG XL (JXL)** - metadata goes in a SwarmUI-compatible XMP box.
 - **WebP** - parameters are stored as an EXIF UserComment following the A1111 convention, so exiftool, CivitAI and the usual web UIs read them back.
+- **NovelAI PNGs** - original provider text chunks survive saving, clipboard copying and face-detail compositing. The import dialog understands their characters and NovelAI options. See [[NovelAI Backend]].
+
+## Video metadata and export
+
+Gallery videos retain generation parameters and timing. Export supports MP4, animated WebP, AVIF and GIF; MP4 keeps audio. Each has a metadata carrier, and MP4/AVIF also receive an XMP box. Sharing or re-encoding can remove metadata, so retain the original when you need to recover settings. See [[Video Generation]] and the [metadata-carrier reference](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/METADATA_CARRIERS.md).
 
 ## Drag-and-drop remix (metadata import)
 
-Drag or paste a previously generated image into MooshieUI and it reads the embedded metadata and populates all your generation settings from it. It understands SwarmUI JSON (`sui_image_params`) and falls back to A1111-style text. PNG is parsed client-side with no server round-trip; other formats are read by the app.
+Drag or paste a previously generated image into MooshieUI to read its embedded settings. It understands SwarmUI JSON (`sui_image_params`), A1111-style text and NovelAI metadata; NovelAI imports offer a choice of fields to restore. PNG parsing can happen client-side; other formats are read by the app. Missing metadata cannot restore an original img2img source or guarantee identical pixels.
+
+Imports normally adopt the image's aspect ratio at your current resolution rather than replacing the pixel dimensions. Inpainting aligns the canvas to the image, a direct drop onto Dimensions explicitly requests its size, and resolution locking changes the import behavior. See [[Generation Basics]].
 
 This pairs well with image interrogation (see [[Prompting Guide]]) when you want to recover a prompt from an image that has no embedded metadata.

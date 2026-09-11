@@ -1,6 +1,6 @@
 # MooshieUI Wiki
 
-MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comfyanonymous/ComfyUI). It hides ComfyUI's node-graph complexity behind a clean, guided UI so you can generate without hand-editing graphs. It runs two ways:
+MooshieUI is a beginner-friendly interface for image and video generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
 
 - **Desktop app** via Tauri (Windows/Linux releases, Apple Silicon macOS candidates)
 - **Browser/server mode** via a built-in web server (LAN/Docker friendly, mobile UI included)
@@ -8,25 +8,28 @@ MooshieUI is a beginner-friendly interface for [ComfyUI](https://github.com/comf
 ## Start here
 
 - [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS candidates
-- [[Generation Basics]] - the image modes and all the core controls
-- [[Prompting Guide]] - wildcards, prompt presets, scheduling, regional prompts, artists/characters, autocomplete
-- [[Prompt Assistant]] - the built-in local LLM that enhances or composes prompts
+- [[Generation Basics]] - image modes, pause/continue, queue, dimensions and sampling controls
+- [[Prompting Guide]] - Prompt Chunks, random syntax, Style Creator, Artist Styles, scheduling and autocomplete
+- [[Prompt Assistant]] - enhance or compose prompts with a local or external LLM
 
 ## Features by area
 
-- [[NovelAI Backend]] - generating through NovelAI, Director Tools, Enhance, Anlas and Opus status
+- [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
 - [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
+- [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext and Anima ReStyler
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
 - [[Inpainting and the Canvas Editor]] - multi-layer canvas, mask painting, staging strip
 - [[Compare Grid]] - XYZ-style parameter sweeps with stitched output
 - [[Image Comparison]] - A/B viewer with slider, fade, difference and side-by-side modes
 - [[Models and the Model Hub]] - smart model detection, CivitAI/HuggingFace browser, model manager
-- [[Gallery and Metadata]] - persistent gallery, PNG/JXL metadata, drag-drop remix
+- [[Gallery and Metadata]] - image/video saving, PNG/JXL/WebP and NovelAI metadata, drag-drop remix
 - [[Server, LAN and Multi-User]] - hosting MooshieUI for phones and other machines, roles and auth
-- [[Settings and Accessibility]] - autocomplete config, vision simulator, theme, persistence
+- [[Settings and Accessibility]] - categorized Settings, notifications, retention, 12 languages and accessibility
 - [[FAQ]]
 
 ## Notes on this wiki
 
-This wiki documents user-facing behavior. For contributor/build docs see [README.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/README.md), [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md), and [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).
+This wiki was reviewed against **v2.3.1**. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
+
+For technical references see the [documentation index](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/README.md). Contributor/build instructions live in [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) and [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md); version history lives in [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).

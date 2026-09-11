@@ -23,11 +23,11 @@ MooshieUI has a rich prompt system layered on top of the plain positive/negative
 | `<range:N:M>text</range>` | Scheduling: add text only between N and M |
 | `<segment:target>prompt</segment>` | Re-detail a region matching `target` (eyes, face, hair, hands, etc.) |
 
-Everything below explains where to set these up.
+Everything below explains where to set these up. The weight conversions in this table describe the ComfyUI path. NovelAI requests use NovelAI-compatible weights; ComfyUI scheduling, regional conditioning and segment refinement do not become NovelAI sampling features. See [[NovelAI Backend]].
 
 ## Random prompt syntax
 
-MooshieUI supports Dynamic-Prompts-compatible alternation syntax in both the positive and negative prompt boxes. Each time you generate, every `{...}` alternation block is resolved before the prompt reaches the workflow. The gallery stores the resolved prompt, so regenerating from metadata always reproduces the exact image.
+MooshieUI supports Dynamic-Prompts-compatible alternation syntax in both the positive and negative prompt boxes, on ComfyUI and NovelAI. Each submission resolves the alternation before it reaches the backend. The gallery stores the resolved text, so importing metadata restores those choices without rerolling. Identical pixels also depend on the model, settings and runtime.
 
 **Basic alternation** - pick one option at random:
 
@@ -73,7 +73,7 @@ Use a custom separator (between the two `$$` markers):
 
 ## Weighting and emphasis
 
-You can weight tags in whichever syntax you already know, and MooshieUI translates them all to ComfyUI's native `(tag:weight)` form at send time. Your prompt box always keeps exactly what you typed; only the outgoing payload is converted.
+On ComfyUI, MooshieUI translates supported forms to native `(tag:weight)` syntax at send time. NovelAI uses its own outgoing syntax instead. Your prompt box keeps what you typed; only the outgoing payload is converted.
 
 Supported forms:
 
@@ -99,16 +99,18 @@ Below the positive and the negative prompt box is an **Add Prompt Block** button
 
 This exists mainly for split-encoder models (Anima and other Qwen-based checkpoints) where the text encoder reads your formatting literally. To keep those prompts clean:
 
-- **`BREAK`, `<break>`, and stray line breaks are stripped from the sent prompt** for every model. Your box keeps them for readability; the model never sees them. (`BREAK` as a whole word is removed; `BREAKFAST` is left alone.)
+- **ComfyUI prompts** remove `BREAK`/`<break>` markers and flatten line breaks when sent. Your box keeps its layout. (`BREAK` as a whole word is removed; `BREAKFAST` is left alone.) **NovelAI prompts retain line breaks**, including manual `Text:` lettering blocks; added style/chunk tags are placed ahead of that block.
 - Blank blocks contribute nothing, and duplicate commas from joining are collapsed automatically.
 
 Each block has an optional name field and a **Save as preset** button that drops its content straight into your Prompt Presets, so a reusable block (a quality tail, a negative baseline) can be recalled later or referenced with `@preset:<slug>`. Importing a prompt from an image, or restoring one from history, clears the extra blocks since that restored prompt is already complete.
 
-## Prompt Presets and wildcards
+<a id="prompt-presets-and-wildcards"></a>
 
-This is the feature most people mean when they ask about "wildcards." MooshieUI does **not** use the classic `__filename__` text-file wildcards or `{red|blue|green}` inline syntax. Wildcards are a mode of **Prompt Presets**.
+## Prompt Chunks (presets) and wildcards
 
-**Where:** open the bottom panel, go to the **Artist Styles** manager, then the **Presets** tab. Create a preset and give it a name.
+Saved **Prompt Chunks** (also called Prompt Presets in older labels and metadata) provide reusable text and multi-line wildcard lists. They coexist with inline `{red|blue|green}` random syntax. Classic `__filename__` text-file wildcards are not the app's wildcard mechanism.
+
+**Where:** use **Chunks** in the prompt toolbar, or the **Chunks** tab in the Styles manager. Create a chunk and give it a name.
 
 **Authoring a wildcard:** put each choice on its own line. Commas within a line stay grouped, so `1girl, solo` on one line is picked as a single block rather than split apart. Example content:
 
@@ -179,7 +181,7 @@ Style Creator is for finding artist tag combinations you would never have though
 
 **A round:**
 
-1. Press **Start**. Two cards are drawn and both generate on the same seed, so the only difference between them is the artist tags. The lightbox opens straight away and shows a spinner until each image lands.
+1. Press **Start**. Normally two cards generate using the same seed and generation settings, with different artist tags. NovelAI's **Two per round** toggle can reduce this to one. The lightbox opens straight away and shows a spinner until each image lands.
 2. Move the mouse over the image to bring up the control bar at the bottom, and move away again to hide it. The bar has a view toggle: **Side by side** splits the frame between both cards, **One at a time** gives one card the whole frame. The choice is remembered for the next round. In one at a time mode, **Switch** flips to the other card and the left and right arrow keys do the same, with a counter next to the button showing which card you are on. A round that only drew one card always uses the whole frame.
 3. Press **Pick** to save a card, **Pick and edit** to open it in the style editor first, **Save both** to keep both cards at once, or **Skip** to reject both and draw again. Each card has its own name box and Pick buttons, so side by side shows both sets on the bar, while Save both sits with Skip on the shared row.
 4. Rounds keep coming until you press **Stop**, which is on the lightbox control bar as well as in the Style Creator tab. Stopping while a pair is on screen leaves that pair up, so you can still pick or skip it before the run ends.

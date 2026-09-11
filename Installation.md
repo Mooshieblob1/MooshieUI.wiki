@@ -7,8 +7,8 @@ MooshieUI can run as a desktop app, a self-hosted web server, or a thin client a
 1. Download a release from [Releases](https://github.com/Mooshieblob1/MooshieUI/releases).
 2. Run the app. The setup wizard will:
    - download [uv](https://github.com/astral-sh/uv) (fast Python package manager)
-   - install an isolated Python 3.11 (does not touch your system Python)
-   - download the latest ComfyUI from GitHub
+   - install an isolated Python runtime (normally 3.11; the AMD Windows preview uses 3.12)
+   - download the ComfyUI version pinned by your MooshieUI release
    - create a virtual environment
    - auto-detect your GPU (NVIDIA CUDA / AMD ROCm / Intel XPU / CPU)
    - install PyTorch with the right backend (including CUDA 13.0 for Blackwell GPUs)
@@ -17,7 +17,9 @@ MooshieUI can run as a desktop app, a self-hosted web server, or a thin client a
 
 The installer streams real-time output as a matrix-style backdrop with per-step progress bars and a checklist.
 
-> Disk space: roughly 5 to 10 GB (Python + PyTorch + ComfyUI). Install takes 5 to 15 minutes depending on your connection.
+> Disk space: roughly 5 to 10 GB for Python, PyTorch and ComfyUI, plus model downloads. Install typically takes 5 to 15 minutes depending on your connection.
+
+**Update ComfyUI** targets the version pinned by the app. An interrupted update remains retryable. If ComfyUI crashes at startup because its environment needs repair, use the error dialog's **Repair and restart** action to reinstall the dependencies for the installed version.
 
 ### AMD ROCm on Windows (preview)
 
@@ -28,8 +30,9 @@ On Windows, setup detects a specific allowlist of AMD GPUs (RX 9070 / 9070 XT, R
 MooshieUI can run headless and serve the same web UI over your network.
 
 ```bash
-# optional: configure credentials/ports
+# Required on first launch: create your configuration
 cp .env.example .env
+# Edit .env and set a strong MOOSHIEUI_ADMIN_PASS before continuing.
 
 # build and run
 docker compose up -d --build
@@ -37,7 +40,9 @@ docker compose up -d --build
 
 Then open `http://localhost:3200` (or your configured `MOOSHIEUI_PORT`).
 
-The default compose file includes a persistent data volume (`mooshie-data`), an optional mounted models directory (`MODELS_PATH`), admin bootstrap via `MOOSHIEUI_ADMIN_USER` / `MOOSHIEUI_ADMIN_PASS`, and NVIDIA GPU reservation on hosts with the NVIDIA runtime.
+Sign in with `MOOSHIEUI_ADMIN_USER` and the password you set. Account creation rejects empty passwords, passwords shorter than four characters, and `changeme`; use a strong unique password. There is no public self-registration. These variables bootstrap a new account and do not reset the password of an existing one.
+
+The default compose file includes a persistent data volume (`mooshie-data`), a models-directory mount (`MODELS_PATH`, default `./models`), admin bootstrap via `MOOSHIEUI_ADMIN_USER` / `MOOSHIEUI_ADMIN_PASS`, and NVIDIA GPU reservation. The Docker image targets NVIDIA CUDA and needs Docker GPU support; the desktop AMD/Intel setup paths do not apply to this image. `MOOSHIEUI_PORT` changes the published host port; the container uses port 3200.
 
 See [[Server, LAN and Multi-User]] for roles, auth, and LAN exposure.
 
@@ -57,7 +62,7 @@ If validation reports missing custom nodes, redeploy or update the server build 
 
 ## macOS (Apple Silicon)
 
-Native Apple Silicon installers are being qualified for 2.3.1. Until physical-Mac testing passes, these are experimental candidates, and stable Mac downloads remain pending.
+As of v2.3.1, Apple Silicon installers remain experimental candidates. Stable Mac downloads and automatic updates remain gated until physical-Mac testing passes.
 
 Use **macOS 14 or later**. Open a successful [macOS Native Validation run](https://github.com/Mooshieblob1/MooshieUI/actions/workflows/macos-native.yml) and download its `macos-candidate` artifact (GitHub sign-in required). It contains an `_aarch64.dmg`, checksums and diagnostic reports. Once qualified, the DMG will appear with the normal release assets.
 
@@ -72,7 +77,7 @@ See [Mac installation and candidate acceptance](https://github.com/Mooshieblob1/
 
 ## Development setup (all platforms)
 
-Prerequisites: Node.js 18+, Rust (latest stable), and the Tauri v2 prerequisites.
+Prerequisites: Node.js 22.12+ or 24+, stable Rust, and the Tauri v2 prerequisites for your platform. The locked Svelte Vite plugin requires Node `^20.19 || ^22.12 || >=24`; Node 18 is not supported by the current frontend toolchain.
 
 ```bash
 git clone https://github.com/Mooshieblob1/MooshieUI.git
@@ -80,3 +85,5 @@ cd MooshieUI
 npm install
 npm run tauri dev
 ```
+
+See [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) for frontend checks and both Rust build targets. `npm run dev` starts only the frontend; `npm run tauri dev` starts the full desktop development app.

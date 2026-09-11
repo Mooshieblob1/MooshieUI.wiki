@@ -17,6 +17,8 @@ The canvas editor is a full multi-layer editor:
 
 Paint a mask over the area you want to regenerate, using the brush, the Rectangle tool, or the Lasso for a freehand selection. Denoise strength (0 to 1) controls how much the masked area changes.
 
+With NovelAI selected, **Strength**, **Noise** and **Keep the area outside the mask** replace the ComfyUI denoise controls under the image upload. See [[NovelAI Backend]] for model-specific inpainting behavior.
+
 While you are painting, the mask stays visible. Once a result finishes it hides so you can see the clean output, and it comes back automatically during a re-roll or as soon as you paint more mask.
 
 ## Reviewing and accepting results
@@ -26,3 +28,7 @@ Each Generate re-rolls the masked region from the original base image, so you ca
 - **Accept** - when a result is ready an Accept button appears at the bottom of the canvas (and in the staging strip). Accepting promotes the current result to be the new base image so you can continue editing from it.
 - **Undo inpaint** - steps back through previously accepted bases.
 - **Staging strip** - lists the edit sources from the current session so you can send any of them back into inpainting.
+
+## Correcting a paused generation
+
+For a paused ComfyUI Text to Image run, **Paint a correction** opens its preview here. Paint the correction, mask the area to replace and choose **Continue with edit from step …**. This blends the edit into the paused latent and runs the remaining sampling steps. See [[Generation Basics]] for continuation constraints and session lifetime.
