@@ -45,7 +45,7 @@ The gallery works the other way too: hover any still image and use **Make video*
 
 **Pixel Budget** sets the total pixels per frame in megapixels. Width and height are derived from the budget and the aspect ratio, snapped to multiples of 32, and the resulting resolution is printed under the slider.
 
-Pixel budget and duration are the two settings that drive VRAM. MooshieUI estimates what the current setup needs against what your GPU has free and warns you before you queue it, with a one-click suggestion for a lower budget that fits. A separate warning appears if VRAM Mode is set to high in Settings, which keeps the whole model resident and usually makes video much slower.
+Pixel budget and duration drive VRAM use. MooshieUI shows a rough estimate without CPU offloading, compared with estimated usable GPU memory. This is not measured free memory or a minimum GPU requirement: ComfyUI can offload to system RAM, and custom models and memory settings affect actual use. The note is advisory and never blocks generation; it can suggest a lower pixel budget. A separate warning appears if VRAM Mode is set to high in Settings, which keeps the whole model resident and usually makes video much slower.
 
 ## Writing the prompt
 
@@ -76,6 +76,8 @@ The header shows how much of the render window the shot list currently fills, an
 ## Going faster
 
 **Turbo LoRA** is a distilled adapter that samples in 4 to 8 steps instead of 20, around five times faster. Motion stays close to the full model and the finest detail softens a little. **Turbo Steps** sets the count: 4 is fastest, 6 to 8 recovers most of the detail, and above 8 nothing improves. Turning it on installs the Turbo sampler nodes and the LoRA, then restarts ComfyUI.
+
+In the **Custom** tier, enabling Turbo LoRA disables **Sampler** and **Scheduler** and displays **Turbo sampler** and **simple**. Turbo uses its own sampling setup. Turn it off to use your saved sampler and scheduler again.
 
 **TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
 

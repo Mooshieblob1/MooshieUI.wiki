@@ -33,6 +33,10 @@ Detection combines hashes, sidecar/model metadata, safetensors or GGUF structure
 
 Check both the ComfyUI version and the loader. Update ComfyUI to the app's pinned version. Supported W8A8/ConvRot models also need the optional **INT8-Fast loader** enabled and installed; updating core ComfyUI alone does not install it. GGUF models use their own loader and cannot use the INT8-Fast toggle. If the format or hardware is unsupported, use a supported quantization or full-precision model. See [[Models and the Model Hub]].
 
+## Generation says a setting is not in the allowed list. Is my model missing?
+
+Read the rejected setting in the error detail. An invalid sampler or quantization option is a settings validation error; a missing model message names a model-file input. If an older app rejects the INT8-Fast loader's `lora_mode` value `default`, update to v2.3.3 or later, which uses the loader's supported default. See [[Models and the Model Hub]].
+
 ## Can I use NovelAI on a shared server?
 
 Yes. Regular users and moderators add their own key in **Settings > NovelAI**. Their requests never fall back to the host's key. Admin accounts use the owner's key, so promotion changes both gallery access and which NovelAI account is billed. See [[NovelAI Backend]].
