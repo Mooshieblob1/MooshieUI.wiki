@@ -107,24 +107,17 @@ Each face pass streams its own preview and step progress. A notification explain
 
 Composited face-detail results retain the original NovelAI PNG text metadata as well as their post-processing information. Importing a V5 image ignores its placeholder zero for undesired content strength; older models can still restore a real zero.
 
-### In development after v2.3.1: refiner order and overlapping tiles
+### In development after v2.3.1: refiner order and oversized faces
 
 These changes are unreleased; they are not present in the v2.3.1 installers.
 
 With the local refiner enabled, the order becomes **NovelAI generation → local refiner/upscale → NovelAI face detailing → final image**. Detection uses the refined image at its actual dimensions. The refiner reports progress and previews under the same generation, and releases its GPU worker before the NovelAI face requests. If face detailing fails, the refined image is retained; if the local refiner fails, the face pass can still use the original NovelAI image.
 
-The NovelAI engine adds **Tile oversized faces**, off by default. Enable it to process a padded face crop larger than **Tile Size** with overlapping requests at source resolution. Smaller faces still use **Guide Size**.
+Each detected face uses **one crop request**. Crops wider or taller than 1024 px are downscaled to fit within **1024×1024**, repainted, then resized back and blended into the original face area. The final image keeps its original dimensions. Aspect ratio is maintained subject to NovelAI’s 64 px request grid.
 
-| Control | Default | Range |
-| --- | --- | --- |
-| Tile Size | 1024 px | 512–1024 px, in steps of 64 |
-| Overlap | 128 px | 64 px to half the tile size |
+**Guide Size** still controls the working resolution, including enlarging small faces. The 1024×1024 ceiling applies even to imported settings above 1024 and to **Allow paid crops**. There is no tiled face pass. Close-up faces are still processed when the detailer is enabled; turn it off when the original face already looks good.
 
-Tiles cover the whole crop, including image edges. They share the face's identity/style prompt and start from the same source pixels. Their overlaps are blended before the completed face is feathered back into the image. Progress shows the current face and tile; completed tiles remain in a partial result if a later request fails.
-
-**Each tile is a separate NovelAI request**, consuming model allowance or Anlas. More overlap can increase the request count. The base generation estimate does not include these detector-dependent requests. The Opus size/step policy caps each request at 1 MP and 28 steps, but coverage still depends on your plan and remaining allowance.
-
-Tiling is experimental: independent img2img requests can change facial features or leave seams. A lower **Strength**, around 0.2–0.35, is a starting point for preserving structure. This feature still needs visual qualification with representative large faces. The existing single-image and transparent-background limits remain.
+**Each face is a separate NovelAI request**, consuming model allowance or Anlas. The base generation estimate excludes these detector-dependent requests. The Opus size/step policy caps each request at 1 MP and 28 steps, but coverage still depends on your plan and remaining allowance. Completed faces remain in a partial result if a later request fails. The existing single-image and transparent-background limits remain.
 
 ## Director Tools
 
