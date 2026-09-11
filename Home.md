@@ -30,6 +30,6 @@ MooshieUI is a beginner-friendly interface for image and video generation throug
 
 ## Notes on this wiki
 
-This wiki was reviewed against **v2.3.1**. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
+This wiki was reviewed against **v2.3.2**. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
 
 For technical references see the [documentation index](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/README.md). Contributor/build instructions live in [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) and [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md); version history lives in [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).
