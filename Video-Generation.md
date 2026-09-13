@@ -18,6 +18,8 @@ Video mode does not use your image checkpoints. Each quality tier is a stack of 
 
 The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about.
 
+The native Reference Images workflow uses the audio VAE for final audio decoding; it does not pass it into the reference-conditioning node.
+
 Generating only needs four of the five files: the diffusion model for your active workflow plus the text encoder and both VAEs. Downloading a tier grabs both diffusion models at once, so switching between First / Last Frame and Reference Images later does not require a second download.
 
 The table lists diffusion weights only, not the full download or VRAM requirement. Preset stacks additionally share a roughly 15.7 GB text encoder, 5.2 GB video VAE and 0.6 GB audio VAE; downloading both diffusion variants increases disk use again. The app lists each file and what is already installed. Video runs through ComfyUI, not NovelAI.

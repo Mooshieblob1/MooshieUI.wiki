@@ -13,6 +13,7 @@
 
 - [[NovelAI Backend]]
 - [[Video Generation]]
+- [[Music Generation]]
 - [[Upscaling and Face Fix]]
 - [[ControlNet and Style Transfer]]
 - [[Inpainting and the Canvas Editor]]

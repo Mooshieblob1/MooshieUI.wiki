@@ -70,6 +70,10 @@ While the scan runs, a progress bar shows the current file being hashed ("Hashin
 
 Files that already have a cached `.civitai.info` sidecar are skipped by default. Once a scan has finished, the button label changes to **Re-scan all models**, which forces a fresh hash and lookup even for already-cached files. Use **Re-scan all models** if a model's CivitAI page was updated after your original scan. A **Dismiss** button closes the progress panel after the scan completes.
 
+## YuE2 music checkpoints
+
+Music has a separate **YuE2 checkpoint** selector under **Generation settings**. **Models and setup** offers the official INT8 (4.0 GB) and BF16 (7.8 GB) downloads, subject to the account's download permissions. These files go in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE. The weights have a non-commercial license. See [[Music Generation]] for runtime and hardware requirements.
+
 ## Model manager
 
 In Settings you can manage local model files across categories (checkpoints, loras, vae, upscale, controlnet, embeddings, ultralytics, text encoders, diffusion models): search by filename, delete files, move files between configured directories or to a different category (for example a checkpoint into your diffusion models folder), and see total disk usage per category.

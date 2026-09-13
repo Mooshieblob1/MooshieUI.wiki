@@ -1,6 +1,6 @@
 # MooshieUI Wiki
 
-MooshieUI is a beginner-friendly interface for image and video generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
+MooshieUI is a beginner-friendly interface for image, video and music generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
 
 - **Desktop app** via Tauri (Windows/Linux releases, Apple Silicon macOS candidates)
 - **Browser/server mode** via a built-in web server (LAN/Docker friendly, mobile UI included)
@@ -16,6 +16,7 @@ MooshieUI is a beginner-friendly interface for image and video generation throug
 
 - [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
 - [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
+- [[Music Generation]] - YuE2 songs, lyric writing, playlists, shared playback and manual lyric timing
 - [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext and Anima ReStyler
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
@@ -30,6 +31,6 @@ MooshieUI is a beginner-friendly interface for image and video generation throug
 
 ## Notes on this wiki
 
-This wiki was reviewed against **v2.3.2**. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
+Music, prompting and runtime documentation is updated for **v2.3.4**; the wider feature audit was completed for v2.3.2. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video, music and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
 
 For technical references see the [documentation index](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/README.md). Contributor/build instructions live in [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) and [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md); version history lives in [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).

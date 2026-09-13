@@ -7,6 +7,12 @@ MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cp
 - **Enhance** - rewrites and improves your existing prompt.
 - **Compose** - generates a prompt from a plain-language description. You choose a length (short, medium, or detailed) and whether to include artist tags.
 
+## Music writing
+
+In Music, **Enhance style** and **Generate lyrics** use the configured assistant with YuE2 writing guidance. Generate lyrics opens a topic popup and uses the current style and **Max length**. **Use existing lyrics as context** is unchecked by default; check it to revise a draft. Fresh lyric requests exclude the existing lyrics and earlier songs. Style enhancement can use the current lyrics as context. Undo restores the previous field.
+
+The lyric budget leaves room for breathing, instruments and an ending, but sung timing is approximate. See [[Music Generation]] for the full workflow, library and manual lyric timing.
+
 ## How it runs
 
 - The assistant starts a local llama.cpp server on demand.
