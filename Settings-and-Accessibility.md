@@ -41,6 +41,7 @@ Both settings persist and sync to the server.
 - Status indicator (green/red dot) with the ComfyUI version number.
 - Switch between local and remote ComfyUI in Settings -> Connection. See [[Installation]] for remote setup.
 - A GPU status panel shows VRAM used/total and the ComfyUI process state, polled live.
+- Managed local ComfyUI prefers port 18288 for new installs, retains saved settings, and selects another free port when needed. Restart and shutdown target only MooshieUI-owned processes. Choose Remote to use another running ComfyUI installation.
 
 ## Performance
 

@@ -23,11 +23,19 @@ The installer streams real-time output as a matrix-style backdrop with per-step 
 
 ### Music runtime
 
-Music requires native YuE2 support. In v2.3.4, managed installs and the default Docker build use the tested ComfyUI source labelled **v0.35.0 + YuE2**. Plain v0.35.0 installations missing those nodes can use **Update and restart ComfyUI** from Music, then download a YuE2 checkpoint. Remote hosts need their operator to update and restart ComfyUI. See [[Music Generation]] for setup, model requirements and license details.
+Music requires native YuE2 support. In v2.3.5, managed installs and the default Docker build use the tested ComfyUI source labelled **v0.35.0 + YuE2**. Plain v0.35.0 installations missing those nodes can use **Update and restart ComfyUI** from Music, then download a YuE2 checkpoint. Remote hosts need their operator to update and restart ComfyUI. See [[Music Generation]] for setup, model requirements and license details.
 
 ### AMD ROCm on Windows (preview)
 
 On Windows, setup detects a specific allowlist of AMD GPUs (RX 9070 / 9070 XT, RX 9060 XT, Radeon AI PRO R9700, RX 7900 XTX, Radeon PRO W7900, RX 7700 — note RX 7700 XT is not supported) and installs AMD's ROCm 7.2.1 preview build of PyTorch instead of the CPU fallback. This path uses an isolated Python 3.12 environment (the preview wheels are cp312-only) instead of the usual 3.11. Unsupported AMD GPUs on Windows still fall back to CPU mode.
+
+## Managed ComfyUI connections
+
+New managed installations prefer port **18288**. Existing saved port settings are retained; when the preferred port is occupied, MooshieUI selects a free port and updates its connection. You can leave another ComfyUI application running.
+
+Restart, setup and shutdown stop only processes identified as MooshieUI's own. Verified kept-alive processes can be reclaimed after reopening the app. To use an existing ComfyUI installation intentionally, choose **Remote** in connection settings.
+
+Windows setup checks installed Git locations even when Explorer has an older PATH. If necessary, it downloads a portable Git copy and verifies the archive checksum. Setup and update operations run one at a time, and an update prepares the pinned source before applying it.
 
 ## Self-host / server mode (Docker)
 
@@ -59,7 +67,7 @@ Use this when MooshieUI runs on your desktop but ComfyUI runs on a cloud GPU.
    docker compose up -d --build
    # or: docker pull ghcr.io/mooshieblob1/mooshieui:latest
    ```
-2. **Expose ComfyUI.** Either use the web UI on port `3200`, or expose ComfyUI port `8188` and use the desktop app as a thin client (RunPod proxy URLs look like `https://xxxxx-8188.proxy.runpod.net`).
+2. **Expose ComfyUI.** Either use the web UI on port `3200`, or expose the configured ComfyUI port and use the desktop app as a thin client. New managed installs prefer `18288`; existing installs may retain `8188` or another saved port. Match the proxy URL to the actual configured port.
 3. **Connect from desktop.** On first launch choose **Remote server**, paste the public ComfyUI URL, and click **Validate remote server**. MooshieUI skips the local install entirely. You can change the endpoint later in **Settings -> Connection**.
 
 If validation reports missing custom nodes, redeploy or update the server build and fully restart ComfyUI before retrying.

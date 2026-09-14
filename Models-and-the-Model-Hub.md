@@ -14,6 +14,12 @@ Behavior worth knowing:
 - **Hash-based identification** - models are recognized by SHA256 hash (CivitAI AutoV2), so renamed files still resolve.
 - **Structural identification** - MooshieUI inspects the safetensors tensor keys and identifies the architecture from the weights themselves, and when those weights clearly disagree with the filename the weights win (so an SDXL model misnamed like a Flux one is still classified as SDXL). Anima (COSMOS), Cosmos Predict2, Wan 2.1, Flux, Qwen-Image, SD3, SDXL, and SD 1.5 are all recognized this way, whatever the file is named, so an Anima fine-tune renamed without an `anima`/`yume` token (for example PerfectDeliberate) or a quantized FP8 build is still classified as the Anima family. This matters twice over: it selects the matching text encoder for split models, and it routes ControlNet through the Anima LLLite path where that is required. See [[ControlNet and Style Transfer]].
 
+## Availability on the connected server
+
+Generation pickers use filenames advertised by the connected ComfyUI server. Recommended entries distinguish **Available in ComfyUI**, **Downloaded locally, unavailable to ComfyUI**, and **Unavailable in ComfyUI**. A file on the desktop is not automatically available to a remote worker. Refresh after installing the required files on that server; selecting a missing remote model does not start a local download.
+
+When the connection changes, previous server inventory and stale refresh results are discarded. Renamed or nested files resolve to an advertised server filename; ambiguous basenames remain separate choices.
+
 ## Misfiled models still load
 
 ComfyUI's own loaders only accept files from their own folder, so a diffusion model (unet or DiT only) dropped into the checkpoints folder, or a full checkpoint sitting in diffusion models, used to fail at generation time. MooshieUI now reads the weights to tell which kind a file really is, switches to the matching loader without asking, and loads the file by its full path. Misfiled models simply work, with nothing to move and no error to decipher.
@@ -46,7 +52,7 @@ INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwe
 
 ## Recommended models (auto-download)
 
-A few curated checkpoints can auto-download on selection with a live progress bar and file size, including a NoobAI/Illustrious checkpoint and Anima Base v1.0 (~13 GB). The exact recommended list evolves between releases, so treat the in-app list as the source of truth.
+In managed local mode, a few curated checkpoints can auto-download on selection with a live progress bar and file size, including a NoobAI/Illustrious checkpoint and Anima Base v1.0 (~13 GB). The exact recommended list evolves between releases, so treat the in-app list as the source of truth.
 
 ## Model Hub (CivitAI / HuggingFace browser)
 
@@ -73,6 +79,8 @@ Files that already have a cached `.civitai.info` sidecar are skipped by default.
 ## YuE2 music checkpoints
 
 Music has a separate **YuE2 checkpoint** selector under **Generation settings**. **Models and setup** offers the official INT8 (4.0 GB) and BF16 (7.8 GB) downloads, subject to the account's download permissions. These files go in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE. The weights have a non-commercial license. See [[Music Generation]] for runtime and hardware requirements.
+
+Native covers also need **SheetSage2** under the separate **Audio encoder** selector. Its download is 1.39 GB and belongs in the transcription worker's `models/audio_encoders` folder. It is not a YuE2 checkpoint. See [[Music Generation]] for transcription and score review.
 
 ## Model manager
 
