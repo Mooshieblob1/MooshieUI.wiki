@@ -6,7 +6,7 @@ Open **Music**, then use **Create** to compose a song or **Library** to browse y
 
 Connect to ComfyUI, open **Generation settings**, then **Models and setup**. Choose **Download INT8 · 4.0 GB** or **Download BF16 · 7.8 GB**, then **Refresh** and select the **YuE2 checkpoint**. Downloads follow the account's model-download permissions. The official Comfy-Org checkpoints belong in `ComfyUI/models/checkpoints` and include the generator, text encoder and audio VAE.
 
-If native YuE2 support is missing, a managed installation offers **Update and restart ComfyUI**. MooshieUI v2.3.5 targets the tested source labelled **v0.35.0 + YuE2**; plain ComfyUI v0.35.0 does not contain the required music nodes. For a remote ComfyUI server, its operator must update and restart that server. Refresh Music after it reconnects.
+If native YuE2 support is missing, a managed installation offers **Update and restart ComfyUI**. MooshieUI v2.3.6 targets the tested source labelled **v0.35.0 + YuE2**; plain ComfyUI v0.35.0 does not contain the required music nodes. For a remote ComfyUI server, its operator must update and restart that server. Refresh Music after it reconnects.
 
 The official BF16 baseline is an NVIDIA GPU with 24 GB VRAM. INT8 generation has been tested on an RTX 5070 with 12 GB, including a 47.6-second song; this does not establish support for every GPU or longer arrangement. Apple Silicon music generation remains unqualified. The checkpoint weights use **CC BY-NC 4.0**, a non-commercial license. See the [official models and license](https://huggingface.co/Comfy-Org/YuE2).
 
@@ -32,9 +32,9 @@ Set up a model or API provider in **Settings > Prompt Assistant** first. Music u
 
 The assistant uses a conservative text budget that includes repeated choruses and reserves time for instruments and breathing. This helps fit the requested length but cannot guarantee the timing of sung audio. Short clips need a brief hook rather than a full verse, chorus and bridge.
 
-## Reference styles, imports and arrangement tools (unreleased)
+## Reference styles, imports and arrangement tools
 
-The following additions are available in source builds from main after v2.3.5, not in the v2.3.5 installers.
+The following tools are available in v2.3.6 and later.
 
 - **Auto style from audio** analyzes an uploaded reference or the current cover source with the selected audio-capable provider. The panel names the destination before sending audio. Google sign-in, audio-input OpenRouter models and compatible Custom endpoints are supported. Choose an excerpt when only part of a recording should guide the style, then review the editable draft and uncertainties. Existing Styles text is preserved; with Styles empty, generation can analyze the selected reference and apply its style automatically.
 - **Saved style profiles** stores style text and analysis estimates on this device for this account, without retaining the source audio. Adapt a saved style to the current duration and vocal/instrumental choice, preview it, then apply it. Up to 100 profiles can be saved.

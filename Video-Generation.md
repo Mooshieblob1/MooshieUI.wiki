@@ -77,7 +77,7 @@ The header shows how much of the render window the shot list currently fills, an
 
 ## Going faster
 
-Source builds from main after v2.3.5 use **Generation method** to choose **Standard** or **Turbo**. These additions are not in the v2.3.5 installers.
+In v2.3.6 and later, use **Generation method** to choose **Standard** or **Turbo**.
 
 | Turbo preset | Steps | Use |
 |---|---|---|
@@ -102,7 +102,7 @@ You can also smooth a clip after the fact: the **Smooth** action on a gallery vi
 
 For a simple shot, keep the motion request brief and specific. **Live2D this image** guides gentle breathing, quick natural blinks, small secondary motion, a fixed camera and quiet ambience. Avoid prescribing a movement for every detail. The enhancer preserves explicitly requested closed eyes or different blink behavior. A matching final frame helps return to the opening pose, but does not guarantee a seamless loop.
 
-## Retained drafts and 2× refinement (experimental, unreleased)
+## Retained drafts and 2× refinement (experimental)
 
 Enable **Keep draft for 2× refinement** before generating a small draft, usually about 0.5 MP or less. The doubled dimensions must fit within 2.2 MP. Save the result, open its video player and choose **Refine 2×**. Install the 59 MB H3 latent upscaler if prompted, then queue the second pass. Defaults are eight steps and strength 0.35. The result is a new clip with the original audio preserved.
 

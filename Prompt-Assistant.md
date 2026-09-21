@@ -47,9 +47,9 @@ Sign-in starts from the desktop app, where the provider can open its browser log
 
 **xAI (Grok)** without the sign-in is still there as the plain API-key provider.
 
-### ChatGPT and Google account sign-in (unreleased)
+### ChatGPT and Google account sign-in
 
-These additions are available in source builds from main after v2.3.5; they are not included in the v2.3.5 installers.
+Account sign-in is available in v2.3.6 and later.
 
 Choose **ChatGPT (subscription)** or **Gemini (Google sign-in)**, then **Sign in**. MooshieUI downloads a pinned, checksum-verified official companion into its own data directory. Setup needs no global CLI installation or manual token copying. **Cancel** stops a pending sign-in; **Sign out** removes this app's local account storage. Your separately installed provider tools keep their own sign-ins.
 
