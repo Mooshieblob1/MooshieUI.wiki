@@ -1,6 +1,6 @@
 # Prompt Assistant
 
-MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cpp GGUF server or a configured external LLM endpoint. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
+MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cpp GGUF server a configured external LLM endpoint, or an official account sign-in companion. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
 
 ## What it does
 
@@ -15,7 +15,7 @@ In Music, **Enhance style** and **Generate lyrics** use the configured assistant
 
 ## How it runs
 
-- The assistant starts a local llama.cpp server on demand.
+- With a local model selected, the assistant starts a llama.cpp server on demand.
 - It is hardware-aware: it offloads layers to the GPU when there is room and falls back to CPU if ComfyUI is already using your VRAM.
 - An idle watchdog stops the server automatically when it has not been used for a while, freeing memory.
 
@@ -23,6 +23,8 @@ In Music, **Enhance style** and **Generate lyrics** use the configured assistant
 
 If you'd rather not use the bundled local model, turn on **External LLM endpoint** in Settings and pick a **Provider**:
 
+- **ChatGPT (subscription)**
+- **Gemini (Google sign-in)**
 - **Anthropic (Claude)**
 - **OpenAI**
 - **xAI (Grok)**
@@ -31,19 +33,33 @@ If you'd rather not use the bundled local model, turn on **External LLM endpoint
 - **Nous Research**
 - **Self-hosted (OpenAI-compatible)** for LM Studio, Ollama, vLLM, and anything else that speaks the OpenAI chat API.
 
-The hosted providers come with their base URL and a default model already set, so all you add is a key. Only the self-hosted option shows an **API base URL** field. A bare base URL that omits the `/v1` path works (for example `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
+The API-key providers come with their base URL and a default model already set, so all you add is a key. Only the self-hosted option shows an **API base URL** field. A bare base URL that omits the `/v1` path works (for example `http://localhost:11434`); the app retries at `/v1/chat/completions` automatically and also accepts a fully pasted `.../chat/completions` endpoint.
 
 ### Keys and sign-in
 
 Paste a key into **API key** and it is saved on the machine running MooshieUI, never in the browser. Once saved the field shows **Key saved** and stays empty; pasting a new key replaces it, and **Clear** removes it. Keyless local servers need no key at all.
 
-Three providers offer a sign-in instead of a pasted key. Sign-in is desktop-only: in browser mode the button is replaced by a note asking for an API key instead.
+Sign-in starts from the desktop app, where the provider can open its browser login flow. Browser clients cannot start that flow.
 
 - **OpenRouter** opens your browser, completes the sign-in, and stores the key it issues. That key does not expire.
 - **Nous Research** registers this install as its own OAuth client and signs you in the same way. It issues a short-lived token rather than a key, so the app refreshes it in the background and you stay signed in.
 - **xAI (Grok, SuperGrok sign-in)** is a device code flow: the app shows a code to enter on the xAI sign-in page. This is what lets a SuperGrok subscription pay for inference instead of prepaid API credits. xAI hands out OAuth client ids by arrangement and has issued none to this project, so sign-in uses the public client id of xAI's own CLI, the same one other third-party Grok clients use, which means the consent screen names xAI's app rather than MooshieUI. **xAI OAuth client ID (optional)** overrides it if you have been issued one, and **Scope (optional)** goes with it. Neither is a secret. Whether an account may mint a token at all is decided per account, so some accounts are refused whichever client id is used.
 
 **xAI (Grok)** without the sign-in is still there as the plain API-key provider.
+
+### ChatGPT and Google account sign-in (unreleased)
+
+These additions are available in source builds from main after v2.3.5; they are not included in the v2.3.5 installers.
+
+Choose **ChatGPT (subscription)** or **Gemini (Google sign-in)**, then **Sign in**. MooshieUI downloads a pinned, checksum-verified official companion into its own data directory. Setup needs no global CLI installation or manual token copying. **Cancel** stops a pending sign-in; **Sign out** removes this app's local account storage. Your separately installed provider tools keep their own sign-ins.
+
+ChatGPT uses the official Codex app server for text and images. Google uses the official Antigravity ACP companion for text, images and music audio-style analysis. Account eligibility and usage limits apply. ChatGPT subscription sign-in does not accept music audio analysis, and Claude retains its API-key route.
+
+Leave **Model** empty to use the companion default, or choose **Load models**. Submitted prompts and attachments go to the selected provider. Agent tools are disabled. Temporary request workspaces and local conversation caches are cleaned after requests; login state remains until sign-out.
+
+A browser/server deployment can use an account already configured on the same host and app-data directory. It uses the host operator's account, not a separate subscription for every browser user. Provider settings still require moderator permission.
+
+See the [account sign-in guide](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/PROMPT-ASSISTANT-SIGN-IN.md) for supported platforms and validation limits.
 
 ### Model
 

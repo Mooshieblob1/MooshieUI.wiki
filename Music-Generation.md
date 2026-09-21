@@ -32,6 +32,20 @@ Set up a model or API provider in **Settings > Prompt Assistant** first. Music u
 
 The assistant uses a conservative text budget that includes repeated choruses and reserves time for instruments and breathing. This helps fit the requested length but cannot guarantee the timing of sung audio. Short clips need a brief hook rather than a full verse, chorus and bridge.
 
+## Reference styles, imports and arrangement tools (unreleased)
+
+The following additions are available in source builds from main after v2.3.5, not in the v2.3.5 installers.
+
+- **Auto style from audio** analyzes an uploaded reference or the current cover source with the selected audio-capable provider. The panel names the destination before sending audio. Google sign-in, audio-input OpenRouter models and compatible Custom endpoints are supported. Choose an excerpt when only part of a recording should guide the style, then review the editable draft and uncertainties. Existing Styles text is preserved; with Styles empty, generation can analyze the selected reference and apply its style automatically.
+- **Saved style profiles** stores style text and analysis estimates on this device for this account, without retaining the source audio. Adapt a saved style to the current duration and vocal/instrumental choice, preview it, then apply it. Up to 100 profiles can be saved.
+- **Use a reference song** looks up a title and artist in the Apple Music catalog, with optional Wikipedia song context. Choose the matching recording and **Find style**, review the sources and estimates, then **Apply to Styles**. This uses catalog information and the assistant's knowledge; it does not listen to the recording.
+- **Or paste a song link** accepts a single YouTube, YouTube Music, Spotify, Deezer, Dailymotion or Tidal song up to six minutes. Spotify, Deezer and Tidal links find a matching YouTube recording, so listen and check the version before transcription. **Import song** creates temporary audio, discarded when the source is replaced or the panel closes. Required tools are prepared automatically in the background; **Retry setup** retries a failed setup.
+- **Arrangement planner · Prototype** suggests and reorders sections, fits their durations to Max length, and previews timing guidance for Styles. It does not rewrite an existing ABC score, and its timing is approximate.
+
+Leave Lyrics empty for an instrumental song, score draft or cover. Audio analysis and writing requests use the configured provider; they do not transfer the original singer's voice. A/B comparisons offer optional loudness matching, per-account comparison notes and export of selected versions or the full project. Stale edit results cannot overwrite a draft changed during a request.
+
+See the [music guide](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MUSIC.md) for the detailed controls, privacy behavior and validation limits.
+
 ## Cover a song
 
 Choose **Cover a song** in Create. Import an ABC score, try the included original melody, or expand **Transcribe a source recording**.

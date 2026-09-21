@@ -77,9 +77,18 @@ The header shows how much of the render window the shot list currently fills, an
 
 ## Going faster
 
-**Turbo LoRA** is a distilled adapter that samples in 4 to 8 steps instead of 20, around five times faster. Motion stays close to the full model and the finest detail softens a little. **Turbo Steps** sets the count: 4 is fastest, 6 to 8 recovers most of the detail, and above 8 nothing improves. Turning it on installs the Turbo sampler nodes and the LoRA, then restarts ComfyUI.
+Source builds from main after v2.3.5 use **Generation method** to choose **Standard** or **Turbo**. These additions are not in the v2.3.5 installers.
 
-In the **Custom** tier, enabling Turbo LoRA disables **Sampler** and **Scheduler** and displays **Turbo sampler** and **simple**. Turbo uses its own sampling setup. Turn it off to use your saved sampler and scheduler again.
+| Turbo preset | Steps | Use |
+|---|---|---|
+| Larryvrh v4 | 4-8, default 6 | First/last-frame and reference workflows |
+| LightX2V FL2V v1.2 | 4 | First/last-frame workflow |
+| LightX2V FL2V v1.0 | 8 | First/last-frame workflow |
+| LightX2V Ref2V v1.0 | 8 | Reference workflow |
+
+Choose the matching **Turbo preset**. LightX2V presets pair fixed steps with Euler/simple and their required sigma shifts; Larryvrh uses the Turbo sampler. The app preserves custom sampler settings when switching methods. Switching workflows maps LightX2V to its matching eight-step preset. Managed setup can install adapters; remote servers need the matching model files and nodes on that server.
+
+Historical VDN selections migrate to Standard. VDN is no longer selectable after local testing found it slower and unstable. Performance depends on the stack, resolution and duration; extra Turbo steps do not guarantee better motion.
 
 **TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
 
@@ -88,6 +97,18 @@ In the **Custom** tier, enabling Turbo LoRA disables **Sampler** and **Scheduler
 **Engine** picks which interpolator runs. RIFE is fast and light. GMFSS is slower but built for anime, with cleaner line art and flat shading and less warping. Both ship in the same node pack, so switching needs no extra install, but GMFSS downloads its own checkpoints on first use and that first job pauses for a while with no progress shown.
 
 You can also smooth a clip after the fact: the **Smooth** action on a gallery video runs interpolation on it without regenerating, with the same RIFE or GMFSS choice. Length and audio stay the same.
+
+## Concise motion and Live2D prompts
+
+For a simple shot, keep the motion request brief and specific. **Live2D this image** guides gentle breathing, quick natural blinks, small secondary motion, a fixed camera and quiet ambience. Avoid prescribing a movement for every detail. The enhancer preserves explicitly requested closed eyes or different blink behavior. A matching final frame helps return to the opening pose, but does not guarantee a seamless loop.
+
+## Retained drafts and 2× refinement (experimental, unreleased)
+
+Enable **Keep draft for 2× refinement** before generating a small draft, usually about 0.5 MP or less. The doubled dimensions must fit within 2.2 MP. Save the result, open its video player and choose **Refine 2×**. Install the 59 MB H3 latent upscaler if prompted, then queue the second pass. Defaults are eight steps and strength 0.35. The result is a new clip with the original audio preserved.
+
+Retained data stays on the ComfyUI server that generated it and can use up to 2 GiB per clip, separately from gallery storage. Refinement needs that original installation, its worker and model stack. An MP4 alone cannot reconstruct the retained data. **Delete retained data, keep clip** removes the extra data separately. Deleting a retained clip also cleans its draft; reconnect an unavailable server and finish queued refinements first.
+
+CPU checks cover the learned upscaler, dimensions, conditioning and audio preservation. Full two-pass GPU quality, memory use and live remote execution remain unqualified. See the [video guide](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/VIDEO.md) for setup and recovery details.
 
 ## Watching the result
 
