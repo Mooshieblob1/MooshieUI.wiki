@@ -1,6 +1,6 @@
 # Prompt Assistant
 
-MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cpp GGUF server a configured external LLM endpoint, or an official account sign-in companion. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
+MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cpp GGUF server, a configured external LLM endpoint, or an official account sign-in companion. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
 
 ## What it does
 
