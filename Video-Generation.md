@@ -1,8 +1,8 @@
 # Video Generation
 
-Video is a generation mode of its own, sitting next to Image at the top of the settings panel. It runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
+In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Video runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
-Image generation is untouched by any of this. Switching modes swaps the settings panel; nothing about your checkpoints or image workflows changes.
+**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video is hidden while a NovelAI model is selected because NovelAI has no video endpoint.
 
 ## Models
 

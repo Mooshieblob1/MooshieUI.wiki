@@ -11,7 +11,7 @@
 
 Switch modes with a single click. Settings carry over between modes. For the inpaint canvas see [[Inpainting and the Canvas Editor]]. For instruction-driven editing see [[Image Edit Mode]].
 
-These four are the image modes. **Video** sits alongside Image as a mode of its own, with its own models and its own settings panel, and is documented in [[Video Generation]].
+These four are the image modes under **Generate**. In v2.3.7 and later, **Video** has its own entry in primary navigation beside **Generate** and **Music**, on desktop and mobile. Returning to **Generate** restores the image mode you last used during the session. Video has its own models and settings panel; see [[Video Generation]].
 
 With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** apply. The model picker switches the backend, and the panels adapt: VAE/LoRA and ComfyUI-only controls are hidden, while NovelAI's characters, references and sampling options appear. See [[NovelAI Backend]] for its model limits and costs.
 

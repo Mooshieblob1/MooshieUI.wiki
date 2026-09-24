@@ -31,6 +31,6 @@ MooshieUI is a beginner-friendly interface for image, video and music generation
 
 ## Notes on this wiki
 
-Music, prompting and runtime documentation is updated for **v2.3.4**; the wider feature audit was completed for v2.3.2. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video, music and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
+Style Creator favourites, Video navigation and gallery LoRA restoration are documented for **v2.3.7**. Music, prompting and runtime updates cover v2.3.6. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video, music and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
 
 For technical references see the [documentation index](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/README.md). Contributor/build instructions live in [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) and [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md); version history lives in [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).

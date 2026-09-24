@@ -169,7 +169,9 @@ Choose **Character name only**, **Name + series (copyright)**, or **Name, series
 
 **Where:** open the bottom panel and pick the **Artist Styles** tab.
 
-An Artist Style is a named set of artist tags with a weight, saved so you can switch a whole look on and off in one click. Style Creator writes them for you, and you can also build one by hand in the style editor.
+An Artist Style is a named set of artist tags with a weight, saved so you can switch a whole look on and off in one click. Style Creator saves combinations with multiple artists here, and you can also build a style by hand in the style editor.
+
+**Favourite an existing single-artist style.** In v2.3.7 and later, a style containing one artist has a **Favourite artist** button. It adds the artist to **Artists** with the standard Miku preview and keeps the original style, its weights and its thumbnail. Existing favourites keep their category. Imported styles without a stored artist ID need a matching tag in the loaded Artists index before the button becomes available.
 
 **Thumbnails.** A style saved from Style Creator keeps the image it was picked from as its tile. Clicking the tile opens the picture full size in an overlay that covers the whole app, not just the bottom panel, and it loads the original gallery image rather than blowing up the small tile. If the gallery entry has been deleted the tile itself is shown instead.
 
@@ -179,22 +181,22 @@ A style with no picture shows a **no thumb** tile that doubles as a **Generate t
 
 **Where:** open the bottom panel and pick the **Style Creator** tab. It is available on the normal backend and on the NovelAI backend.
 
-Style Creator is for finding artist tag combinations you would never have thought to try. Each round it draws random artists from the Artists index, generates a candidate image per combination on one shared seed, and shows them full screen in a lightbox. You pick the one you like and it becomes a saved Artist Style with that image as its thumbnail.
+Style Creator is for finding artist tag combinations you would never have thought to try. Each round it draws random artists from the Artists index, generates a candidate image per combination on one shared seed, and shows them full screen in a lightbox. A pick with multiple artists becomes a saved Artist Style with that image as its thumbnail. In v2.3.7 and later, a pick containing one artist becomes an artist favourite with the standard Miku preview.
 
 **A round:**
 
 1. Press **Start**. Normally two cards generate using the same seed and generation settings, with different artist tags. NovelAI's **Two per round** toggle can reduce this to one. The lightbox opens straight away and shows a spinner until each image lands.
 2. Move the mouse over the image to bring up the control bar at the bottom, and move away again to hide it. The bar has a view toggle: **Side by side** splits the frame between both cards, **One at a time** gives one card the whole frame. The choice is remembered for the next round. In one at a time mode, **Switch** flips to the other card and the left and right arrow keys do the same, with a counter next to the button showing which card you are on. A round that only drew one card always uses the whole frame.
-3. Press **Pick** to save a card, **Pick and edit** to open it in the style editor first, **Save both** to keep both cards at once, or **Skip** to reject both and draw again. Each card has its own name box and Pick buttons, so side by side shows both sets on the bar, while Save both sits with Skip on the shared row.
+3. For a combination with multiple artists, press **Pick** to save it, **Pick and edit** to save it and open the style editor, or **Save both** to keep both candidates. Single-artist cards instead show **Favourite artist**, with **Favourite both** when both candidates contain one artist. These cards have no style name or editor controls. **Skip** rejects the round and draws again.
 4. Rounds keep coming until you press **Stop**, which is on the lightbox control bar as well as in the Style Creator tab. Stopping while a pair is on screen leaves that pair up, so you can still pick or skip it before the run ends.
-5. **Start** after a stopped round begins a fresh one, whether you closed the lightbox or left the last pair on screen.
+5. **Start** resumes a stopped run. A round still waiting for a pick stays on screen until you pick or skip it.
 
 **Escape** closes the lightbox without ending the round. The Style Creator tab then shows a **Show round** button that puts it back on screen.
 
 **Settings in the Style Creator tab:**
 
 - **Anchor artists** - pin one or more artist tags that every card must include. Type a tag and press **Add**, or use **Load from style** to pull the artists out of a style you already saved. **Clear anchor** empties it. A tag that is not in the Artists index is kept as typed and marked in amber.
-- **Artists per combination** - how many artists each card gets. With an anchor set this becomes **Extra artists**, the number drawn on top of the anchor. Whenever an anchor is set, one card in the round is the anchor on its own, labelled **Anchor only**, so you are comparing the anchor against the anchor plus the extras.
+- **Artists per combination** - how many artists each card gets. With an anchor set this becomes **Extra artists**, the number drawn on top of the anchor. A candidate with an anchor plus one extra artist still saves as an Artist Style because it contains multiple artists. In two-card rounds, the anchor is also shown on its own as **Anchor only** for comparison; picking that reference saves nothing.
 - **Favourites only** - draw only from artists you have favourited in the Artists tab.
 - **Vary weights** - give the drawn tags randomised weights instead of a flat 1.0, so the same set of artists can be tried at different strengths.
 - **Two per round** (NovelAI only) - on when you want both cards generated. Turn it off to generate one card per round and halve the Anlas spend. The badge next to it shows the estimated Anlas cost per round at your current settings.
@@ -205,7 +207,7 @@ Style Creator is for finding artist tag combinations you would never have though
 
 - The artist pool skips anything already in your anchor or already in your positive prompt, and skips very low post count entries.
 - The seed is whatever you have pinned in the generation settings. If the seed is random, one seed is rolled per round and shared by both cards.
-- The style name is pre-filled from the artists in the card (and from the source style, if the anchor came from one). Edit it in the box on the control bar before you pick. Typing in that box does not steal the arrow keys, so you can move the caret normally.
+- For combinations with multiple artists, the style name is pre-filled from the artists in the card (and from the source style, if the anchor came from one). Edit it in the box on the control bar before you pick. Typing in that box does not steal the arrow keys, so you can move the caret normally.
 - On the NovelAI backend the artist tags are written without the leading `@`, matching how NovelAI expects them.
 - On the NovelAI backend the two images are generated one after the other rather than at the same time, because NovelAI rate limits parallel generations. The lightbox says so while the second one is waiting.
 - Style Creator needs the Artists index, so an Artist Gallery manifest URL has to be configured. On the NovelAI backend it also needs a NovelAI API key in **Settings > NovelAI**.
