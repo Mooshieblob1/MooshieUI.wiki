@@ -75,6 +75,8 @@ Alongside it are:
 
 The header shows how much of the render window the shot list currently fills, and warns you when the timeline runs past it. Turning the timeline off hands control back to the settings panel.
 
+In the first/last-frame workflow, stills at the start and end of the clip become its first and last keyframes. In v2.3.8 and later, a shot whose still starts partway through is pinned at that shot's start frame instead of being dropped, using ComfyUI's `MiniMaxH3AddGuide` (ComfyUI v0.34.0 or newer). A clip segment contributes its first frame. How closely H3 follows a mid-clip anchor has not yet been measured on a GPU.
+
 ## Going faster
 
 In v2.3.6 and later, use **Generation method** to choose **Standard** or **Turbo**.
@@ -85,12 +87,18 @@ In v2.3.6 and later, use **Generation method** to choose **Standard** or **Turbo
 | LightX2V FL2V v1.2 | 4 | First/last-frame workflow |
 | LightX2V FL2V v1.0 | 8 | First/last-frame workflow |
 | LightX2V Ref2V v1.0 | 8 | Reference workflow |
+| PDD FL2VA · 8 | 8 | First/last-frame workflow |
+| PDD Ref2VA · 8 | 8 | Reference workflow |
 
-Choose the matching **Turbo preset**. LightX2V presets pair fixed steps with Euler/simple and their required sigma shifts; Larryvrh uses the Turbo sampler. The app preserves custom sampler settings when switching methods. Switching workflows maps LightX2V to its matching eight-step preset. Managed setup can install adapters; remote servers need the matching model files and nodes on that server.
+Choose the matching **Turbo preset**. LightX2V presets pair fixed steps with Euler/simple and their required sigma shifts; Larryvrh uses the Turbo sampler. The app preserves custom sampler settings when switching methods. Switching workflows maps LightX2V to its matching eight-step preset, and PDD to the other PDD preset. Managed setup can install adapters; remote servers need the matching model files and nodes on that server.
+
+The PDD presets (v2.3.8 and later) use Alibaba PAI's Parallel Decoding Distillation adapters with eight Euler/simple steps. They need ComfyUI v0.35.0 or newer on the connected server.
 
 Historical VDN selections migrate to Standard. VDN is no longer selectable after local testing found it slower and unstable. Performance depends on the stack, resolution and duration; extra Turbo steps do not guarantee better motion.
 
-**TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
+**TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. It is skipped with the PDD presets, where each step uses its own output heads. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
+
+**Live preview** (v2.3.8 and later) plays a rough animated preview of the whole clip while it samples, decoded with the small taeh3 autoencoder. It adds a little time and memory to each step. Turning it on downloads taeh3 (23 MB) into `models/vae_approx` with no restart. On a remote ComfyUI server, put `taeh3.safetensors` in that folder yourself.
 
 **Frame Interpolation** generates in-between frames after sampling, so playback looks smoother without changing the clip's length. **Interpolation** sets how many frames are created per original frame, and the panel tells you the resulting playback fps. Advanced exposes flow scale, fast mode, and ensemble. Turning it on installs the interpolation nodes and a 20 MB checkpoint, then restarts ComfyUI.
 
@@ -102,9 +110,11 @@ You can also smooth a clip after the fact: the **Smooth** action on a gallery vi
 
 For a simple shot, keep the motion request brief and specific. **Live2D this image** guides gentle breathing, quick natural blinks, small secondary motion, a fixed camera and quiet ambience. Avoid prescribing a movement for every detail. The enhancer preserves explicitly requested closed eyes or different blink behavior. A matching final frame helps return to the opening pose, but does not guarantee a seamless loop.
 
-## Retained drafts and 2× refinement (experimental)
+## Retained drafts, retakes and 2× refinement (experimental)
 
-Enable **Keep draft for 2× refinement** before generating a small draft, usually about 0.5 MP or less. The doubled dimensions must fit within 2.2 MP. Save the result, open its video player and choose **Refine 2×**. Install the 59 MB H3 latent upscaler if prompted, then queue the second pass. Defaults are eight steps and strength 0.35. The result is a new clip with the original audio preserved.
+Enable **Keep draft for 2× refinement** before generating a small draft, usually about 0.5 MP or less. The doubled dimensions must fit within 2.2 MP. Save the result, open its video player and choose **Retake or refine**. Under **2× refinement**, install the 59 MB H3 latent upscaler if prompted, then choose **Queue 2× refinement**. Defaults are eight steps and strength 0.35. The result is a new clip with the original audio preserved.
+
+In v2.3.8 and later, **Retake a range** in the same panel regenerates only the seconds between **From (s)** and **To (s)** with a new seed, then saves a new clip. The rest of the video and the whole soundtrack stay exactly as they were, and the new frames are generated against the original sound. It does not need the upscaler, but the ComfyUI server needs v0.34.0 or newer and the updated MooshieUI nodes.
 
 Retained data stays on the ComfyUI server that generated it and can use up to 2 GiB per clip, separately from gallery storage. Refinement needs that original installation, its worker and model stack. An MP4 alone cannot reconstruct the retained data. **Delete retained data, keep clip** removes the extra data separately. Deleting a retained clip also cleans its draft; reconnect an unavailable server and finish queued refinements first.
 

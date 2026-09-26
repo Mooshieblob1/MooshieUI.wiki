@@ -14,14 +14,15 @@ Four roles control what each user can do:
 
 | Role | Capabilities |
 |------|--------------|
-| **Admin** | Full control. Localhost is always admin; a LAN account can also be promoted. Admins use the shared root gallery. |
-| **Moderator** | Full settings except generation mode, LAN toggle, and paths. |
+| **Admin** | Full control. Opening the app on the server's own computer at `localhost` or an IP address is admin without signing in, unless that is turned off (see [Authentication](#authentication)); a LAN account can also be promoted. Admins use the shared root gallery. |
+| **Moderator** | Shared settings, model files and local LLM models, except settings that decide what the host runs, which folders it uses or how the server is exposed (generation mode, LAN access, paths). Installs only the node packs MooshieUI offers. Moving the installation, changing the gallery folder and saving to arbitrary paths are admin-only. |
 | **User** | Generate and use their own gallery. |
 | **Anonymous** | Unauthenticated remote visitor; must sign in to use protected commands and gallery resources. |
 
 Other multi-user behavior:
 
 - Per-user gallery isolation. Each user and moderator account gets its own gallery folder; only admins see the shared root gallery.
+- In v2.3.8 and later, generated images, videos and exports are served only to the account that made them, and each account keeps its own browser-side preferences. API keys and other secrets are sent only to admins.
 - To reach the desktop gallery from a phone, promote that login: open the account's gear menu in Settings > LAN and press **Make Admin** (**Revoke Admin** undoes it). The user refreshes the page afterwards. Images already generated under the account stay in its own folder. An admin cannot change its own role.
 - Regular users and moderators each manage their own encrypted NovelAI key in Settings > NovelAI. Admins use the instance owner's key. See [[NovelAI Backend]] for key storage and account promotion behavior.
 - Per-user storage limit (default 1 GB).
@@ -32,11 +33,17 @@ Other multi-user behavior:
 
 - Bearer-token auth for API requests.
 - Passwords hashed with Argon2id, with an upgrade path from legacy SHA-256 hashes.
-- Account lockout after 15 failed logins (15-minute lockout).
+- Account lockout after 15 failed logins (15-minute lockout). In v2.3.8 and later, one address is also refused for 15 minutes after 10 failed logins, so a single client cannot lock someone else's account.
+- Changing a password signs out that account's other sessions.
+- New usernames use letters, numbers, `_` and `-`, up to 32 characters.
 - Sessions last 7 days.
 - Bootstrap the first admin with `MOOSHIEUI_ADMIN_USER` / `MOOSHIEUI_ADMIN_PASS` before the first server launch. Empty or short passwords and `changeme` are not accepted. Existing accounts keep their stored password when these environment variables change; there is no public self-registration.
 
-Role resolution trusts the connection's socket address: direct loopback connections are admin even without a token. If a reverse proxy connects over loopback, that also reaches this trusted path. A deployment that needs per-account isolation must preserve the remote-authenticated path; do not assume forwarded headers change the role calculation.
+Admin without a token needs all of these: the connection comes from the same computer, the address is `localhost`, a `*.localhost` name or an IP address, the request comes from MooshieUI's own page, and no proxy relayed it. A website you visit cannot use your browser to send commands, and opening the server by machine name or through a tunnel or reverse proxy means signing in like any LAN user.
+
+A request carrying `Forwarded`, `X-Forwarded-For`, `X-Forwarded-Host`, `X-Real-IP`, `CF-Connecting-IP` or `True-Client-IP` counts as relayed. Browsers never send these, but most proxies and tunnels do, including cloudflared. A proxy that rewrites the host name to `127.0.0.1` and adds none of them, as a bare nginx `proxy_pass` does, still looks local. For that setup, add `proxy_set_header X-Forwarded-For $remote_addr;` or `proxy_set_header Host $host;` to the proxy, or turn off automatic sign-in as described below. Forwarded headers never grant a role.
+
+In v2.3.8 and later, **Sign in automatically on this computer** in Settings > App Mode turns off admin without a token entirely, so everyone signs in with an account, including you. It applies immediately. On the headless server, `MOOSHIEUI_TRUST_LOCALHOST=false` does the same and overrides the setting; the supplied Compose file passes it through from `.env`. Automatic sign-in stays on until an admin account exists, so turning it off cannot lock you out.
 
 Personal NovelAI credentials are encrypted in the data directory. Preserve the generated `secrets.key`, or supply a persistent `MOOSHIEUI_SECRET_KEY` (base64-encoded 32 bytes) to the server process. In Docker, setting an extra value in `.env` alone does not pass it into the container: add it to the service's `environment` or your deployment's secret configuration. See [[NovelAI Backend]].
 
