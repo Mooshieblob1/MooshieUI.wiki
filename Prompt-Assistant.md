@@ -7,6 +7,15 @@ MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cp
 - **Enhance** - rewrites and improves your existing prompt.
 - **Compose** - generates a prompt from a plain-language description. You choose a length (short, medium, or detailed) and whether to include artist tags.
 
+## Sessions
+
+The assistant remembers the conversation. **Enhance**, **Enhance for H3**, **Enhance for V5** and **Compose** each keep their own session, so a follow-up such as "make it night" builds on the previous answer instead of starting over. Sessions survive closing the window and restarting the app; in LAN mode each account has its own.
+
+- **Enhance for V5** and **Compose** show **Remembered exchanges** in their window, with a **New session** button to start over.
+- **Enhance** and **Enhance for H3** show a small chip with the count next to the Enhance button once a session has history. Click it to start a new session.
+
+When a session grows too long for the model, the oldest exchanges are left out of the request (the window says **older ones not sent**) but stay saved. An answer that failed its format check or was cancelled is not remembered. A tag-only local model such as DanTagGen never receives the session.
+
 ## Music writing
 
 In Music, **Enhance style** and **Generate lyrics** use the configured assistant with YuE2 writing guidance. Generate lyrics opens a topic popup and uses the current style and **Max length**. **Use existing lyrics as context** is unchecked by default; check it to revise a draft. Fresh lyric requests exclude the existing lyrics and earlier songs. Style enhancement can use the current lyrics as context. Undo restores the previous field.
@@ -17,6 +26,7 @@ In Music, **Enhance style** and **Generate lyrics** use the configured assistant
 
 - With a local model selected, the assistant starts a llama.cpp server on demand.
 - It is hardware-aware: it offloads layers to the GPU when there is room and falls back to CPU if ComfyUI is already using your VRAM.
+- The local server runs with a 16k context so sessions fit. That takes roughly 0.7 to 1.7 GB more VRAM than before, which the GPU check accounts for; on a 4 GB card the recommended model now runs on the CPU.
 - An idle watchdog stops the server automatically when it has not been used for a while, freeing memory.
 
 ## External LLM endpoint

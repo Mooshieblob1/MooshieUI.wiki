@@ -83,18 +83,18 @@ If validation reports missing custom nodes, redeploy or update the server build 
 
 ## macOS (Apple Silicon)
 
-As of v2.3.1, Apple Silicon installers remain experimental candidates. Stable Mac downloads and automatic updates remain gated until physical-Mac testing passes.
+Since v2.3.9 every release includes an Apple Silicon DMG, with automatic updates. It passes the automated Mac checks but has not been tested feature by feature on real Macs, so please report anything that breaks.
 
-Use **macOS 14 or later**. Open a successful [macOS Native Validation run](https://github.com/Mooshieblob1/MooshieUI/actions/workflows/macos-native.yml) and download its `macos-candidate` artifact (GitHub sign-in required). It contains an `_aarch64.dmg`, checksums and diagnostic reports. Once qualified, the DMG will appear with the normal release assets.
+Use **macOS 14 or later**. Download `MooshieUI_<version>_aarch64.dmg` from the [latest release](https://github.com/Mooshieblob1/MooshieUI/releases/latest).
 
-1. Compare the DMG's SHA-256 with the accompanying `SHA256SUMS` using `shasum -a 256 <filename>.dmg`.
+1. Compare the DMG's SHA-256 with the release's `SHA256SUMS` using `shasum -a 256 <filename>.dmg`.
 2. Open the DMG and copy MooshieUI into Applications.
 3. Open it from Finder. The app is ad-hoc signed and **not notarized by Apple**. If macOS blocks it, try opening once, then use **System Settings > Privacy & Security > Open Anyway**. See [Apple's instructions](https://support.apple.com/en-us/102445).
 4. Complete setup with **Apple Silicon (Metal)**, or explicitly choose **CPU only**. Setup installs native ARM Python and constrained PyTorch packages and checks a real Metal tensor operation before accepting MPS.
 
 Keep default attention and precision. Apple memory is shared with macOS; model size and optional node support still need testing on the target machine. Xcode Command Line Tools may be needed for Git-based custom nodes or dependencies without prebuilt wheels. Intel Macs can use the browser connected to a remote MooshieUI server.
 
-See [Mac installation and candidate acceptance](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MACOS.md) for the exact validation scope and hardware checklist. Hosted build checks alone do not validate Finder launch, real model generation, or in-app updates.
+See [Mac installation and validation](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MACOS.md) for what the automated checks cover and the hardware checklist still to be confirmed on real Macs.
 
 ## Development setup (all platforms)
 

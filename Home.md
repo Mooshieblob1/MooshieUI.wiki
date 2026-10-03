@@ -2,12 +2,12 @@
 
 MooshieUI is a beginner-friendly interface for image, video and music generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
 
-- **Desktop app** via Tauri (Windows/Linux releases, Apple Silicon macOS candidates)
+- **Desktop app** via Tauri (Windows, Linux and Apple Silicon macOS releases)
 - **Browser/server mode** via a built-in web server (LAN/Docker friendly, mobile UI included)
 
 ## Start here
 
-- [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS candidates
+- [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS
 - [[Generation Basics]] - image modes, pause/continue, queue, dimensions and sampling controls
 - [[Prompting Guide]] - Prompt Chunks, random syntax, Style Creator, Artist Styles, scheduling and autocomplete
 - [[Prompt Assistant]] - enhance or compose prompts with a local or external LLM
@@ -31,6 +31,6 @@ MooshieUI is a beginner-friendly interface for image, video and music generation
 
 ## Notes on this wiki
 
-Style Creator favourites, Video navigation and gallery LoRA restoration are documented for **v2.3.7**. Music, prompting and runtime updates cover v2.3.6. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video, music and pause/continue use ComfyUI. Apple Silicon installers remain experimental candidates pending physical-Mac qualification.
+Prompt enhancer sessions, Anima fine-tunes and macOS releases are documented for **v2.3.9**. Style Creator favourites, Video navigation and gallery LoRA restoration cover v2.3.7. Music, prompting and runtime updates cover v2.3.6. Controls and supported workflows depend on the selected backend and model. NovelAI provides txt2img, img2img and inpainting; Image Edit, video, music and pause/continue use ComfyUI. Apple Silicon DMGs ship with every release since v2.3.9 and are user-tested rather than fully qualified on hardware.
 
 For technical references see the [documentation index](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/README.md). Contributor/build instructions live in [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) and [push-instructions.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/push-instructions.md); version history lives in [CHANGELOG.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CHANGELOG.md).

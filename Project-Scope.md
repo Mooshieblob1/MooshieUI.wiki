@@ -18,7 +18,7 @@ open an issue with the feature template and ask.
   library, playlists, playback, manual lyric timing and audio export.
 - Self-hosting with LAN accounts, roles, per-user galleries and configured GPU
   workers. Regular users and moderators manage their own NovelAI credentials.
-- Windows/Linux releases and experimental Apple Silicon macOS candidates,
+- Windows, Linux and Apple Silicon macOS releases (Mac builds are user-tested),
   with native desktop and embedded browser-server modes sharing one codebase.
   See [Mac support status](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MACOS.md).
 - Localized (i18n across all supported locales) and accessible (a11y).
