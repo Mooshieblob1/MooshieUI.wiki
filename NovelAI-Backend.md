@@ -68,8 +68,8 @@ Two reference types, and they cannot be combined. Adding to one clears the other
 
 The **NovelAI options** panel carries the settings that only exist on this backend:
 
-- **Quality tags** appends NovelAI's own quality tags to the prompt.
-- **Undesired content preset**: Heavy, Light, Human focus, or None.
+- **Quality tags**: Standard, Light, or None. Appends NovelAI's own quality tags to the prompt the same way the official client does. Light is offered on V5 models only.
+- **Undesired content preset**: Heavy, Light, Human focus, Furry focus, or None. The preset's tags are put ahead of your undesired content before sending. Both dropdowns list only what the selected model supports.
 - **Variety+** adds variation to the first steps for livelier compositions.
 - **Dynamic thresholding** reins in oversaturated color at high guidance.
 - **Guidance rescale** and **Undesired content strength**. Setting the latter to anything other than 1.00 costs 30 percent more Anlas, and the panel says so.
