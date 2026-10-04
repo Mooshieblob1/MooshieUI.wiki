@@ -4,7 +4,7 @@
 
 - **Persistent** - saved images and videos are discovered from the gallery directory; SQLite caches metadata. Saved items remain available across sessions, subject to retention settings. With **Manual save mode** enabled, finished results wait in the preview until you choose **Save to Gallery**; **Discard** drops an unsaved result.
 - **Thumbnail grid** - responsive, sortable by date.
-- **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close. The metadata panel includes how long the image or video took to generate.
+- **Lightbox** - click any image for full size: scroll-wheel zoom at the cursor, double-click to reset, Escape or click-outside to close. Deleting from the lightbox moves on to the next image (the previous one at the end of the list) instead of closing, so you can review and cull at full size. The metadata panel includes how long the image or video took to generate.
 - **Image management** - rename, delete, copy to clipboard, and upscale from the gallery.
 - **Video actions** - hover a still image for **Make video** (send it to a new video generation as the first frame) or **Add as video reference** (add it to the reference slots). See [[Video Generation]].
 - **Compare** - hold any two images against each other in a slider, fade, difference or side-by-side view. See [[Image Comparison]].
