@@ -50,6 +50,15 @@ INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwe
 - If a filename looks like an INT8 or ConvRot build while the toggle is off, MooshieUI points this out under the model picker. A generation that fails with `unknown quantization format for layer` is the same problem.
 - The toggle is disabled (greyed out) when the selected diffusion model is a `.gguf` file. The tooltip reads "Not available for .gguf models (already optimized)" to explain why. Use the GGUF loaders for those files instead.
 
+## Krea 2 uncensored text encoder
+
+Krea 2 reads your prompt through Qwen3-VL-4B, a chat model trained to refuse some requests. That refusal behaviour can weaken or drop concepts in the image, and not only NSFW ones. When a Krea 2 model is selected, an **Uncensored text encoder** panel appears under the **Text Encoder** picker.
+
+- **Download and use (4.8 GB)** fetches an abliterated (Heretic) copy of the same encoder at the same fp8 precision (DreamFast/Qwen3-VL-4b-Heretic-ComfyUI) and switches to it when the download finishes.
+- Once it is installed, **Use uncensored encoder** and **Use standard encoder** switch between the two. The panel shows **Active** while the uncensored encoder is in use.
+- The choice is remembered across models and restarts. Picking an encoder by hand in the **Text Encoder** picker updates it too.
+- It cannot add concepts the image model itself never learned. If something still does not appear with the uncensored encoder, the limit is in Krea 2's own training.
+
 ## Recommended models (auto-download)
 
 In managed local mode, a few curated checkpoints can auto-download on selection with a live progress bar and file size, including a NoobAI/Illustrious checkpoint Anima Base v1.0 (~5.6 GB), and Anima Turbo and Aesthetic v1.1. The exact recommended list evolves between releases, so treat the in-app list as the source of truth.
