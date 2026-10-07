@@ -37,7 +37,7 @@ Selecting a model shows what the file itself declares: the preview thumbnail sto
 - Turn on **Use Split Model Components**, then pick the `.gguf` file under **Diffusion Model**. Quantized encoders work the same way under **Text Encoder**, which lists files from both the `text_encoders/` and `clip/` folders.
 - Routing is automatic. ComfyUI's core loaders cannot read `.gguf`, so MooshieUI sends those files to the ComfyUI-GGUF loaders instead. There is nothing to configure.
 - The ComfyUI-GGUF nodes install during ComfyUI setup and are re-checked on every start. If the install fails, ComfyUI still starts normally and only GGUF models are unavailable until it succeeds.
-- Detection works on GGUF files too. The family now resolves from the GGUF header itself (its architecture field and tensor names) as well as the filename, sidecar metadata, and hash, so a renamed GGUF still lands on the right family; the accelerated variant and recommended encoder round out the preset. A file like `Krea-2-Turbo-Q5_K_S.gguf` gets the correct settings instead of falling back to unknown.
+- Detection works on GGUF files too. The family now resolves from the GGUF header itself (its architecture field and tensor names) as well as the filename, sidecar metadata, and hash, so a renamed GGUF still lands on the right family; the accelerated variant and recommended encoder round out the preset. A file like `Krea-2-Turbo-Q5_K_S.gguf` gets the correct settings instead of falling back to unknown. Wulver (a Krea 2 fine-tune whose filenames carry no Krea marker) is also detected: files without `non_turbo` in the name are classified as Krea 2 Turbo, and `non_turbo` files get the standard Krea 2 defaults.
 
 Put `.gguf` diffusion models in your diffusion models folder and quantized encoders in `text_encoders/`. The model manager (below) handles both categories.
 
@@ -62,7 +62,7 @@ Browse and download models from inside the app:
 - Add a CivitAI API key for gated content.
 - One-click download routes the file to the correct folder with a real-time progress bar.
 
-Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, and the Qwen3-VL 4B FP8 encoder that Krea 2 uses.
+Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, the Qwen3-VL 4B FP8 encoder that Krea 2 uses, and Krea 2 - Wulver v0.5 FP8 (Turbo).
 
 ## CivitAI-enriched galleries
 

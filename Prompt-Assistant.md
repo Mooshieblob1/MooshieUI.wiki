@@ -7,6 +7,8 @@ MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cp
 - **Enhance** - rewrites and improves your existing prompt.
 - **Compose** - generates a prompt from a plain-language description. You choose a length (short, medium, or detailed) and whether to include artist tags.
 
+For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance and Compose write full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
+
 ## Sessions
 
 The assistant remembers the conversation. **Enhance**, **Enhance for H3**, **Enhance for V5** and **Compose** each keep their own session, so a follow-up such as "make it night" builds on the previous answer instead of starting over. Sessions survive closing the window and restarting the app; in LAN mode each account has its own.
