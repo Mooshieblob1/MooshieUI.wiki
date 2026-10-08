@@ -50,14 +50,15 @@ INT8 W8A8 and ConvRot builds (Flux 2, Flux 2 Klein, Z-Image, Chroma, Krea 2, Qwe
 - If a filename looks like an INT8 or ConvRot build while the toggle is off, MooshieUI points this out under the model picker. A generation that fails with `unknown quantization format for layer` is the same problem.
 - The toggle is disabled (greyed out) when the selected diffusion model is a `.gguf` file. The tooltip reads "Not available for .gguf models (already optimized)" to explain why. Use the GGUF loaders for those files instead.
 
-## Krea 2 uncensored text encoder
+## Krea 2 uncensored mode
 
-Krea 2 reads your prompt through Qwen3-VL-4B, a chat model trained to refuse some requests. That refusal behaviour can weaken or drop concepts in the image, and not only NSFW ones. When a Krea 2 model is selected, an **Uncensored text encoder** panel appears under the **Text Encoder** picker.
+Krea 2 reads your prompt through Qwen3-VL-4B, a chat model trained to refuse some requests, and its TextFusion layers (which turn that encoder output into conditioning for the image model) learned to tone those concepts down. Things can come out weakened or missing, and not only NSFW ones. When a Krea 2 model is selected, an **Uncensored mode** panel appears under the **Text Encoder** picker.
 
-- **Download and use (4.8 GB)** fetches an abliterated (Heretic) copy of the same encoder at the same fp8 precision (DreamFast/Qwen3-VL-4b-Heretic-ComfyUI) and switches to it when the download finishes.
-- Once it is installed, **Use uncensored encoder** and **Use standard encoder** switch between the two. The panel shows **Active** while the uncensored encoder is in use.
-- The choice is remembered across models and restarts. Picking an encoder by hand in the **Text Encoder** picker updates it too.
-- It cannot add concepts the image model itself never learned. If something still does not appear with the uncensored encoder, the limit is in Krea 2's own training.
+- Uncensored mode combines two fixes for the two stages: an abliterated (Heretic) copy of the same encoder at the same fp8 precision (DreamFast/Qwen3-VL-4b-Heretic-ComfyUI), and Capitan01R's TextFusion refusal-reduction LoRA (v2.0 full rank) at strength 1.0.
+- **Download and turn on** fetches whatever is missing (about 7.4 GB for both) and switches the mode on when the downloads finish. If you set up the uncensored encoder in v2.3.16, the panel shows **Finish setup** to add the LoRA (2.6 GB).
+- **Turn on** and **Turn off** switch between uncensored mode and the standard encoder. The panel shows **Active** while it is on. The choice is remembered across models and restarts, and picking an encoder by hand in the **Text Encoder** picker updates it too.
+- The LoRA is applied automatically to Krea 2 generations only and does not appear in your LoRA list, so it never carries over to another model family. It is skipped if you already have a version of it enabled yourself, and it is recorded in the image metadata.
+- It cannot add concepts the image model itself never learned. If something still does not appear in uncensored mode, the limit is in Krea 2's own training.
 
 ## Recommended models (auto-download)
 
