@@ -26,6 +26,8 @@ ComfyUI's own loaders only accept files from their own folder, so a diffusion mo
 
 Quantized GGUF files are the exception, since their loader comes from a third-party node that takes no path. Keep those in the folder their category expects.
 
+A component in the wrong picker is different, because it cannot be loaded as something else. Text encoders and VAEs on their own cannot generate images, so when one is picked as the model, MooshieUI shows a red error under the picker that names the file, says what it is, and says where it goes (for example under **Text Encoder** or **VAE**). The same check covers a text encoder or model picked under **VAE**, and a VAE or model picked under **Text Encoder**, and **Generate** stops with the same message instead of failing inside ComfyUI. Detection reads the file's tensor layout, GGUF text encoders included, so renaming a file does not change the result.
+
 ## Model information
 
 Selecting a model shows what the file itself declares: the preview thumbnail stored inside it, plus **Date**, **Implementation**, **SHA256**, **Merged from**, **Preprocessor**, **Encoder layer** and **ModelSpec version** where the author filled them in. An architecture worked out from the weights rather than declared in the file is marked **inferred**. Anything else the file declares is listed under **Other ModelSpec fields**, so nothing a model author wrote is hidden.
