@@ -140,7 +140,7 @@ Results arrive in the session grid and the gallery like any other generation. Ct
 
 ## Enhance, Upscale and Variations
 
-Three NovelAI passes over an image you already have, sharing one modal with a tab each: **Enhance**, **Upscale 4x** and **Variations**. None of them is the local upscaler, and none is the prompt **Enhance for V5** below.
+Three NovelAI passes over an image you already have, sharing one modal with a tab each: **Enhance**, **Upscale 2x** and **Variations**. None of them is the local upscaler, and none is the prompt **Enhance for V5** below.
 
 Open the modal from the lightbox toolbar, from the hover buttons on a gallery tile, or by right-clicking a gallery image. All three get their own button, in the same order everywhere, because they cost very different amounts and the cheap one should not sit behind the expensive one. They only appear while a NovelAI model is selected and a key is saved, and never on a video.
 
@@ -156,9 +156,9 @@ Redraws the image at a larger size. This is NovelAI's own upscale-and-redraw pas
 
 There is no prompt box. Enhance uses the prompt, undesired content and characters that are in the generation panel right now, so change them there to change what the enhance draws. Leaving them as they are keeps the image close to what it was.
 
-### Upscale 4x
+### Upscale 2x
 
-Enlarges the image 4x with NovelAI's own upscaler. Nothing is redrawn and no prompt is sent, so the prompt and characters in the generation panel are ignored. It is a fixed 4x model, so there is no amount to choose, only a **Result** size to read.
+Enlarges the image 2x with NovelAI's own upscaler, a V5 model. No prompt is sent, so the prompt and characters in the generation panel are ignored. The factor is fixed, so there is no amount to choose, only a **Result** size to read.
 
 The price follows the size of the image going in, not the size coming out, which makes it far cheaper than a redraw. The upscaler takes images up to 3MP; past that the tab says so and points you at Enhance instead.
 
