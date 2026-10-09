@@ -1,20 +1,28 @@
 # Prompt Assistant
 
-MooshieUI's Prompt Assistant enhances or composes prompts using a local llama.cpp GGUF server, a configured external LLM endpoint, or an official account sign-in companion. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
+MooshieUI's Prompt Assistant writes, edits and polishes prompts using a local llama.cpp GGUF server, a configured external LLM endpoint, or an official account sign-in companion. With the local backend, inference runs on the machine hosting MooshieUI. With an external endpoint, prompts and any attached reference images are sent to that endpoint.
 
 ## What it does
 
-- **Enhance** - rewrites and improves your existing prompt.
-- **Compose** - generates a prompt from a plain-language description. You choose a length (short, medium, or detailed) and whether to include artist tags.
+The **Enhance** button above the prompt box opens the **Enhance prompt** window. With a NovelAI V5 model it reads **Enhance for V5** (see [[NovelAI Backend]]), and in Video it reads **Enhance for H3** (see [[Video Generation]]). All three work the same way:
 
-For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance and Compose write full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
+- **Edit current prompt** ticked, box empty: rewrites and improves your current prompt.
+- **Edit current prompt** ticked, with text: applies your text as a change, for example "make it a rainy night". Anything the change does not mention stays as it was, and a tag you ask to remove stays removed.
+- **Edit current prompt** unticked: writes a new prompt from your description. This replaces the old **Compose** button.
+
+**Copy existing prompt** pastes your current prompt into the box. For image models you also choose a **Length** (Short, Medium or Detailed) and whether to **Include artists**.
+
+**Reference images** attaches up to four pictures to point at, for example "use the outfit from image 1". Add them with **Upload**, **Paste** or **Gallery**, with an optional **Label** each. They need a model that can see images on an external provider; the bundled local model cannot see them and writes from your text alone.
+
+Nothing changes until you choose. **Review rewrite** shows your prompt and the proposed one side by side. **Replace** swaps it in, **Append** adds it after your prompt (not offered for H3), and **Undo** next to the button reverses it afterwards.
+
+For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance writes full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
 
 ## Sessions
 
-The assistant remembers the conversation. **Enhance**, **Enhance for H3**, **Enhance for V5** and **Compose** each keep their own session, so a follow-up such as "make it night" builds on the previous answer instead of starting over. Sessions survive closing the window and restarting the app; in LAN mode each account has its own.
+The assistant remembers the conversation. **Enhance**, **Enhance for H3** and **Enhance for V5** each keep their own session, so a follow-up such as "make it night" builds on the previous answer instead of starting over. Sessions survive closing the window and restarting the app; in LAN mode each account has its own.
 
-- **Enhance for V5** and **Compose** show **Remembered exchanges** in their window, with a **New session** button to start over.
-- **Enhance** and **Enhance for H3** show a small chip with the count next to the Enhance button once a session has history. Click it to start a new session.
+Once a session has history, the window shows **Remembered exchanges** with a **New session** button to start over.
 
 When a session grows too long for the model, the oldest exchanges are left out of the request (the window says **older ones not sent**) but stay saved. An answer that failed its format check or was cancelled is not remembered. A tag-only local model such as DanTagGen never receives the session.
 
@@ -79,7 +87,7 @@ See the [account sign-in guide](https://github.com/Mooshieblob1/MooshieUI/blob/m
 
 Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another. Signing out clears the stored token along with it.
 
-Reference images in NovelAI's **Enhance for V5** need a model that can see images. The bundled local model cannot, so pick a vision-capable model on an external provider before attaching any; see [[NovelAI Backend]].
+Reference images in the Enhance window need a model that can see images. The bundled local model cannot, so pick a vision-capable model on an external provider before attaching any.
 
 ## Hosted / Docker notes
 

@@ -172,7 +172,7 @@ A finished set opens in the lightbox as a grid rather than as one image. The too
 
 ## Enhance for V5
 
-With a V5 model selected, the prompt box offers **Enhance for V5** alongside the normal enhance. V5 wants a natural language scene body and structured character boxes, which is the opposite of what the danbooru-style enhance produces, so this is a separate path. V4.5 and V4 keep the existing one.
+With a V5 model selected, the prompt box offers **Enhance for V5** in place of the normal **Enhance**. V5 wants a natural language scene body and structured character boxes, which is the opposite of what the danbooru-style enhance produces, so this is a separate path. V4.5 and V4 keep the existing one.
 
 It uses the configured [[Prompt Assistant]] (local or external LLM). It spends no NovelAI Anlas, though an external LLM may have its own charges. Describe a scene in its instruction box, paste a prompt to rewrite, or give an instruction like "make my prompt more cinematic". **Copy existing prompt** fills it from what you already have. **Rewrite language** picks the language the scene description is written in, and Auto detects it from your prompt.
 

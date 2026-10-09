@@ -10,7 +10,7 @@ MooshieUI is a beginner-friendly interface for image, video and music generation
 - [[Installation]] - one-click setup, Docker, remote ComfyUI, macOS
 - [[Generation Basics]] - image modes, pause/continue, queue, dimensions and sampling controls
 - [[Prompting Guide]] - Prompt Chunks, random syntax, Style Creator, Artist Styles, scheduling and autocomplete
-- [[Prompt Assistant]] - enhance or compose prompts with a local or external LLM
+- [[Prompt Assistant]] - write, edit or polish prompts with a local or external LLM
 
 ## Features by area
 
