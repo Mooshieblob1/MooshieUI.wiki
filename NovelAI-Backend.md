@@ -62,7 +62,7 @@ Positioning is only honoured with two or more characters. With a single characte
 Two reference types, and they cannot be combined. Adding to one clears the other.
 
 - **Vibe Transfer** carries the mood, palette and style of a reference image into the result. Each new image costs Anlas to encode, and the panel shows the amount before you commit. **Normalize strengths** scales multiple vibes so they add up to 1, matching the option in NovelAI's own client.
-- **Precise Reference** copies a character or a style with more control than Vibe Transfer. Each image picks what to take from it (Character, Style, or Character and style) and carries a **Strength** slider and a **Fidelity** slider, where Fidelity is how closely the result follows the reference image. Reference images are reshaped to one of the three canvas sizes NovelAI's encoder accepts before they are sent, so you can use any aspect ratio and the image you are generating is unaffected.
+- **Precise Reference** copies a character or a style with more control than Vibe Transfer. Each image picks what to take from it (Character, Style, or Character and style) and carries a **Strength** slider and a **Fidelity** slider, where Fidelity is how closely the result follows the reference image. Reference images are reshaped to one of the three canvas sizes NovelAI's encoder accepts before they are sent, so you can use any aspect ratio and the image you are generating is unaffected. Each Precise Reference costs 5 Anlas per image, even on Opus, and the cost estimate includes it.
 
 ## NovelAI options
 
@@ -182,6 +182,8 @@ It uses the configured [[Prompt Assistant]] (local or external LLM). It spends n
 **Edit current prompt** sends your current prompt, undesired content and character boxes along with your instruction, so the rewrite edits what you already have instead of starting over.
 
 The rewrite also remembers the session: earlier instructions and answers go along with each new one, so "now make it night" applies to the last rewrite even without **Edit current prompt**. With it ticked, your current boxes win over the remembered answer. **New session** in the window starts over; see [[Prompt Assistant]].
+
+**Saved characters**: the rewrite knows the NovelAI characters saved in the [[Generation Basics#characters-tab|Characters tab]], and the window lists their names. A full name, a first name or surname alone, or a close approximation resolves to the saved character, who gets a character box from the saved appearance with their avoid list in UC. Text that plainly means someone else is left alone, and characters you do not mention are never added. A variant is picked when the text asks for what it describes. For a saved canon character (for example Brock from Pokemon), the rewrite uses the canon tags and look plus your saved details; where they disagree, the review lists the differences and asks **Keep saved details** (the default) or **Use canon**, which redoes the rewrite.
 
 **Reference images** attaches up to four pictures you can point at in the instruction, for example "put the outfit from image 1 on her". Add them with **Upload**, **Paste** or **Gallery**, and give each an optional **Label** if you would rather name one than number it. The assistant describes what it sees in words before it rewrites, so this needs a model that can see images. The bundled local model cannot, so attach references only with a vision-capable model on an external provider; see [[Prompt Assistant]].
 

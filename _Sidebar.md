@@ -13,6 +13,7 @@
 
 - [[NovelAI Backend]]
 - [[Video Generation]]
+- [[Anime Scenes]]
 - [[Music Generation]]
 - [[Upscaling and Face Fix]]
 - [[ControlNet and Style Transfer]]

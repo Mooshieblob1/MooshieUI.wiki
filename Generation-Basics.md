@@ -113,6 +113,21 @@ The **Characters** tab in the bottom panel saves character descriptions for reus
 
 **Extract from prompt** sends your positive and negative prompts, plus any NovelAI character boxes, to the prompt assistant. It returns each character's name, appearance and character tags, and the undesired content (UC) that applies to them. Characters are saved per model architecture; the tab only shows characters saved for the architecture of the model currently selected.
 
-**Use** inserts a character's prompt text into the positive prompt and its UC into the negative prompt. With a NovelAI V4 or V5 model, it fills an empty character box instead, or adds a new one while room remains, placing the UC in that box's own undesired content field. Text already in the prompt is not added twice.
+Extract also checks what is already saved. A character that matches a saved card (same name, part of it, a nickname, or the same character by appearance) is not added twice. If it matches word for word it is skipped; if it differs, a review shows the saved card beside what was found and asks **Update saved**, **Save as variant** or **Disregard**.
+
+**Use** has the prompt assistant work the character into your current prompt: it takes over an unnamed character or joins the cast, updates count tags, and folds in the character's UC. With a NovelAI V4 or V5 model the character goes into a new character box. The result opens in a review showing **Now** and **After**, and nothing changes until **Apply**. **Insert as is** keeps the plain insert: the prompt text goes into the positive prompt (or an empty character box on NovelAI) and the UC into the negative prompt, without the prompt assistant.
+
+**Update** refreshes a card from the current prompt. The prompt assistant picks out what the prompt says about that character and ignores the others. **Undo** restores the card.
+
+Each card has a picture slot: use the current image, **Upload**, pick one **From gallery**, or **Remove** it. On NovelAI models that take a Precise Reference (V4.5 today), **Use** also attaches the picture as a character reference, unless Vibe Transfer is in use or every reference slot is taken, and a notification says which.
+
+The card's menu also has:
+
+- **Add variant** and **Variant of** - variants (an outfit, an older version) sit folded under their character's card. A variant whose parent is deleted stands on its own.
+- **Copy to** - copies the card to another model architecture. Between a tag model and a natural language model the prompt assistant rewrites it for the target; between two tag models it is copied as is.
+
+**Export** in the tab header saves every character, for every model, to a JSON file. **Import** adds characters from such a file, skipping any already saved and keeping variants under their parent.
+
+Saved NovelAI characters are also known to [[NovelAI Backend#enhance-for-v5|Enhance for V5]].
 
 Characters can be renamed, edited and deleted from the tab. The tab is hidden in video mode and disabled until a model with a known architecture is selected.

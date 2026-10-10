@@ -62,6 +62,7 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 - **Never auto-delete gallery images** disables the default seven-day cleanup of user/moderator galleries, including videos. Admin/root-gallery files are exempt from that cleanup already.
 - **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`.
 - **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
+- **Cloud voice and video** stores ElevenLabs, fal.ai and Segmind API keys for the [[Anime Scenes]] page, one write-only field per provider. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
 
 ## Notifications
 
