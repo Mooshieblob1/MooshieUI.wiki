@@ -15,6 +15,14 @@ These four are the image modes under **Generate**. In v2.3.7 and later, **Video*
 
 With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** apply. The model picker switches the backend, and the panels adapt: VAE/LoRA and ComfyUI-only controls are hidden, while NovelAI's characters, references and sampling options appear. See [[NovelAI Backend]] for its model limits and costs.
 
+## Settings tabs
+
+The generate page supports multiple independent settings tabs. The tab strip sits at the top of the page and stays hidden while only one tab is open, showing as a thin line with the active tab lit. Hover the top edge to slide the strip down, where you can switch tabs, open a new one or close one.
+
+**New tab** opens a copy of the current settings. Each tab keeps its own prompt, model, sampler, steps, resolution and generation mode. What stays shared across all tabs: the queue, gallery, canvas input image and app-wide preferences (output format, notifications, autosave directories). Tabs are remembered across restarts.
+
+On desktop: **Ctrl+T** opens a new tab, **Ctrl+W** closes the active one, and **Ctrl+Tab** / **Ctrl+Shift+Tab** cycles between them.
+
 ## Core controls
 
 - **Positive and negative prompts** - multi-line, manually resizable, with a live CLIP token count (`count/limit`) in the top-right corner of each box that turns amber once a prompt spills past the 75-token chunk boundary. An **Add Prompt Block** button below each box adds extra named prompt blocks that join in order at send time. A toggle beside the **Regional prompt** button can fold the two boxes into a single **combined view** with a Positive/Negative tab switcher. See [[Prompting Guide]] for the combined view, weighting, additive blocks, wildcards, presets, scheduling, and more.
@@ -98,3 +106,13 @@ Two panel-level actions sit at the bottom: **Interrupt running** stops the activ
 - **Cancel button** to interrupt any generation.
 
 A persistent **download banner** shows active downloads (models, ControlNet, LLM, etc.) with per-file speed and progress. A **notification bell** keeps a history of success/warning/error/info messages. On desktop, a collapsible **terminal log** panel streams live ComfyUI and app output.
+
+## Characters tab
+
+The **Characters** tab in the bottom panel saves character descriptions for reuse across sessions.
+
+**Extract from prompt** sends your positive and negative prompts, plus any NovelAI character boxes, to the prompt assistant. It returns each character's name, appearance and character tags, and the undesired content (UC) that applies to them. Characters are saved per model architecture; the tab only shows characters saved for the architecture of the model currently selected.
+
+**Use** inserts a character's prompt text into the positive prompt and its UC into the negative prompt. With a NovelAI V4 or V5 model, it fills an empty character box instead, or adds a new one while room remains, placing the UC in that box's own undesired content field. Text already in the prompt is not added twice.
+
+Characters can be renamed, edited and deleted from the tab. The tab is hidden in video mode and disabled until a model with a known architecture is selected.
