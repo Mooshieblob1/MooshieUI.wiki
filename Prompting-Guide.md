@@ -220,6 +220,10 @@ The **Interrogator** section in Settings picks which tagger runs. The dropdown l
 
 Results are grouped into character/artist/general/copyright categories with confidence percentages and a content rating badge. Select the tags you want and apply them to your prompt as **replace** or **append**. Anima `@artist` tags are converted automatically. To interrogate an image already in your gallery, right-click it and choose **Get Image Tags** (see [[Gallery and Metadata]]).
 
+The WD v3 taggers have no artist category, so the artist group stays empty unless you turn on **Detect artists (Kaloscope 3.0)** in Settings > Interrogator. Each interrogation then also runs the Kaloscope 3.0 artist classifier (about 44,000 Danbooru artists) and adds up to 3 artists scoring at or above the **Artist Threshold** (default 0.10). The model is about 169 MB and downloads the first time. Guesses can be wrong, so check them before using them.
+
+**Detect saved characters** in the same section asks the [[Prompt Assistant]] which of your saved characters for the current model are in the image (see [[Generation Basics#characters-tab|Characters tab]]). Matches show as chips above the tags. Picking one switches off the tags its saved prompt already covers, and applying to the prompt inserts the saved character, into a NovelAI character box when there is room. Nothing is added until you pick one. It needs the prompt assistant to be set up.
+
 ## Autocomplete
 
 As you type, MooshieUI suggests tags from the Danbooru and Anima tag databases (and any custom source you add). You can:

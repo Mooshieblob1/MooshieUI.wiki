@@ -57,7 +57,7 @@ The API-key providers come with their base URL and a default model already set, 
 
 ### Keys and sign-in
 
-Paste a key into **API key** and it is saved on the machine running MooshieUI, never in the browser. Once saved the field shows **Key saved** and stays empty; pasting a new key replaces it, and **Clear** removes it. Keyless local servers need no key at all.
+Paste a key into **API key** and it is saved on the machine running MooshieUI, never in the browser. Once saved the field shows **Key saved** and stays empty; pasting a new key replaces it, and **Clear** removes it. Keyless local servers need no key at all. The instance owner can instead choose **Use an environment variable instead** and name a variable that holds the key, so it is never written to disk; see [[Settings and Accessibility]].
 
 Sign-in starts from the desktop app, where the provider can open its browser login flow. Browser clients cannot start that flow.
 
