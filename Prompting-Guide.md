@@ -242,7 +242,7 @@ The **Prompts** tab in the bottom panel keeps your past generation prompts with 
 
 ## Notes
 
-The **Notes** tab in the bottom panel is a freeform scratchpad for prompt ideas, parameter tweaks, and things to try. Notes save automatically as you type and persist between sessions; in browser/LAN mode they sync to your user profile so they follow you across devices.
+The **Notes** tab in the bottom panel is a freeform scratchpad for prompt ideas, parameter tweaks, and things to try. Notes save automatically as you type and persist between sessions; in browser/LAN mode they sync to your user profile so they follow you across devices, and the desktop app and browser mode on the same machine share them.
 
 ## See also
 

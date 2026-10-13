@@ -8,6 +8,27 @@ See [[Installation]] for Docker and remote-ComfyUI setup. The desktop app's brow
 
 The desktop browser-mode heartbeat watchdog can shut down the app after its browser closes; LAN mode disables that idle shutdown. The headless server runs independently of any browser tab.
 
+## Sharing on your network (LAN mode)
+
+Turn on LAN access in Settings > LAN. In v2.3.22 and later the LAN section lists the addresses other devices can use, each with a **Copy** button:
+
+- `http://mooshieui.local:PORT` comes first (desktop builds). The desktop app announces this name on the local network, so devices on the same Wi-Fi can open it without knowing the PC's IP. If another machine already uses the name, MooshieUI takes `mooshieui-2.local` and shows that instead. If a device can't open the `.local` address (some Android phones and Windows PCs), use the IP address instead.
+- Then this PC's network IP addresses. VPN, VM and container adapters are skipped, and each address uses the port and scheme the server actually listens on.
+
+The server only becomes reachable from other devices after a restart, and the section says so right after LAN access is turned on.
+
+### Windows Firewall
+
+On Windows, turning on LAN access checks the firewall. If other devices would be blocked, MooshieUI adds an allow rule named "MooshieUI LAN access" after one admin (UAC) prompt, and removes any block rules Windows added for it earlier. The LAN section shows the firewall state and an **Allow in firewall** button while it is still closed. The rule covers Private and Domain networks only. If Windows treats your network as Public, the section warns that other devices can't connect; set it to Private in Windows Settings > Network & internet if it is your home network. The firewall can only be changed from the PC running MooshieUI.
+
+### Access from outside your home network
+
+**Allow access from outside your home network** (off by default, admin only) asks your router (UPnP) to forward the server's port to this PC and shows the public address with a **Copy** button. The port closes again when you turn the option off or close MooshieUI, and the router lease expires within an hour if the app crashes. Anyone on the internet can then reach the sign-in page, so give every account a strong password; without HTTPS, passwords are sent unencrypted.
+
+If it does not work, the section says why: no router answered (turn on UPnP in the router's settings, then switch the option off and on again), the router refused, another device already uses the port, or the router has no public address of its own because your provider shares one or there is a second router.
+
+Admin commands that read or write files at a path sent by the client (saving files, uploading or importing from a folder, changing the gallery folder) only run from the PC running MooshieUI, so a stolen admin password cannot be used to read or write arbitrary files on it.
+
 ## Roles and permissions
 
 Four roles control what each user can do:
