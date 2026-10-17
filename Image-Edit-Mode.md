@@ -6,18 +6,21 @@ This is different from [[Inpainting and the Canvas Editor]], where you paint a m
 
 ## Supported models
 
-Image Edit needs a model trained for instruction editing. Four families are supported:
+Image Edit needs a model trained for instruction editing. Five families are supported:
 
 | Family | Reference images | Notes |
 |--------|------------------|-------|
 | **Qwen Image Edit** | 1 | Stock ComfyUI nodes |
 | **Qwen Image Edit Plus** | up to 3 | Stock ComfyUI nodes |
+| **FLUX 3 Klein** | up to 10 | Stock ComfyUI nodes (ComfyUI v0.41.0 or newer) |
 | **Flux.1 Kontext** | 1 | Stock ComfyUI nodes |
 | **Anima ReStyler** | 1 | Needs the Anima Edit LoRA |
 
 The family is detected from the loaded model, and the matching workflow is selected automatically. A badge in the Image Edit panel shows which one is active.
 
 Qwen Image Edit Plus taking three references is what makes it useful for combining pictures, for example putting a subject from one image into the setting of another.
+
+**FLUX 3 Klein** (distilled or Base) takes up to 10 references. The panel starts with three slots and adds one each time you fill the last. Refer to the images by order in the prompt (the first image, the second image) and describe the whole result, not only the change. The output size follows your width and height.
 
 **Anima ReStyler** works differently from the instruction families: instead of applying a described change, it redraws the character from your reference image in the Anima style, and the output matches the reference image's own size. It runs on an Anima checkpoint plus the Anima Edit LoRA, which downloads from within the app with the **Download Anima Edit LoRA (350 MB)** button. The LoRA comes from Civitai, so an API key or a VPN may be needed.
 

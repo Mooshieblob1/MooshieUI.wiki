@@ -17,9 +17,13 @@ With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** 
 
 ## Settings tabs
 
-The generate page supports multiple independent settings tabs. The tab strip sits at the top of the page and stays hidden while only one tab is open, showing as a thin line with the active tab lit. Hover the top edge to slide the strip down, where you can switch tabs, open a new one or close one.
+The generate page supports multiple independent settings tabs. The tab strip sits above the panels and is always visible, even with only one tab open. Use it to switch tabs, open a new one or close one.
 
 **New tab** opens a copy of the current settings. Each tab keeps its own prompt, model, sampler, steps, resolution and generation mode. What stays shared across all tabs: the queue, gallery, canvas input image and app-wide preferences (output format, notifications, autosave directories). Tabs are remembered across restarts.
+
+Each tab keeps its own last image in the preview, so switching tabs switches the preview too. An image that finishes in a background tab waits there instead of replacing what you are looking at.
+
+**Profiles** saves the current tab's settings under a name. Pick a profile to open it in a new tab, or use **Load into this tab** to apply it over the current one. Saving under an existing name updates that profile. Profiles only hold tab settings, so app-wide preferences stay as they are, and in browser mode they sync per user.
 
 On desktop: **Ctrl+T** opens a new tab, **Ctrl+W** closes the active one, and **Ctrl+Tab** / **Ctrl+Shift+Tab** cycles between them.
 
@@ -113,7 +117,9 @@ The **Characters** tab in the bottom panel saves character descriptions for reus
 
 **Extract from prompt** sends your positive and negative prompts, plus any NovelAI character boxes, to the prompt assistant. It returns each character's name, appearance and character tags, and the undesired content (UC) that applies to them. Characters are saved per model architecture; the tab only shows characters saved for the architecture of the model currently selected.
 
-Extract also checks what is already saved. A character that matches a saved card (same name, part of it, a nickname, or the same character by appearance) is not added twice. If it matches word for word it is skipped; if it differs, a review shows the saved card beside what was found and asks **Update saved**, **Save as variant** or **Disregard**.
+Nothing is saved straight away. Extract opens **Name your characters**, where each new character has a **Character name** field filled with the prompt assistant's suggestion. Change any name you like, or untick one to leave it out.
+
+Extract also checks what is already saved. A character that matches a saved card (same name, part of it, a nickname, or the same character by appearance) is not added twice. If it matches word for word it is skipped; if it differs, the same dialog lists it under **Already saved**, shows the saved card beside what was found and asks **Update saved**, **Save as variant** or **Disregard**.
 
 **Use** has the prompt assistant work the character into your current prompt: it takes over an unnamed character or joins the cast, updates count tags, and folds in the character's UC. With a NovelAI V4 or V5 model the character goes into a new character box. The result opens in a review showing **Now** and **After**, and nothing changes until **Apply**. **Insert as is** keeps the plain insert: the prompt text goes into the positive prompt (or an empty character box on NovelAI) and the UC into the negative prompt, without the prompt assistant.
 
