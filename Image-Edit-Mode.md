@@ -49,4 +49,14 @@ Anima ReStyler adds two of its own:
 - **Reference strength** - how closely the output follows the reference image. 1.0 keeps the composition and details intact; lower it (try 0.5 to 0.8) to let the prompt and style change the image more.
 - **Drastic restyle** - runs the original ReStyler split-screen recipe, generating the reference and a blank canvas side by side and cropping the new half as the output. Much stronger style changes, at roughly twice the generation time.
 
+## Camera Angle (Qwen Image Edit Plus)
+
+With a Qwen Image Edit Plus model loaded, the panel shows a **Camera Angle** switch. Turn it on to re-shoot the reference from another angle:
+
+- **Direction** - eight steps of 45 degrees around the subject, from **Front** to **Back**.
+- **Height** - **Low**, **Eye level**, **Elevated** or **High**.
+- **Distance** - **Close-up**, **Medium** or **Wide**.
+
+The matching shot phrase is added to the start of your prompt, and **Added to the prompt** shows exactly what goes out. The words follow the Multiple-Angles LoRA's vocabulary, the same ones ComfyUI's CameraAngle node uses. When that LoRA is installed it is applied at strength 0.9 with its trigger word, which makes the angle much more precise. Without it only the shot words are sent. Use **Download Multiple-Angles LoRA (295 MB)** in the panel to install it.
+
 Results land in the gallery tagged with the Image Edit mode, so you can filter for them later. See [[Gallery and Metadata]].

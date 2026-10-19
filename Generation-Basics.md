@@ -17,7 +17,7 @@ With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** 
 
 ## Settings tabs
 
-The generate page supports multiple independent settings tabs. The tab strip sits above the panels and is always visible, even with only one tab open. Use it to switch tabs, open a new one or close one.
+The generate page supports multiple independent settings tabs. The tab strip sits at the top of the main column, beside the sidebar, and is always visible, even with only one tab open. Use it to switch tabs, open a new one or close one.
 
 **New tab** opens a copy of the current settings. Each tab keeps its own prompt, model, sampler, steps, resolution and generation mode. What stays shared across all tabs: the queue, gallery, canvas input image and app-wide preferences (output format, notifications, autosave directories). Tabs are remembered across restarts.
 

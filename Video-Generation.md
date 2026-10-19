@@ -16,7 +16,7 @@ Video mode does not use your image checkpoints. Each quality tier is a stack of 
 | **bf16** | 40 GB | Unquantized bfloat16 weights. |
 | **Custom** | varies | Bring your own files. |
 
-The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about.
+The **Custom** tier skips the presets and lets you pick every file yourself: the **Diffusion Model**, **Text Encoder**, **Video VAE** and **Audio VAE** from your local model folders, plus the **Turbo LoRA**, **Sampler** and **Scheduler**. `.gguf` diffusion models and text encoders are routed through the GGUF loaders automatically. Use it for community quantizations (W4A8 and similar) or a fine-tuned H3 that the preset tiers do not know about. While Turbo is on, a LightX2V or PDD turbo preset sets the **Turbo LoRA** file itself, so the picker is locked and names the preset; pick **Larryvrh v4** under **Turbo preset** to choose your own. With Turbo off the picker is never locked.
 
 The native Reference Images workflow uses the audio VAE for final audio decoding; it does not pass it into the reference-conditioning node.
 
