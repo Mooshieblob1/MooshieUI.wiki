@@ -33,7 +33,7 @@ On Windows, setup detects a specific allowlist of AMD GPUs (RX 9070 / 9070 XT, R
 
 New managed installations prefer port **18288**. Existing saved port settings are retained; when the preferred port is occupied, MooshieUI selects a free port and updates its connection. You can leave another ComfyUI application running.
 
-Restart, setup and shutdown stop only processes identified as MooshieUI's own. Verified kept-alive processes can be reclaimed after reopening the app. To use an existing ComfyUI installation intentionally, choose **Remote** in connection settings.
+Restart, setup and shutdown stop only processes identified as MooshieUI's own. Verified kept-alive processes can be reclaimed after reopening the app. To use an existing ComfyUI installation intentionally, choose **Remote** in connection settings (see [Use your own ComfyUI](#use-your-own-comfyui-no-docker-no-managed-venv)).
 
 Windows setup checks installed Git locations even when Explorer has an older PATH. If necessary, it downloads a portable Git copy and verifies the archive checksum. Setup and update operations run one at a time, and an update prepares the pinned source before applying it.
 
@@ -67,11 +67,32 @@ Compose prefixes the volume with the project name, so check `docker volume ls` f
 
 See [[Server, LAN and Multi-User]] for roles, auth, and LAN exposure.
 
+## Use your own ComfyUI (no Docker, no managed venv)
+
+MooshieUI's managed install always puts ComfyUI in its own Python environment. If you would rather run ComfyUI yourself, with your system Python, conda, a portable build or anything else, MooshieUI can connect to it instead and skips its own install completely.
+
+1. **Install and start ComfyUI your way.** Use ComfyUI v0.43.0 or newer, which is the version managed installs use. MOSS-Image needs at least v0.43.0.
+2. **Add MooshieUI's custom nodes.** From a clone of this repository, run the installer against your ComfyUI folder:
+   ```bash
+   git clone https://github.com/Mooshieblob1/MooshieUI
+   MooshieUI/comfyui-nodes/install.sh /path/to/ComfyUI
+   ```
+   On Windows, run it from Git Bash, which comes with Git for Windows. Then install the nodes' Python requirements with the same Python your ComfyUI runs on (the script prints the exact command):
+   ```bash
+   python -m pip install -r /path/to/ComfyUI/custom_nodes/mooshie-nodes/requirements.txt
+   ```
+   Restart ComfyUI so it loads the new nodes. Run the script again after updating MooshieUI to pick up node changes.
+3. **Connect.** On first launch choose **Remote server**, enter your ComfyUI address (usually `http://127.0.0.1:8188` for a local install) and click **Validate remote server**. You can change it later in **Settings -> Connection**.
+
+Node packs from other authors (ComfyUI-GGUF, comfyui_controlnet_aux, Frame Interpolation and so on) are only installed automatically when MooshieUI manages ComfyUI. Install the ones you need yourself, for example with ComfyUI-Manager. MooshieUI names the missing pack when a feature needs one.
+
+With your own ComfyUI, MooshieUI does not start, stop or update it, and **Update and restart ComfyUI** is not available. Keep it up to date yourself.
+
 ## Remote / cloud ComfyUI (RunPod, Vast.ai, etc.)
 
 Use this when MooshieUI runs on your desktop but ComfyUI runs on a cloud GPU.
 
-1. **Deploy the MooshieUI server build on the cloud instance.** The Docker image ships ComfyUI, PyTorch, and all MooshieUI custom nodes pre-installed. This is the supported way to get the required nodes onto a remote server. Copying node files by hand is not supported.
+1. **Deploy the MooshieUI server build on the cloud instance.** The Docker image ships ComfyUI, PyTorch, and all MooshieUI custom nodes pre-installed. This is the easiest way to get the required nodes onto a remote server. For a ComfyUI you already run, see [[Installation#use-your-own-comfyui-no-docker-no-managed-venv]].
    ```bash
    docker compose up -d --build
    # or: docker pull ghcr.io/mooshieblob1/mooshieui:latest
