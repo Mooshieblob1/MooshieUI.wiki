@@ -8,7 +8,7 @@ While the app starts, an "Initializing..." overlay covers the content area until
 
 ## Finding a setting
 
-Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer. Available categories depend on your role and deployment.
+Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, AI assistants (MCP), CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer. Available categories depend on your role and deployment.
 
 - **Search settings** - the search box above the sidebar narrows it to the categories whose name or contents match. If nothing matches, the page says "No settings match your search."
 - The category you were on is remembered, so reopening Settings returns you to it.
@@ -62,7 +62,8 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 - **Never auto-delete gallery images** disables the default seven-day cleanup of user/moderator galleries, including videos. Admin/root-gallery files are exempt from that cleanup already.
 - **Flag NSFW images by prompt keywords** sets the keywords that mark images as NSFW for the gallery's NSFW filter and blur. **Reset to defaults** restores the list. See [[Gallery and Metadata]].
 - **Linked folders** (desktop) shows images from other folders in the gallery without copying them. See [[Gallery and Metadata]].
-- **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`. **Detect artists (Kaloscope 3.0)** and **Detect saved characters** are optional extras, both off by default; see [[Prompting Guide]].
+- **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`. **Detect artists (Kaloscope 3.0)** and **Detect saved characters** are both on by default for new installs (existing settings are kept); see [[Prompting Guide]].
+- **AI assistants (MCP)** turns on the local MCP server that lets AI assistants generate and search your gallery; see [[AI Assistants and MCP]].
 - **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
 - **Cloud voice and video** stores ElevenLabs, fal.ai and Segmind API keys for the [[Anime Scenes]] page, one write-only field per provider. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
 

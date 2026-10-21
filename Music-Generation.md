@@ -140,3 +140,4 @@ After saving, **Follow** scrolls with the active lyric. Click a timed line to ju
 - [[Prompt Assistant]] for model and endpoint setup
 - [[Models and the Model Hub]] for download permissions and model management
 - [[Server, LAN and Multi-User]] for hosted accounts
+- [[AI Assistants and MCP]] for generating songs from an AI assistant

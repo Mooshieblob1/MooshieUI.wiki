@@ -31,6 +31,7 @@
 
 - [[Server, LAN and Multi-User]]
 - [[Settings and Accessibility]]
+- [[AI Assistants and MCP]]
 
 **Help**
 
