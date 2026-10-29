@@ -12,7 +12,7 @@ The **Enhance** button above the prompt box opens the **Enhance prompt** window.
 
 **Copy existing prompt** pastes your current prompt into the box. For image models you also choose a **Length** (Short, Medium or Detailed) and whether to **Include artists**.
 
-**Reference images** attaches up to four pictures to point at, for example "use the outfit from image 1". Add them with **Upload**, **Paste** or **Gallery**, with an optional **Label** each. They need a model that can see images on an external provider; the bundled local model cannot see them and writes from your text alone.
+**Reference images** attaches up to four pictures to point at, for example "use the outfit from image 1". Add them with **Upload**, **Paste** or **Gallery**, with an optional **Label** each. They need a model that can see images: a vision-capable model on an external provider, or the local Qwen3-VL 4B Instruct model. Other local models cannot see them and write from your text alone.
 
 Nothing changes until you choose. **Review rewrite** shows your prompt and the proposed one side by side. **Replace** swaps it in, **Append** adds it after your prompt (not offered for H3), and **Undo** next to the button reverses it afterwards.
 
@@ -87,7 +87,13 @@ See the [account sign-in guide](https://github.com/Mooshieblob1/MooshieUI/blob/m
 
 Switching provider clears the stored key and resets the base URL and model to that provider's defaults, so keys never travel from one provider to another. Signing out clears the stored token along with it.
 
-Reference images in the Enhance window need a model that can see images. The bundled local model cannot, so pick a vision-capable model on an external provider before attaching any.
+Reference images in the Enhance window need a model that can see images: a vision-capable model on an external provider, or the local **Qwen3-VL 4B Instruct** model.
+
+### Fallback models
+
+For API-key providers, **Fallback models** lists up to 4 more models on the same provider, separated by commas. They are tried in order when the model above times out, is rate limited or its server fails. A refusal (bad key, missing model, content policy) is not retried on another model. Switching provider clears the list. Sign-in companions (ChatGPT, Gemini) do not show it.
+
+**Fall back to the local model** goes one step further: when the provider cannot answer at all, an installed local writing model answers instead (never DanTagGen), without the reference images.
 
 ## Hosted / Docker notes
 
