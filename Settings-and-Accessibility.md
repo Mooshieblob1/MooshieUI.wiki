@@ -42,6 +42,9 @@ Both settings persist and sync to the server.
 - Switch between local and remote ComfyUI in Settings -> Connection. See [[Installation]] for remote setup.
 - A GPU status panel shows VRAM used/total and the ComfyUI process state, polled live.
 - Managed local ComfyUI prefers port 18288 for new installs, retains saved settings, and selects another free port when needed. Restart and shutdown target only MooshieUI-owned processes. Choose Remote to use another running ComfyUI installation.
+- **Free VRAM when idle** - off by default. When on, pick **Unload after** (5, 10, 15, 30 or 60 min). After that long with no generations, the managed ComfyUI unloads its models and gives back VRAM and RAM. ComfyUI keeps running, and the next generation reloads the model (a few seconds, longer for large models). A remote ComfyUI is never unloaded.
+
+While you are not using the app, it also rests on its own: after 2 minutes with no mouse or keyboard input, or while the window is hidden, UI animations pause until your next input. On Windows the WebView is also hidden while the window is minimised and set to use less memory while the app rests.
 
 ## Performance
 
