@@ -15,6 +15,7 @@
 - [[Video Generation]]
 - [[Anime Scenes]]
 - [[Music Generation]]
+- [[Image to 3D]]
 - [[Upscaling and Face Fix]]
 - [[ControlNet and Style Transfer]]
 - [[Inpainting and the Canvas Editor]]

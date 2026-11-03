@@ -1,6 +1,6 @@
 # MooshieUI Wiki
 
-MooshieUI is a beginner-friendly interface for image, video and music generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
+MooshieUI is a beginner-friendly interface for image, video, music and 3D generation through [ComfyUI](https://github.com/comfyanonymous/ComfyUI), with optional image generation through the NovelAI API using your own key. It hides node-graph complexity behind a guided UI. It runs two ways:
 
 - **Desktop app** via Tauri (Windows, Linux and Apple Silicon macOS releases)
 - **Browser/server mode** via a built-in web server (LAN/Docker friendly, mobile UI included)
@@ -17,6 +17,7 @@ MooshieUI is a beginner-friendly interface for image, video and music generation
 - [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
 - [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
 - [[Music Generation]] - YuE2 songs, lyric writing, playlists, shared playback and manual lyric timing
+- [[Image to 3D]] - turn one image into a 3D Gaussian splat with Idol, viewer and .ply/.splat export
 - [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext and Anima ReStyler
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer
