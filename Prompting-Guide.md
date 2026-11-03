@@ -237,6 +237,8 @@ As you type, MooshieUI suggests tags from the Danbooru and Anima tag databases (
 
 Autocomplete is aware of scheduling brackets and will not trigger inside `<...>` tokens.
 
+**LoRA keywords first:** when a LoRA with trigger words is switched on, its matching keywords show at the top of the suggestions with a **LoRA** badge (hover to see which LoRA). They are the same words the LoRA gallery shows as chips. Picking one inserts it exactly as written, and in the main positive prompt it is removed again when you switch the LoRA off. Keywords are not offered in negative prompts. Turn this off in Settings > Autocomplete.
+
 **Tag spell check:** with this enabled in Settings, tags that aren't known Danbooru tags are underlined, and right-clicking one offers "did you mean" corrections from the Danbooru tag set. The browser's native spell check is disabled inside the prompt so it doesn't fight the tag checker.
 
 ## Prompt history

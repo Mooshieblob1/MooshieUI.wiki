@@ -78,13 +78,14 @@ Browse and download models from inside the app:
 
 - Filter by type (Checkpoint, LoRA, ControlNet, Upscaler, VAE, Textual Inversion), sort (Highest Rated, Most Downloaded, Newest), time period, architecture, and file format (SafeTensor, PickleTensor, GGUF, Diffusers, CoreML, ONNX, Other).
 - Add a CivitAI API key for gated content.
+- **Open on CivitAI** opens the model's page. Mature models open on civitai.red, where CivitAI serves them; pasted civitai.red model links work too.
 - One-click download routes the file to the correct folder with a real-time progress bar.
 
 Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, the Qwen3-VL 4B FP8 encoder that Krea 2 uses, and Krea 2 - Wulver v0.5 FP8 (Turbo).
 
 ## CivitAI-enriched galleries
 
-The bottom-panel LoRA and Checkpoint galleries auto-fetch CivitAI metadata (name, preview images, model ID) for your local files and cache it for 24 hours. The LoRA gallery lets you set a thumbnail from a CivitAI image URL. Both support search and sort by name, date, or family, plus right-click actions. The sort dropdown also has **Folder** and **Tree** modes that group your LoRAs by their on-disk folders (Tree mirrors the Model Manager's collapsible folder view), handy when your LoRAs are organised into subfolders.
+The bottom-panel LoRA and Checkpoint galleries auto-fetch CivitAI metadata (name, preview images, model ID) for your local files and cache it for 24 hours. Their CivitAI links open mature models on civitai.red. The LoRA gallery lets you set a thumbnail from a CivitAI image URL. Both support search and sort by name, date, or family, plus right-click actions. The sort dropdown also has **Folder** and **Tree** modes that group your LoRAs by their on-disk folders (Tree mirrors the Model Manager's collapsible folder view), handy when your LoRAs are organised into subfolders.
 
 ## Bulk CivitAI scan
 

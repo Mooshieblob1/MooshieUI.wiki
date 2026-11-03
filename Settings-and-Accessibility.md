@@ -27,6 +27,7 @@ Settings is split into categories, each on its own page, picked from a sidebar o
 - Set maximum suggestions (1 to 50).
 - Enable the clickable overlay to edit tag weights inline. See [[Prompting Guide]].
 - **Tag spell check** - underline tags that aren't known Danbooru tags and offer "did you mean" corrections on right-click. Toggle on or off.
+- **LoRA keywords first** - suggest the trigger words of switched-on LoRAs at the top of the list. On by default.
 
 ## Accessibility
 
