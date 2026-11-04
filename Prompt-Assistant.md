@@ -89,6 +89,10 @@ Switching provider clears the stored key and resets the base URL and model to th
 
 Reference images in the Enhance window need a model that can see images: a vision-capable model on an external provider, or the local **Qwen3-VL 4B Instruct** model.
 
+### Reasoning effort
+
+**Reasoning effort** sets how long models that think before answering spend thinking: **Low (fastest, recommended)**, **Medium**, **High (slowest)** or **Model default**. It shows only for providers whose models accept an effort, and each model gets the nearest level it supports. Low is the default and suits prompt work. Before v2.3.34 no effort was sent, so some models (Grok 4.6 and 4.7, for example) thought at their slow default and often timed out. Thinking models also get a longer timeout and extra room in their answer budget.
+
 ### Fallback models
 
 For API-key providers, **Fallback models** lists up to 4 more models on the same provider, separated by commas. They are tried in order when the model above times out, is rate limited or its server fails. A refusal (bad key, missing model, content policy) is not retried on another model. Switching provider clears the list. Sign-in companions (ChatGPT, Gemini) do not show it.

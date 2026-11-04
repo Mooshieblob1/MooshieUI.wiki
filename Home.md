@@ -17,7 +17,7 @@ MooshieUI is a beginner-friendly interface for image, video, music and 3D genera
 - [[NovelAI Backend]] - personal API keys, characters/references, face detailing, Director Tools, Enhance and Anlas estimates
 - [[Video Generation]] - the MiniMax H3 video mode, shot timeline, player and export
 - [[Music Generation]] - YuE2 songs, lyric writing, playlists, shared playback and manual lyric timing
-- [[Image to 3D]] - turn one image into a 3D Gaussian splat with Idol, viewer and .ply/.splat export
+- [[Image to 3D]] (experimental) - turn one image into a textured mesh (Pixal3D) or a Gaussian splat (Idol)
 - [[Image Edit Mode]] - Qwen Image Edit/Edit Plus, Flux.1 Kontext and Anima ReStyler
 - [[Upscaling and Face Fix]] - tiled diffusion upscaling, guidance nodes, face detailer
 - [[ControlNet and Style Transfer]] - structural guidance and reference-image style transfer

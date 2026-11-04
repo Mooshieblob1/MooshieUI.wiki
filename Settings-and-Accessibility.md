@@ -19,6 +19,7 @@ Settings is split into categories, each on its own page, picked from a sidebar o
 - **Languages** - 12 languages (English, German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese, Russian, Chinese Simplified, Chinese Traditional). Switch instantly in Settings -> Appearance with no restart. All keys exist in every locale; missing keys fall back to English.
 - **Theme** - dark neutral palette with indigo accents.
 - **Style presets** - optional Fooocus-style presets can be enabled to show in the prompt panel (off by default).
+- **Experimental: Image to 3D** - shows the [[Image to 3D]] page and the gallery's **3D** button. Off by default, saved per device.
 
 ## Autocomplete settings
 
@@ -51,8 +52,8 @@ While you are not using the app, it also rests on its own: after 2 minutes with 
 
 Settings -> Performance controls how ComfyUI uses your GPU.
 
-- **VRAM Mode** - High / Normal / Low / None. Auto-detected during setup; lower it if you run out of VRAM, raise it if generation is slow and you have headroom.
-- **Keep ComfyUI running after app closes** - leaves the ComfyUI process alive in the background. Off by default, since it keeps using VRAM while the app is closed.
+- **VRAM Mode** - High / Normal / Low / None. Auto-detected during setup; lower it if you run out of VRAM, raise it if generation is slow and you have headroom. High is meant for 24 GB and up, and is dropped when the largest installed model would leave less than 6 GB free.
+- **Keep ComfyUI running after app closes** - leaves the ComfyUI process alive in the background. Off by default, since it keeps using VRAM while the app is closed. With it off, a ComfyUI left running by a crashed or killed MooshieUI is stopped on the next launch instead of reused, and on Windows the managed ComfyUI closes with the app however it exits.
 - **Attention Backend** - swaps ComfyUI's attention implementation for a faster one: **Default (PyTorch SDPA)**, **SageAttention v1/v2**, or **FlashAttention v1/v2**. These are NVIDIA-only accelerators, so each option is greyed out when your hardware cannot use it, with the reason shown inline:
   - "Requires an NVIDIA GPU" when no supported GPU is detected.
   - "Requires compute capability N+ (detected M)" when the GPU is too old for that backend.
