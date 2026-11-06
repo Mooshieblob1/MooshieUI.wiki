@@ -2,6 +2,12 @@
 
 MooshieUI can run as a headless web server that serves the same Svelte UI over your network, including a dedicated mobile layout for phones and tablets.
 
+## Phone layout
+
+On a phone the app uses a bottom bar with **Generate**, **Video**, **Gallery**, **Music** and **More**. **More** holds Artists, Characters, Scenes, Image to 3D (when its experimental toggle is on), the Model Hub (when allowed), Settings, Interrogate, notifications, bug reports, the connection status and **Switch to desktop layout**. A dot on **More** means unread notifications or a lost connection.
+
+On the Generate page the header holds the settings tabs, Profiles, the mode switcher and the Canvas Editor toggle. A dock above the bar keeps **Prompt**, **Model**, **Library** and the Generate button in reach. Tap or drag the grab bar on an open panel to close it. Prompts are the first section by default.
+
 ## Running the server
 
 See [[Installation]] for Docker and remote-ComfyUI setup. The desktop app's browser server binds `127.0.0.1` when LAN access is off and `0.0.0.0` when it is on. The headless server always enables LAN access and binds all interfaces. The default internal port is `3200`; the supplied Compose file's `MOOSHIEUI_PORT` sets the published host port. Outside Compose, the internal port comes from `ui_server_port` in the app config.

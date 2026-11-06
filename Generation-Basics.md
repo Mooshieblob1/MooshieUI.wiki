@@ -13,7 +13,18 @@ Switch modes with a single click. Settings carry over between modes. For the inp
 
 These four are the image modes under **Generate**. In v2.3.7 and later, **Video** has its own entry in primary navigation beside **Generate** and **Music**, on desktop and mobile. Returning to **Generate** restores the image mode you last used during the session. Video has its own models and settings panel; see [[Video Generation]].
 
-With a NovelAI model selected, only **Txt2Img**, **Img2Img** and **Inpainting** apply. The model picker switches the backend, and the panels adapt: VAE/LoRA and ComfyUI-only controls are hidden, while NovelAI's characters, references and sampling options appear. See [[NovelAI Backend]] for its model limits and costs.
+With a NovelAI model selected, **Txt2Img**, **Img2Img** and **Inpainting** run on NovelAI. **Video** and the **Image Edit** tab stay available: Video always runs on ComfyUI with its own models, and a plain Image Edit run with a NovelAI model stops with a message instead of spending Anlas. The model picker switches the backend, and the panels adapt: VAE/LoRA and ComfyUI-only controls are hidden, while NovelAI's characters, references and sampling options appear. See [[NovelAI Backend]] for its model limits and costs.
+
+## Page layout
+
+On desktop the Generate page is split into rounded cards: a left panel, a right panel, the preview and the bottom drawer.
+
+- **Mode bar**: the mode tabs, the **Canvas Editor** toggle and the **Layout** menu sit in a bar above the preview.
+- **Layout menu**: **Swap left/right panels**, **Everything on the left**, **Everything on the right** and **Reset layout** (default sides, section order and panel widths). A fresh install puts Model, Prompts and Dimensions on the left.
+- **Sections**: drag a section by its grip to reorder it, use its arrow to move it to the other side, or collapse it with the chevron. Help text for a control is in the tooltip next to its label.
+- **Resizing**: drag the gap between two cards to resize them. The small button in the middle of each gap hides or shows that side.
+- **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again.
+- **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated Anlas cost inside it.
 
 ## Settings tabs
 

@@ -31,6 +31,8 @@ Four entries join the model dropdown:
 - **NovelAI V4.5 Full**
 - **NovelAI V4 Full**
 
+The three Full models show an **18+** pill in the model picker. V5 Curated has none.
+
 | Model | Character slots | Vibe Transfer | Precise Reference | Transparent BG |
 |-------|-----------------|---------------|-------------------|----------------|
 | V5 Full / Curated | 22 | Disabled in this release | Disabled in this release | Yes |
