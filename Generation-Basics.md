@@ -23,7 +23,8 @@ On desktop the Generate page is split into rounded cards: a left panel, a right 
 - **Layout menu**: **Swap left/right panels**, **Everything on the left**, **Everything on the right** and **Reset layout** (default sides, section order and panel widths). A fresh install puts Model, Prompts and Dimensions on the left.
 - **Sections**: drag a section by its grip to reorder it, use its arrow to move it to the other side, or collapse it with the chevron. Help text for a control is in the tooltip next to its label.
 - **Resizing**: drag the gap between two cards to resize them. The small button in the middle of each gap hides or shows that side.
-- **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again.
+- **Preview**: the preview takes the shape of the image or video it shows (or of the size you set, before there is one) and fills the free space.
+- **Bottom drawer**: the button at the right of the drawer's tab row collapses it to just the tab row. Click any tab to open it again. Image modes and Video each keep their own drawer height and collapsed state.
 - **Generate footer**: pinned under the left panel. It shows the Anlas row when a NovelAI model is selected, a batch stepper (1 to 8, the same value as **Batch size**), a Stop button while generating (click skips the current image, right-click cancels all), and the Generate button with the estimated Anlas cost inside it.
 
 ## Settings tabs
@@ -136,7 +137,7 @@ Extract also checks what is already saved. A character that matches a saved card
 
 **Update** refreshes a card from the current prompt. The prompt assistant picks out what the prompt says about that character and ignores the others. **Undo** restores the card.
 
-Each card has a picture slot: use the current image, **Upload**, pick one **From gallery**, or **Remove** it. On NovelAI models that take a Precise Reference (V4.5 today), **Use** also attaches the picture as a character reference, unless Vibe Transfer is in use or every reference slot is taken, and a notification says which.
+Each card shows the character's name on its first line and a picture slot: use the current image, **Upload**, pick one **From gallery**, generate a **Portrait**, or **Remove** it. **Portrait** renders a front-on, neck-up portrait with the selected model from the card's prompt (editable), with optional **Artist tags**, **Chunks** and **Artist Styles** on top. NovelAI portraits are 1024 x 1024; local models get a square of about your current pixel count. The portrait goes through the normal queue and becomes the card's picture, with Undo. On NovelAI models that take a Precise Reference (V4.5 today), **Use** also attaches the picture as a character reference, unless Vibe Transfer is in use or every reference slot is taken, and a notification says which.
 
 The card's menu also has:
 
@@ -146,5 +147,11 @@ The card's menu also has:
 **Export** in the tab header saves every character, for every model, to a JSON file. **Import** adds characters from such a file, skipping any already saved and keeping variants under their parent.
 
 Saved NovelAI characters are also known to [[NovelAI Backend#enhance-for-v5|Enhance for V5]].
+
+### Editing and memory
+
+**Edit** opens a window with two tabs. **Details** holds the name, character prompt and UC. **Memory** holds the character's memory files: short Markdown notes on who they are beyond their look (personality, backstory, relationships, outfits). Add a **New file**, start from the suggested files, or import `.md` and `.txt` files; each file can be renamed, exported or deleted. **Remember** asks the prompt assistant to file a fact in the right note and shows the change for review first. Nothing is saved until **Save**. Variants share their parent's memory.
+
+With an external LLM provider (Claude, ChatGPT, Gemini, Grok or a capable model on your own endpoint), **Use**, **Update** and Enhance read the notes and turn them into visible details where the scene calls for them. When Enhance works out a lasting detail a note does not have yet (for example the uniform of a character's school), it saves it and shows **Saved to memory for next time**, with Undo. A card with notes shows a **Memory** button with the file count.
 
 Characters can be renamed, edited and deleted from the tab. The tab is hidden in video mode and disabled until a model with a known architecture is selected.
