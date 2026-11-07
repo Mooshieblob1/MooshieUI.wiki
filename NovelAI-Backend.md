@@ -85,6 +85,10 @@ A token counter sits under each prompt box, showing the estimate against NovelAI
 
 The generate button shows an **estimated** Anlas cost before submission. Estimates are calculated by the app, not a billing quote from NovelAI. Check your refreshed balance/allowance for actual usage; face crops, vibe encoding and enhancement operations can add their own costs.
 
+## Queueing
+
+NovelAI runs one image request per account at a time. In v2.3.36 and later MooshieUI sends queued NovelAI generations one after another per account, in queue order, so a batch no longer times out. A busy answer (429) is retried on its own after a short wait. Two different API keys still run side by side.
+
 ## Local post-processing
 
 Upscaling runs on your own machine after NovelAI returns the image, so it costs no Anlas. Pick a local checkpoint in the **Local post-processing** panel. Faces have their own panel now, see Face detailer below. Anima at denoise 0.15 to 0.2 works well as a refiner. Split-file models are handled: the panel names the text encoder and VAE it paired, or tells you which companion file is missing. See [[Upscaling and Face Fix]].

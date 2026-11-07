@@ -12,11 +12,11 @@ On the Generate page the header holds the settings tabs, Profiles, the mode swit
 
 See [[Installation]] for Docker and remote-ComfyUI setup. The desktop app's browser server binds `127.0.0.1` when LAN access is off and `0.0.0.0` when it is on. The headless server always enables LAN access and binds all interfaces. The default internal port is `3200`; the supplied Compose file's `MOOSHIEUI_PORT` sets the published host port. Outside Compose, the internal port comes from `ui_server_port` in the app config.
 
-The desktop browser-mode heartbeat watchdog can shut down the app after its browser closes; LAN mode disables that idle shutdown. The headless server runs independently of any browser tab.
+The desktop browser-mode heartbeat watchdog can shut down the app after its browser closes; LAN mode disables that idle shutdown. In v2.3.36 and later the desktop window does not need browser mode to share: with LAN access on, the app starts the web server on your network at launch and keeps its window open, so other devices can connect while you work in the app. The headless server runs independently of any browser tab.
 
 ## Sharing on your network (LAN mode)
 
-Turn on LAN access in Settings > LAN. In v2.3.22 and later the LAN section lists the addresses other devices can use, each with a **Copy** button:
+Turn on LAN access in Settings > LAN, from the desktop window (v2.3.36 and later) or from browser mode. In v2.3.22 and later the LAN section lists the addresses other devices can use, each with a **Copy** button:
 
 - `http://mooshieui.local:PORT` comes first (desktop builds). The desktop app announces this name on the local network, so devices on the same Wi-Fi can open it without knowing the PC's IP. If another machine already uses the name, MooshieUI takes `mooshieui-2.local` and shows that instead. If a device can't open the `.local` address (some Android phones and Windows PCs), use the IP address instead.
 - Then this PC's network IP addresses. VPN, VM and container adapters are skipped, and each address uses the port and scheme the server actually listens on.
