@@ -205,6 +205,18 @@ Nothing is applied until you choose. The review screen lists the base prompt, un
 
 A rewrite that drops a character removes the box rather than leaving it behind. Asking for a one character scene with two boxes open used to rewrite the first and leave the second standing, so the extra character still went into the image. Each box the rewrite no longer wants now appears in the review as a ticked row reading `(empty)` under **Proposed** with a **removed** chip, and untick it if you would rather keep that box. A box the rewrite adds is marked **new** the same way.
 
+### Keeping outfits apart
+
+With two or more characters, clothes tend to leak between them: a garment restated in the base prompt, or the same piece in two boxes. Since v2.3.41 the rewrite keeps every garment in exactly one character box. The base prompt holds only the count, framing, setting, the shared action and one short sentence placing each character, and it is retried once if its tag line repeats a box's clothing or hair tag. Each character's side is named in both the base and the box, and an interaction the prompt describes (a hug, a headpat, holding hands) gets its `source#`, `target#` or `mutual#` tags. With **Edit current prompt** or a follow-up, existing box outfits are kept word for word unless the instruction changes them.
+
+After every rewrite, each box's own undesired content also gets the other characters' distinctive garments, skipping anything that character wears or already avoids, so a girl in a black hoodie never gets `hoodie` in hers. The review shows each box's undesired content as **Now** and **Proposed**, and **Apply selected** writes it.
+
+The review flags leak risk before you generate:
+
+- **Possible overlap:** chips appear under a row when a clothing or hair tag in the base tag line is also in a box, or a garment is in two boxes. Click a chip to keep the tag in that box only, take it out of the base and the other boxes, and add it to their undesired content (unless they wear it). Hair two boxes share is not flagged, since twins or sisters can look alike on purpose.
+- **Isolate outfits** does the same cleanup with no LLM call: it takes restated outfit and hair tags out of the base tag line (prose is left alone), gives each box without placement words its side from the position grid when **Custom** positions are on, and adds the opposite-outfit undesired content. Garments two boxes share stay and keep their chip, since matching clothes can be intended. It is in the review toolbar, on the Enhance input stage and in the **Characters** panel header (V5 models with two or more filled boxes). From the input stage or the panel it opens the review on your current prompt, so nothing changes until you apply, and **Undo V5 rewrite** works as usual.
+- When two characters share a hair colour or two or more body tags but wear different clothes, a line reads **Similar bodies, different outfits: opposite-outfit UC recommended**, with an **Add** button (or **Added** once it is there).
+
 ## Aspect ratios and resolution
 
 NovelAI mode accepts any aspect ratio: the same eight presets as a local model, plus anything you type. Width and height always land on multiples of 64, rounded down so the area never exceeds what the side length allows (2:3 at a 1024 side is 832x1216, 16:9 is 1344x768). Switching backends only snaps the current width and height to that grid; it never recalculates them from the ratio.
