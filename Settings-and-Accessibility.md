@@ -8,7 +8,7 @@ While the app starts, an "Initializing..." overlay covers the content area until
 
 ## Finding a setting
 
-Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, AI assistants (MCP), CivitAI, NovelAI, Queue, Account, Help & Updates, and Developer. Available categories depend on your role and deployment.
+Settings is split into categories, each on its own page, picked from a sidebar on the left: App Mode, Connection, Appearance, Performance, Quality Tags, GPU Workers, Models, Model Requests, Paths, Notifications, Gallery, Autocomplete, Interrogator, Prompt Assistant, AI assistants (MCP), CivitAI, NovelAI, Cloud voice and video, Queue, Account, Help & Updates, and Developer. Available categories depend on your role and deployment.
 
 - **Search settings** - the search box above the sidebar narrows it to the categories whose name or contents match. If nothing matches, the page says "No settings match your search."
 - The category you were on is remembered, so reopening Settings returns you to it.
@@ -17,7 +17,11 @@ Settings is split into categories, each on its own page, picked from a sidebar o
 ## Appearance and i18n
 
 - **Languages** - 12 languages (English, German, Spanish, French, Italian, Japanese, Korean, Polish, Portuguese, Russian, Chinese Simplified, Chinese Traditional). Switch instantly in Settings -> Appearance with no restart. All keys exist in every locale; missing keys fall back to English.
-- **Theme** - dark neutral palette with indigo accents.
+- **Theme** - **Dark** or **Light**, with a **Palette** of built-in colour schemes (Mooshie, Nord and others).
+- **Custom themes** - **Create theme** opens an editor for your own colours in dark and light mode, with an optional **Background image**, **Background fade** and **Logo image**. While a custom theme is active the built-in palette is ignored. **Export themes** and **Import themes** move them between installs.
+- **Hide MooshieUI branding** - a custom theme option that hides the MooshieUI branding, including the support card in Help & Updates.
+- **Font Scale** - scales the interface text from 0.75x to 1.5x.
+- **Layout** - **Switch to mobile layout** or **Switch to desktop layout** picks between the touch layout and the full desktop interface on this device.
 - **Style presets** - optional Fooocus-style presets can be enabled to show in the prompt panel (off by default).
 - **Experimental: Image to 3D** - shows the [[Image to 3D]] page and the gallery's **3D** button. Off by default, saved per device.
 
@@ -33,6 +37,7 @@ Settings is split into categories, each on its own page, picked from a sidebar o
 ## Accessibility
 
 - **Vision simulator** - apply a color-vision filter over the whole UI (none, protanopia, deuteranopia, tritanopia).
+- **Dyslexic-Friendly Font** - uses the OpenDyslexic font throughout the interface.
 - **Help bubbles** - toggle info-tip help bubbles on or off.
 
 Both settings persist and sync to the server.
@@ -67,10 +72,11 @@ Settings -> Performance controls how ComfyUI uses your GPU.
 - **Never auto-delete gallery images** disables the default seven-day cleanup of user/moderator galleries, including videos. Admin/root-gallery files are exempt from that cleanup already.
 - **Flag NSFW images by prompt keywords** sets the keywords that mark images as NSFW for the gallery's NSFW filter and blur. **Reset to defaults** restores the list. See [[Gallery and Metadata]].
 - **Linked folders** (desktop) shows images from other folders in the gallery without copying them. See [[Gallery and Metadata]].
+- **Import Images from Directory** copies images from a SwarmUI output, ComfyUI output or any other image folder into your gallery, keeping their metadata.
 - **Interrogator** selects a built-in WD v3 tagger or registers a custom folder containing `model.onnx` and `selected_tags.csv`. **Detect artists (Kaloscope 3.0)** and **Detect saved characters** are both on by default for new installs (existing settings are kept); see [[Prompting Guide]].
 - **AI assistants (MCP)** turns on the local MCP server that lets AI assistants generate and search your gallery; see [[AI Assistants and MCP]].
 - **NovelAI** manages your saved API key and Anlas/Opus readout. Users and moderators use their own encrypted key; admins use the owner's key. See [[NovelAI Backend]].
-- **Cloud voice and video** stores ElevenLabs, fal.ai and Segmind API keys for the [[Anime Scenes]] page, one write-only field per provider. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
+- **Cloud voice and video** stores ElevenLabs and fal.ai API keys for the [[Anime Scenes]] page, one write-only field per provider. Builds up to v2.3.41 also show a Segmind field; nothing uses that key, and later builds only show it so a saved key can be cleared. A saved key is never shown again, and **Clear** removes it. On a server each account has its own encrypted keys; the owner's keys are never sent to any client.
 
 ### API keys from environment variables
 
@@ -81,6 +87,28 @@ The instance owner can keep API keys out of MooshieUI's config. Under each API k
 The update check retries a couple of times before giving up. If GitHub still cannot be reached, Help & Updates says so and offers **Open releases page** next to **Try again**, so you can download the latest version by hand.
 
 A small **Support MooshieUI** card at the bottom of Help & Updates links to **Support on Ko-fi** and **Sponsor on GitHub**. It follows the active theme, and **Hide MooshieUI branding** in Appearance hides it. The About dialog has the same two buttons.
+
+## Quality Tags
+
+- **Auto-apply quality tags** - prepends the recommended quality tags for supported models (Anima, Illustrious/NoobAI, Nanosaur). If results look blurry or low quality, check that this is still on.
+- **Customize quality tags** - overrides the default tags. The defaults work well for most models; reset them if results get worse.
+- **Advanced Mode** - stops MooshieUI from applying the recommended steps, CFG, sampler, scheduler and dimensions when you switch checkpoints, so your current settings carry over to every model. Model family detection still works. Off by default, and it asks for confirmation before turning on.
+
+## GPU Workers
+
+Shows each detected GPU with its VRAM, utilization, temperature, power draw and the worker assigned to it, refreshed every 5 seconds. Under **GPU worker config**, **Auto-detect** proposes one worker per GPU, and each worker has a GPU, port, label, VRAM mode and an on/off switch. With no workers configured, MooshieUI runs in single-worker mode.
+
+## Paths (admin)
+
+- **Data Location** and **Move Installation to New Location** - moves the runtime and its data (about 5 to 10 GB) to another folder. ComfyUI is stopped while it copies, and the app needs a restart afterwards.
+- **Rerun Setup Wizard** - reopens first-run setup to pick a different GPU or reinstall ComfyUI and PyTorch.
+- **ComfyUI Installation** and **Python Virtual Environment** - the folders the managed ComfyUI runs from.
+- **Shared Model Directories** - point MooshieUI at a models folder from another tool (ComfyUI, A1111, Forge). Subfolders such as `checkpoints/`, `loras/` and `vae/` are picked up automatically, and **Auto-Detect** scans for folders from other AI tools.
+- **Extra CLI Arguments** - extra arguments passed to ComfyUI when it launches, for example `--force-channels-last`.
+
+## Queue
+
+Lists the running and pending generations and refreshes every 3 seconds. Admins also get **Clear Queue**, which interrupts every active and queued generation for everyone after a confirmation. To reorder or cancel your own jobs, use the queue panel described in [[Generation Basics#queue-panel|Generation Basics]].
 
 ## Notifications
 

@@ -9,6 +9,8 @@
 - **Touch screens** - tapping a tile opens the preview. To reach a tile's buttons, tap the **⋯** (Actions) button in its bottom-right corner; tap it again to close the tray. Keyboard focus inside a tile also shows the tray.
 - **Video actions** - hover a still image for **Make video** (send it to a new video generation as the first frame) or **Add as video reference** (add it to the reference slots). See [[Video Generation]].
 - **3D** - on a still image, opens the 3D page with that image as the source. See [[Image to 3D]].
+- **Boards** - sort images into named boards. **Create Board** adds one, **Assign board** on an image moves it there, and the **Board Filter** shows one board, **All Boards** or **Unsorted**. The gallery can also be grouped by board. **Sort by Artist** assigns images to boards automatically from the artist tags in their prompts. Boards belong to your account and sync across devices.
+- **Edit in Photopea** - the pencil button in the lightbox opens the image in the embedded [Photopea](https://www.photopea.com/) editor. **File > Save** (Ctrl+S) inside Photopea saves the result back to the gallery as a new image; the original is kept. Photopea loads from photopea.com, so it needs an internet connection.
 - **Compare** - hold any two images against each other in a slider, fade, difference or side-by-side view. See [[Image Comparison]].
 - **Mode labels** - output records its generation mode, including Image Edit and video.
 - **Show Generation Time** - a checkbox in the gallery toolbar that displays each item's generation time directly on the grid and details view, instead of only on hover.

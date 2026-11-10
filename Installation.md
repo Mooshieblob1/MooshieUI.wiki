@@ -4,7 +4,7 @@ MooshieUI can run as a desktop app, a self-hosted web server, or a thin client a
 
 ## One-click setup (Windows/Linux releases)
 
-1. Download a release from [Releases](https://github.com/Mooshieblob1/MooshieUI/releases).
+1. Download a release from [Releases](https://github.com/Mooshieblob1/MooshieUI/releases): the `_x64-setup.exe` installer for Windows, or an `.AppImage`, `.deb` or `.rpm` for Linux. For Mac, see [macOS (Apple Silicon)](#macos-apple-silicon).
 2. Run the app. The setup wizard will:
    - download [uv](https://github.com/astral-sh/uv) (fast Python package manager)
    - install an isolated Python runtime (normally 3.11; the AMD Windows preview uses 3.12)
@@ -25,7 +25,7 @@ On a slow connection the CUDA PyTorch download can take a long time. Since v2.3.
 
 ### Music runtime
 
-Music requires native YuE2 support, which ComfyUI includes from v0.36.0. In v2.3.8 and later, managed installs and the default Docker build use ComfyUI v0.37.0. Older installations missing those nodes can use **Update and restart ComfyUI** from Music, then download a YuE2 checkpoint. Remote hosts need their operator to update and restart ComfyUI. See [[Music Generation]] for setup, model requirements and license details.
+Music requires native YuE2 support, which ComfyUI includes from v0.36.0. Managed installs and the default Docker build use a pinned, tested ComfyUI release (v0.43.0 as of v2.3.41). Older installations missing those nodes can use **Update and restart ComfyUI** from Music, then download a YuE2 checkpoint. Remote hosts need their operator to update and restart ComfyUI. See [[Music Generation]] for setup, model requirements and license details.
 
 ### AMD ROCm on Windows (preview)
 
@@ -65,7 +65,7 @@ docker run --rm --user 0 -v mooshie-data:/data --entrypoint chown <image> -R 100
 sudo chown -R 10001:10001 ./models
 ```
 
-Compose prefixes the volume with the project name, so check `docker volume ls` for the exact name. If `/data` or `/data/models` is not writable, the container prints these commands and exits. On Kubernetes, set the pod's `securityContext.fsGroup` to 10001 (see `k8s/deployment.yaml`).
+Compose prefixes the volume with the project name, so check `docker volume ls` for the exact name. If `/data` or `/data/models` is not writable, the container prints these commands and exits. On Kubernetes, set the pod's `securityContext.fsGroup` to 10001 (see `deploy/k8s/deployment.yaml`).
 
 See [[Server, LAN and Multi-User]] for roles, auth, and LAN exposure.
 
@@ -130,4 +130,4 @@ npm install
 npm run tauri dev
 ```
 
-See [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/CONTRIBUTING.md) for frontend checks and both Rust build targets. `npm run dev` starts only the frontend; `npm run tauri dev` starts the full desktop development app.
+See [CONTRIBUTING.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/.github/CONTRIBUTING.md) for frontend checks and both Rust build targets. `npm run dev` starts only the frontend; `npm run tauri dev` starts the full desktop development app.

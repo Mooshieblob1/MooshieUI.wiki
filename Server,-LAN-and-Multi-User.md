@@ -16,7 +16,7 @@ The desktop browser-mode heartbeat watchdog can shut down the app after its brow
 
 ## Sharing on your network (LAN mode)
 
-Turn on LAN access in Settings > LAN, from the desktop window (v2.3.36 and later) or from browser mode. In v2.3.22 and later the LAN section lists the addresses other devices can use, each with a **Copy** button:
+Turn on LAN access in Settings > App Mode, from the desktop window (v2.3.36 and later) or from browser mode. In v2.3.22 and later the LAN section lists the addresses other devices can use, each with a **Copy** button:
 
 - `http://mooshieui.local:PORT` comes first (desktop builds). The desktop app announces this name on the local network, so devices on the same Wi-Fi can open it without knowing the PC's IP. If another machine already uses the name, MooshieUI takes `mooshieui-2.local` and shows that instead. If a device can't open the `.local` address (some Android phones and Windows PCs), use the IP address instead.
 - Then this PC's network IP addresses. VPN, VM and container adapters are skipped, and each address uses the port and scheme the server actually listens on.
@@ -35,6 +35,10 @@ If it does not work, the section says why: no router answered (turn on UPnP in t
 
 Admin commands that read or write files at a path sent by the client (saving files, uploading or importing from a folder, changing the gallery folder) only run from the PC running MooshieUI, so a stolen admin password cannot be used to read or write arbitrary files on it.
 
+### HTTPS
+
+The web server can serve HTTPS itself. Set `MOOSHIEUI_TLS_CERT_PATH` and `MOOSHIEUI_TLS_KEY_PATH` to a PEM certificate (full chain) and its private key before starting the server; both are needed, and with only one set the server logs a warning and stays on HTTP. In Docker, mount the files into the container and add both variables to the service's `environment:` list in `docker-compose.yml`; the supplied compose file does not pass them through from `.env`. Browsers only allow some features, such as copying to the clipboard, on HTTPS or `localhost`, so this is worth setting up for regular LAN use. A reverse proxy or tunnel that terminates HTTPS in front of MooshieUI works too.
+
 ## Roles and permissions
 
 Four roles control what each user can do:
@@ -50,7 +54,7 @@ Other multi-user behavior:
 
 - Per-user gallery isolation. Each user and moderator account gets its own gallery folder; only admins see the shared root gallery.
 - In v2.3.8 and later, generated images, videos and exports are served only to the account that made them, and each account keeps its own browser-side preferences. API keys and other secrets are sent only to admins.
-- To reach the desktop gallery from a phone, promote that login: open the account's gear menu in Settings > LAN and press **Make Admin** (**Revoke Admin** undoes it). The user refreshes the page afterwards. Images already generated under the account stay in its own folder. An admin cannot change its own role.
+- To reach the desktop gallery from a phone, promote that login: open the account's gear menu in Settings > App Mode and press **Make Admin** (**Revoke Admin** undoes it). The user refreshes the page afterwards. Images already generated under the account stay in its own folder. An admin cannot change its own role.
 - Regular users and moderators each manage their own encrypted NovelAI key in Settings > NovelAI. Admins use the instance owner's key. See [[NovelAI Backend]] for key storage and account promotion behavior.
 - Per-user storage limit (default 1 GB).
 - User/moderator gallery images and videos expire after 7 days by default; an admin can disable this with **Never auto-delete gallery images** in Settings > Gallery. The shared root gallery is exempt from automatic expiry.

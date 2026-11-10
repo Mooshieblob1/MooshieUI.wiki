@@ -6,9 +6,9 @@ open an issue with the feature template and ask.
 
 ## What MooshieUI is
 
-- A desktop (Tauri) and browser front-end for image, video and music generation
-  through local or remote ComfyUI, with optional NovelAI image generation, and
-  optional cloud voice and video generation (for example ElevenLabs and
+- A desktop (Tauri) and browser front-end for image, video, music and
+  experimental image-to-3D generation through local or remote ComfyUI, with
+  optional NovelAI image generation, and optional cloud voice and video generation (for example ElevenLabs and
   Seedance), each using the user's own API key and billed by that provider.
 - A polished UI over generation workflows: prompt building, generation
   settings, gallery management, model hub, and related in-app tooling.
@@ -23,6 +23,8 @@ open an issue with the feature template and ask.
 - Windows, Linux and Apple Silicon macOS releases (Mac builds are user-tested),
   with native desktop and embedded browser-server modes sharing one codebase.
   See [Mac support status](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/MACOS.md).
+- An opt-in, local, token-protected MCP server so AI assistants can drive the
+  owner's existing generation setups, queue and gallery. See [[AI Assistants and MCP]].
 - Localized (i18n across all supported locales) and accessible (a11y).
 
 ## What MooshieUI is not
@@ -49,4 +51,4 @@ open an issue with the feature template and ask.
 - The maintainer judges scope against this document. Out-of-scope changes are
   declined regardless of code quality.
 
-The repository [SCOPE.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/SCOPE.md) is the authoritative charter.
+The repository [SCOPE.md](https://github.com/Mooshieblob1/MooshieUI/blob/main/docs/SCOPE.md) is the authoritative charter.

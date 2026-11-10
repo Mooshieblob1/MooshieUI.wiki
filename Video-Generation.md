@@ -2,7 +2,7 @@
 
 In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Video runs the MiniMax H3 stack: you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
-**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video is hidden while a NovelAI model is selected because NovelAI has no video endpoint.
+**Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI, since NovelAI has no video endpoint.
 
 ## Models
 
@@ -157,7 +157,7 @@ Set a **Size limit** of Discord (free) 10 MB or Discord Nitro 500 MB and the pop
 
 ## Using it
 
-1. Switch the mode tab to **Video**.
+1. Open **Video** from the primary navigation.
 2. Pick a quality tier under **Models** and download whatever is missing.
 3. Choose a workflow, and fill the frame slots or reference slots it asks for.
 4. Set the duration, aspect ratio, and pixel budget. Check the VRAM note.

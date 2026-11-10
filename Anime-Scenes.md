@@ -6,7 +6,7 @@ Every step that costs money opens a confirmation first. It lists what will be bi
 
 ## Keys
 
-Add keys in Settings under **Cloud voice and video**. There is one field per provider (ElevenLabs, fal.ai, Segmind). A saved key is never shown again; **Clear** removes it. On a server, each account uses only its own keys, which are stored encrypted, and the owner's keys are never sent to any client. See [[Settings and Accessibility]].
+Add keys in Settings under **Cloud voice and video**. There is one field per provider (ElevenLabs and fal.ai). Builds up to v2.3.41 also show a Segmind field, but nothing uses that key. A saved key is never shown again; **Clear** removes it. On a server, each account uses only its own keys, which are stored encrypted, and the owner's keys are never sent to any client. See [[Settings and Accessibility]].
 
 You need an ElevenLabs key to start. Video needs a fal.ai key, and keyframes need a NovelAI key.
 
