@@ -20,12 +20,12 @@ The **Enhance** button above the prompt box opens a chat window. Applying an ans
 
 Nothing changes until you choose. Each answer arrives in the chat and you can ask follow-up questions or give feedback before applying it. When an answer is ready, the action buttons appear:
 
-- **Replace** swaps your prompt for the new one.
+- **Replace** swaps your prompt for the new one (and clears unrelated saved-character **Precise References** on NovelAI).
 - **Append** adds it after your current prompt (not offered for H3).
 - **Apply** applies the answer directly.
-- **Review** opens the side-by-side review for V5 rewrites, where you can pick individual fields before applying.
+- **Review** opens the side-by-side review for V5 rewrites, where you can pick individual fields before applying (and swap/remove unrelated saved-character **Precise References** unless running **Genericise** or **Isolate outfits**).
 
-**Undo** next to the Enhance button reverses the last apply. Pressing **Stop** while an answer is generating cancels it. You can also click **Edit character** in the Enhance chat window to switch to **Edit Character with AI** (modifying a saved character card with **Attach card picture**, Undo-backed **Update character**, or **Save as variant** without touching your scene prompts), and click **Scene Enhance** to switch back.
+**Undo** next to the Enhance button reverses the last apply (including restored or newly attached **Precise References**). Pressing **Stop** while an answer is generating cancels it. You can also click **Edit character** in the Enhance chat window to switch to **Edit Character with AI** (modifying a saved character card with **Attach card picture**, Undo-backed **Update character**, or **Save as variant** without touching your scene prompts), and click **Scene Enhance** to switch back.
 
 For models that accept natural-language prompts (Krea 2, Flux, Z-Image, Chroma, Qwen-Image, and similar), Enhance writes full sentences instead of danbooru-style tags. Names, counts and positional descriptions (left/right) are preserved in prose form. Tag upsamplers such as DanTagGen still write tags regardless of the loaded model.
 
