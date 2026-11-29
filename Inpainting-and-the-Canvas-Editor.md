@@ -40,4 +40,4 @@ The **Outpaint** generation mode extends an image beyond its original borders wi
 - Load a source image directly or click **Send to outpaint** from the gallery.
 - Set pixel padding on any combination of **Top**, **Bottom**, **Left**, and **Right**, or use the quick presets (**Sides**, **Top/Bot**, **All +256**, **Reset**).
 - Adjust **Feather width** to control how smoothly new pixels blend across the padded boundary, while watching the expanded frame in the live preview.
-- Works across ComfyUI image models (using `ImagePadForOutpaint` and appropriate inpaint/latent mask conditioning) and NovelAI models.
+- Works across ComfyUI image models (using `ImagePadForOutpaint` and appropriate inpaint/latent mask conditioning) and NovelAI models. On NovelAI models, expanded canvases larger than NovelAI's `1536x2048` API ceiling are automatically fitted within that limit (shown under the preview as `NAI: WxH`) and blended back onto the full canvas when **Keep the area outside the mask** is enabled.
