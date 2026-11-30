@@ -2,7 +2,7 @@
 
 MooshieUI includes a dedicated **Tagger** tab (**Image Tagger**) in primary navigation on desktop, mobile and browser mode for extracting Danbooru-style tags and artist matches locally. You can also send any gallery or preview image straight to it with **Open in Tagger**.
 
-> Note: Feature added on `main` (PR `#1156`, unreleased as of `v2.4.16`).
+> Note: Added in `v2.4.17`.
 
 ## Built-in models
 
