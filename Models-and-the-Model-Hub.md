@@ -152,7 +152,7 @@ Browse and download models from inside the app:
 - Filter by type (Checkpoint, LoRA, ControlNet, Upscaler, VAE, Textual Inversion), sort (Highest Rated, Most Downloaded, Newest), time period, architecture, and file format (SafeTensor, PickleTensor, GGUF, Diffusers, CoreML, ONNX, Other).
 - Add a CivitAI API key for gated content.
 - **Open on CivitAI** opens the model's page. Mature models open on civitai.red, where CivitAI serves them; pasted civitai.red model links work too.
-- One-click download routes the file to the correct folder with a real-time progress bar.
+- One-click download routes the file to the correct folder with a real-time progress bar. When a remote or Colab worker is configured, use the **Target GPU** selector (**Local (this PC)** by default) to download directly onto that worker instead of local disk.
 
 Switch the source from **CivitAI** to **Direct URL** to install from any legal direct model link (Hugging Face, a mirror, a private host). Paste the **Model URL**, confirm the **Filename**, and choose where it lands under **Category**: Checkpoint, Diffusion Model, LoRA, Upscaler, VAE, ControlNet, Textual Inversion, or Text Encoder. Diffusion Model is the right home for a bare DiT checkpoint that carries no built-in text encoder. Hugging Face links must be `/resolve/main/` file URLs, not model page URLs; the field tells you if you paste the wrong one. Quick links cover common downloads, including SDXL Base 1.0, the OmniSR upscalers, the Qwen3-VL 4B FP8 encoder that Krea 2 uses, and Krea 2 - Wulver v0.5 FP8 (Turbo).
 
