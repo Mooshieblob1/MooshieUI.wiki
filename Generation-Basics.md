@@ -34,7 +34,7 @@ The generate page supports multiple independent settings tabs. The tab strip sit
 
 **New tab** opens a copy of the current settings. Each tab keeps its own prompt, model, sampler, steps, resolution and generation mode. What stays shared across all tabs: the queue, gallery, canvas input image and app-wide preferences (output format, notifications, autosave directories). Tabs are remembered across restarts.
 
-Each tab keeps its own last image in the preview, so switching tabs switches the preview too. An image that finishes in a background tab waits there instead of replacing what you are looking at.
+Each tab keeps its own last image in the preview, so switching tabs switches the preview too. An image that finishes in a background tab waits there instead of replacing what you are looking at. With two or more tabs open, right-clicking the preview or a session strip image offers **Send to tab** to route that image into another tab's input without changing its prompt, artist mix, or sampler settings (target tabs in **Inpainting** or **Outpaint** keep their mode; other tabs switch to **Img2Img**).
 
 **Profiles** saves the current tab's settings under a name. Pick a profile to open it in a new tab, or use **Load into this tab** to apply it over the current one. Saving under an existing name updates that profile. Profiles only hold tab settings, so app-wide preferences stay as they are, and in browser mode they sync per user.
 
