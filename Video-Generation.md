@@ -1,6 +1,6 @@
 # Video Generation
 
-In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Locally, **Local Engine** lets you choose **MiniMax H3**, **LTX-2.5**, or **Wan 2.2** (or target **Comfy Cloud (Partner Nodes)** via paid Comfy Credits): you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
+In v2.3.7 and later, open **Video** from primary navigation beside **Generate** and **Music**, on desktop or mobile. Locally, **Local Engine** lets you choose **MiniMax H3**, **LTX-2.5**, **Wan 2.2**, or **PAN 2** (or target **Comfy Cloud (Partner Nodes)** via paid Comfy Credits): you write a prompt, choose a length and a shape, and the clip lands in the gallery alongside your images with its parameters attached, plays inline in the grid and in the lightbox, and can be exported to a file you can post. With **Manual save mode** turned on in Settings, finished clips are held in the preview instead of being written to the gallery automatically. A **Save to Gallery** button writes the clip you want to keep, and a **Discard** button drops it without saving. If additional clips finish while you are reviewing one, a "+N more" indicator appears below the preview showing how many unsaved clips are waiting.
 
 **Generate** returns to the image mode you last used during the session. Image and video prompts stay separate, and generation indicators appear on the relevant navigation entry. Video stays available while a NovelAI model is selected for images; it always runs on ComfyUI (or **Comfy Cloud (Partner Nodes)** via Comfy Credits), since NovelAI has no video endpoint.
 
@@ -18,7 +18,7 @@ When your account holds paid Comfy Credits (`Settings > Cloud voice and video` o
 
 ## Models
 
-Video mode does not use your image checkpoints. Pick your local architecture with the **Local Engine** selector (**MiniMax H3**, **LTX-2.5**, or **Wan 2.2**).
+Video mode does not use your image checkpoints. Pick your local architecture with the **Local Engine** selector (**MiniMax H3**, **LTX-2.5**, **Wan 2.2**, or **PAN 2**).
 
 ### MiniMax H3
 
@@ -55,6 +55,14 @@ The table lists diffusion weights only, not the full download or VRAM requiremen
 
 - With **14B T2V** or **14B I2V**, enabling **Dual-expert 14B (High + Low noise)** pairs a **High-noise expert model** and **Low-noise expert model** (16 fps), switching experts halfway through sampling, with separate **High-Noise LoRAs** and **Low-Noise LoRAs** stacks.
 - **Download 4-step LightX2V LoRAs** fetches the paired 4-step LightX2V speed LoRAs directly into your LoRAs directory.
+
+### PAN 2
+
+**PAN 2** runs local text-to-video and optional **First Frame** image-to-video at 24 fps for 1-20 seconds (`Wan22ImageToVideoLatent` 4k+1 frames, 32-px alignment) using ungated Apache 2.0 `Comfy-Org/PAN2` weights with SHA-256 verification. Requires ComfyUI v0.48.0 or newer.
+
+- **Fast PAN 2 INT8 (8 steps, VSA2, 27.5 GB)** (default) uses 8 steps, CFG `1.0`, and enables **VSA / VSA2 (trained models)** (`10%`) via **Sparse attention** when `BlockSparseAttention` is available.
+- **PAN 2 Base INT8 (50 steps, 26.7 GB)** and **PAN 2 Base BF16 (50 steps, 67.4 GB)** run the 50-step teacher model at CFG `2.5` with dense attention.
+- Each preset downloads the matching **Diffusion model**, Qwen3.5-9B **Text encoder**, and **Video VAE** (`wan2.2_vae.safetensors`), or pick **Custom - bring your own files** to choose files manually.
 
 ## LoRAs
 
@@ -138,7 +146,7 @@ Historical VDN selections migrate to Standard. VDN is no longer selectable after
 
 **TeaCache** skips the model's forward pass on steps where the output barely changed from the last one, reusing the cached result instead. Faster with a small risk of softer motion, and stacks with Turbo. It is skipped with the PDD presets, where each step uses its own output heads. Turning it on installs the TeaCache nodes, then restarts ComfyUI.
 
-**Sparse attention** uses ComfyUI v0.48+ `BlockSparseAttention` across **MiniMax H3**, **LTX-2.5**, and **Wan 2.2**: pick **Off** (default), **Spark Attention** (sets **Keep attention blocks**), **Sol Attention** (sets **Sol threshold (tau)**), or **VSA / VSA2 (trained models)**. On MiniMax H3, **Reference-only sparsification** keeps text, audio, and reference frames dense while sparsifying generated frames (`text_and_audio`).
+**Sparse attention** uses ComfyUI v0.48+ `BlockSparseAttention` across **MiniMax H3**, **LTX-2.5**, **Wan 2.2**, and **PAN 2**: pick **Off** (default), **Spark Attention** (sets **Keep attention blocks**), **Sol Attention** (sets **Sol threshold (tau)**), or **VSA / VSA2 (trained models)** (enabled by default at `10%` for **Fast PAN 2 INT8**). On MiniMax H3, **Reference-only sparsification** keeps text, audio, and reference frames dense while sparsifying generated frames (`text_and_audio`).
 
 **Live preview** (v2.3.8 and later) plays a rough animated preview of the whole clip while it samples, decoded with the small taeh3 autoencoder. It adds a little time and memory to each step. Turning it on downloads taeh3 (23 MB) into `models/vae_approx` with no restart. On a remote ComfyUI server, put `taeh3.safetensors` in that folder yourself.
 

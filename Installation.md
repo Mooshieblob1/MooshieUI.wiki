@@ -75,7 +75,7 @@ See [[Server, LAN and Multi-User]] for roles, auth, and LAN exposure.
 
 MooshieUI's managed install always puts ComfyUI in its own Python environment. If you would rather run ComfyUI yourself, with your system Python, conda, a portable build or anything else, MooshieUI can connect to it instead and skips its own install completely.
 
-1. **Install and start ComfyUI your way.** Use ComfyUI v0.48.2 or newer, which is the version managed installs use (MOSS-Image needs at least v0.43.0, MiniMax-H3-Image needs at least v0.45.0, and Ideogram 4.6, Sparse attention, and Direct3D-V3 refinement need at least v0.48.0).
+1. **Install and start ComfyUI your way.** Use ComfyUI v0.48.2 or newer, which is the version managed installs use (MOSS-Image needs at least v0.43.0, MiniMax-H3-Image needs at least v0.45.0, and Ideogram 4.6, Sparse attention, PAN 2, and Direct3D-V3 refinement need at least v0.48.0).
 2. **Add MooshieUI's custom nodes.** From a clone of this repository, run the installer against your ComfyUI folder:
    ```bash
    git clone https://github.com/Mooshieblob1/MooshieUI
